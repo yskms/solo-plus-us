@@ -301,19 +301,6 @@ html[lang="ja"] body { word-break: auto-phrase; line-break: strict; }
 .feature-card p + p { margin-top: 10px; }
 /* 2列を使い切る幅広のカード（Health Connect） */
 .feature-card.wide { grid-column: 1 / -1; }
-.feature-card h3 .pill {
-  display: inline-block;
-  margin-left: 8px;
-  padding: 1px 10px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--icon-bg);
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 600;
-  vertical-align: 2px;
-  letter-spacing: 0.02em;
-}
 
 /* ---------- Gallery ---------- */
 .gallery {
