@@ -4399,7 +4399,7 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
   カテゴリは Lifestyle のまま。健康アプリ申告の Health Connect 欄は、Console に出ないため未記入。審査は通り、公開された（承認の日付と、Google から HC の申告を求められたかは未確認。`docs/health-connect-release.md`）
 - リリースノートの下書きは [docs/store-listing.md](docs/store-listing.md)「リリースノート（v1.0.5 / versionCode 10）」
 
-### v1.0.6 (versionCode 12) の修正版ビルド（2026-11-20 ビルドし、同日に審査へ提出。ユーザーの報告で、Console のエラーは出なかった。結果は未着）
+### v1.0.6 (versionCode 12) の修正版ビルド（2026-11-20 ビルドし、同日に審査へ提出。ユーザーの報告で、Console のエラーは出なかった。2026-11-23 に、問題なく公開されたとユーザーが報告。公開日時は未確認）
 
 端末間移行からの DB・鍵の除外（D-07 の追記、9領域）と、機種変更の案内（D-58）を入れた修正版。`chore/release-1.0.6` から
 `eas build --local -p android --profile production-with-health-connect`（`nice -n 10`）でビルドした（公開中の 1.0.5 が HC 版なので、`production` ではなくこちら）。
