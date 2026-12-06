@@ -183,7 +183,9 @@ Solo + Us は、ひとりの時間もふたりの時間も記録できる、自�
 - **フランス**：内容の規制ではなく、暗号化の輸出申告（下記）でフランスの暗号化
   申告書が必要になるため。申告書を用意すれば後から追加できる
 - **中国本土**：ICP 登録番号が無いと配信できないため（性的な内容への規制も厳しい）。
-  Play 版は中国本土で Google Play 自体が提供されていないため考慮不要だった
+  Play 版は中国本土で Google Play 自体が提供されていないため考慮不要だった。
+  2026-12-06 に App Store Connect が出した中国本土向けの2つの案内（セキュリティアセスメントと
+  AIGC サービスの申告。既存のアプリは 2027-01-31 まで）は、中国本土を配信国から除外しているので対象外
 - Apple シリコン搭載の Mac / Apple Vision Pro での配信はオフ（App Lock・ファイル
   保存の動作を未確認のため）
 
@@ -206,6 +208,12 @@ Play の対象年齢＝18歳以上に合わせる。画面上でも「最低年�
 - ユーザ生成コンテンツ：いいえ（メモは本人の端末内のみで、他者と共有されない）
 - 広告・ウェブアクセス・SNS・メッセージ・暴力・ギャンブル等：すべてなし
 
+**2026-12-06 に、App Store Connect が年齢制限の質問の追加を案内した**（1.0.7 の準備中の画面。「アプリの年齢制限指定に関する回答を更新：位置情報の共有と出会い系」）。
+新しいアプリを提出する場合や、そのセクションの他の回答を更新する場合を除き、**2027-01-15 までは回答が必須ではない**。
+期限までに「アプリ情報」の年齢制限で回答する。このアプリは位置情報を扱わず、利用者どうしをつなぐ機能も無いので、
+「なし」になる見込みだが、質問の文面を読んでから答える。18+ の上書きは維持する。他の回答を更新すると期限前でも必須になるので、
+回答するときは、この質問以外を触らない（手順の落とし穴: `~/.claude/docs/app-store-review.md` の Age Rating の節）。
+
 ### App Review に関する情報
 
 | 項目 | 内容 |
@@ -221,6 +229,14 @@ Solo + Us is a private, offline log of the user's own intimate activity (solo or
 No sign-in is required. App Lock is off by default, so every screen is reachable right after the first-launch privacy introduction. The app never displays sexual images or explicit descriptions — it records a category (Solo/Partnered), a date and time, and optional details the user chooses.
 ```
 
+**公開後の更新（1.0.7 以降）の審査メモ。** 上のメモの最後の段落（「This is a resubmission. …」）は、1.0.0 を再提出したときの文で、
+公開後の更新には合わない（1.0.7 の準備画面には、この文が残ったまま引き継がれていた）。前半はそのままにして、最後の段落だけを次の文に差し替える。
+審査の指摘の経緯（Submission ID など）は書かない。
+
+```
+This is an update to version 1.0, which was released on November 24. It includes the changes made since then: a redesigned date and time input on the Add Activity screen, adding an activity to a selected day from the Calendar tab, swiping the month grid on the Calendar tab, a note and a periodic reminder card about moving records to a new phone, and a more button-like unlock button on the lock screen. There are no changes to permissions, and existing records are kept as they are. The app description is unchanged.
+```
+
 ### 輸出コンプライアンス（暗号化）
 
 SQLCipher（AES）を OpenSSL 実装で使うため、「標準的な暗号化アルゴリズム
@@ -230,6 +246,9 @@ SQLCipher（AES）を OpenSSL 実装で使うため、「標準的な暗号化�
 **これは 2026-10-01 時点の Apple ヘルプ（App Store Connect Help「Export compliance
 documentation for encryption」）に基づく判断**——Apple 側の扱いが変わりうるため、
 提出のたびに公式情報で再確認すること。
+**2026-12-06 に再確認した**（[Export compliance documentation for encryption](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/)。
+標準的なアルゴリズムで、Apple の OS 内の暗号化でないものは、フランスで配信する場合にだけ、フランスの申告書が要る）。変更は無く、
+1.0.7 (5) も同じ区分（標準的な暗号化アルゴリズム、フランスは配信しない）で回答する。`app.json` に `ITSAppUsesNonExemptEncryption` を書いていないので、ビルドごとに回答が要る。
 
 ### スクリーンショット
 
