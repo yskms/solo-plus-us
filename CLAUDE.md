@@ -81,12 +81,13 @@ OS バージョン帯では「Recent Apps 非表示」を優先し、副作用�
 
 月のヘッダー・曜日・グリッドの上で左右にスワイプすると、前月・次月へ移る（`‹ ›` ボタンと同じ処理）。その下の日別リストで左右にスワイプすると、これまでどおりタブが切り替わる。どちらも `hooks/useHorizontalSwipe.ts`（`PanResponder`、判定は `lib/swipe.ts`）で、JS 側で処理している。
 
-- **カレンダーが表示されて止まっている間は、`PagerView` 自身のスワイプを切っている**（`scrollEnabled={!(activeIndex === 1 && pagerIdle)}`）。ネイティブのページャーと JS の `PanResponder` は、同じ横ドラッグを取り合い、ページャーが奪う（Android は ViewPager2 が横取りし、iOS は UIScrollView が JS のタッチをキャンセルする）。**この `scrollEnabled` を外して「常にスワイプできるページャー」へ戻さない。** 月スワイプが効かなくなり、カレンダーからサマリーへ移ってしまう
+- **カレンダーが表示されて止まっている間は、`PagerView` 自身のスワイプを切っている**（`scrollEnabled={!(activeIndex === 1 && pagerIdle)}`）。ネイティブのページャーと JS の `PanResponder` は、同じ横ドラッグを取り合い、ページャーが奪う。**この `scrollEnabled` を外して「常にスワイプできるページャー」へ戻さない。** 月スワイプが効かなくなり、カレンダーからサマリーへ移ってしまう
+- **Android では、`scrollEnabled` を切るだけでは足りず、`patches/react-native-pager-view+8.0.2.patch` が要る。外さない。** ページャーのネイティブビューが、スワイプを切っていても JS のタッチをキャンセルするため（原因・対処・版を上げるときの注意: `docs/android-build-notes.md`）。patch が無いと、`tsc`・`jest`・iOS では気づけず、Android だけ月が変わらない。`test/__tests__/pagerViewPatch.test.ts` が見張る
 - 条件に `pagerIdle`（`onPageScrollStateChanged` が `idle`）を含めるのは、遷移のアニメーション中に切ると、iOS で途中で止まりうるため。外さない
 - 一覧側のタブ切替を、ページャーのネイティブスワイプへ戻さない（上と同じ理由）。他のタブからカレンダーへは、これまでどおりネイティブのスワイプで入れる
 - `‹ ›` ボタンは、スクリーンリーダー向けにも残す
 
-確認: iOS Simulator（iPhone 18 Pro）で、月送り・戻し・一覧のタブ切替・サマリーから戻って再び月スワイプが効くこと、を確認した（2026-12-06）。Android の実機・エミュレータでは未確認。
+確認: iOS Simulator（iPhone 18 Pro）と Android エミュレータ（`Filto_API_36`）で、月送り・戻し・一覧のタブ切替・サマリーから戻って再び月スワイプが効くこと、を確認した（2026-12-06）。Android の実機（Pixel）、R8 入りの release ビルドでは未確認。
 
 ### 日時 picker の「digit carrier」パターン（`app/activity/[id].tsx`）
 

@@ -1,0 +1,20 @@
+diff --git a/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/NestedScrollableHost.kt b/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/NestedScrollableHost.kt
+index 87b58d0..16e93a4 100644
+--- a/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/NestedScrollableHost.kt
++++ b/node_modules/react-native-pager-view/android/src/main/java/com/reactnativepagerview/NestedScrollableHost.kt
+@@ -59,6 +59,15 @@ class NestedScrollableHost : FrameLayout {
+   }
+ 
+   private fun handleInterceptTouchEvent(e: MotionEvent) {
++    // solo-plus-us-app patch (not upstream): when this pager's own swiping is
++    // turned off (`scrollEnabled={false}` -> ViewPager2.isUserInputEnabled =
++    // false) it can't take any gesture, so it must not announce one either.
++    // `notifyNativeGestureStarted` below makes React Native cancel the JS
++    // touch (PanResponder/Pressable) once the finger moves past the touch slop,
++    // which killed every JS horizontal swipe on a page of a locked pager.
++    val pager = child as? ViewPager2
++    if (pager != null && !pager.isUserInputEnabled) return
++
+     val orientation = parentViewPager?.orientation
+ 
+     if (e.action == MotionEvent.ACTION_DOWN) {
