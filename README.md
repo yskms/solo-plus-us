@@ -4415,3 +4415,17 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
 - `mapping.txt.gz` は `docs/_local/mapping/1.0.6-vc12-hc/`（gitignore 済み）。AAB（SHA-256 `2b508315…345510`）は、審査に出したので 2026-11-20 に削除した
 - 掲載文の「機種変更の案内」2文は、同じ送信で Console へ反映した（2026-11-20、ユーザーの報告。文面: [docs/store-listing.md](docs/store-listing.md)）
 - **この AAB 自体の実機確認、実際の端末間移行は、未実施**
+
+### v1.0.7 (versionCode 13) のカレンダー月スワイプ版ビルド（2026-12-06 ビルド。審査への提出は未）
+
+カレンダータブの月スワイプ（グリッドの左右で前月・次月、指に付いてくる動き。`react-native-pager-view` の patch を含む）を入れた版。`chore/release-1.0.7` から
+`eas build --local -p android --profile production-with-health-connect`（`nice -n 10`）でビルドした（公開中の 1.0.6 が HC 版なので、`production` ではなくこちら）。
+
+- `app.json`: `version` 1.0.6→1.0.7、`android.versionCode` 12→13（`autoIncrement`）
+- AAB の確認（2026-12-06）: versionCode 13・versionName 1.0.7・targetSdk 36、4 つの ABI、DEX 1 ファイル 9,856,272 バイト（1.0.6 は 9,856,236。patch 分の差）、AAB は 91,868,663 バイト。
+  権限は 1.0.6 と同じ（**`android.permission.health.WRITE_SEXUAL_ACTIVITY` の1つだけ**）。署名の SHA-256 は 1.0.6 と同じ（`AF:5D:C2:49:…:C0:10:36`）。
+  Manifest に `allowBackup="false"`・`fullBackupContent="false"`・`dataExtractionRules` があり、`aapt2 dump badging` が `uses-feature-not-required: name='android.hardware.screen.portrait'` を示し、`uses-implied-feature` の screen.portrait は無い
+- 事前に、R8 入りの release APK（arm64・debug 署名、`with-health-connect`）をエミュレータ（`Filto_API_36`）の新規インストールで確認した。起動直後のクラッシュは無く、グリッドの左右スワイプで月が変わりタブは変わらないこと、下の一覧のスワイプで Insights へ移ること、戻ったあとも月スワイプが効くことを確認した。**これで patch と R8 の組み合わせは確認済み**（`docs/android-build-notes.md`）
+- `mapping.txt.gz` は `docs/_local/mapping/1.0.7-vc13-hc/`（gitignore 済み）。AAB（SHA-256 `3761b375…a6fce`）は `docs/_local/release/solo-plus-us-1.0.7.aab`（gitignore 済み。審査へ出したら削除する）
+- リリースノートの下書きは [docs/store-listing.md](docs/store-listing.md)「リリースノート（v1.0.7 / versionCode 13）」
+- **この AAB 自体の実機確認は未実施。Android の実機（Pixel）での月スワイプも未確認**

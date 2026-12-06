@@ -133,7 +133,7 @@ R8 を有効にすると約 9.9MB（各率 80% 台）。実測・確認した範
 - **JS だけでは直せない（試した・検討して外した案）：** タッチ開始時に PanResponder を取る（`onStartShouldSetPanResponder`）と、日付セルの `Pressable` が先に取るので、セルから始めたスワイプが効かない。捕捉フェーズで取ると、セルのタップが効かなくなる。`terminate` を「スワイプの確定」とみなす案は、指がスロップを超えた瞬間に確定してしまい（離すのを待たない）、iOS と挙動が分かれる
 - **patch の作り方で注意すること：** `npx patch-package react-native-pager-view --exclude '(^|/)build/|package\.json$'`。`android/build`（Gradle の生成物）を拾わないよう `--exclude` が要る（`expo-screen-capture` の patch で起きた事故と同じ）。生成後は `patches/` の差分が `NestedScrollableHost.kt` の1ファイルだけか確認する
 - **`react-native-pager-view` を更新するとき：** patch のファイル名に版が入っているので、版が変わると適用されない。`NestedScrollableHost.kt` の中身を見て、上流で直っていなければ patch を作り直す。上流で直っていれば patch を消す。`test/__tests__/pagerViewPatch.test.ts` が、patch の版の一致と、node_modules にガードが入っていることを確かめる
-- **R8：** patch は `as?` のキャストとプロパティの読み取りだけで、リフレクションも新しいクラス参照も無いので、keep 規則への影響は無いと見ている。ただし、R8 入りの release APK では確認していない（debug ビルドのみ）。次に R8 の確認をするときに、カレンダーの月スワイプも見る
+- **R8：** patch は `as?` のキャストとプロパティの読み取りだけで、リフレクションも新しいクラス参照も無いので、keep 規則への影響は無いと見ている。R8 入りの release APK（arm64、`with-health-connect`）のエミュレータ（`Filto_API_36`）で、月スワイプ・一覧のタブ切替・戻ったあとの再スワイプが動くことを確認した（2026-12-06、v1.0.7 のビルド前）。次に R8 の確認をするときも、カレンダーの月スワイプを見る
 - **確認の手順（Android エミュレータ）：** 新規インストールはオンボーディングから始まる（`Continue` を1回タップ）。Today から `adb shell input swipe 900 1200 150 1200 300` でカレンダーへ入り、グリッド上（`y≈800`）で同じ向きにスワイプして、月が変わりタブが変わらないこと、下のリスト（`y≈1900`）のスワイプで Insights へ移ること、Insights から右スワイプで戻ったあとも月スワイプが効くことを見る。月が変わらなければ、まず patch が node_modules に入っているか（`npx patch-package`）を疑う
 
 ## `expo prebuild` は既定で clean（`android/` を作り直す）。残すなら `--no-clean`
