@@ -23,7 +23,17 @@
  * back onto the pager, or the month swipe stops working.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  AccessibilityInfo,
+  Animated,
+  Easing,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -130,6 +140,16 @@ export default function CalendarScreen({
   const { t } = useTranslation();
   const db = useDatabase();
   const { revision } = useDataRevision();
+  const { width } = useWindowDimensions();
+
+  const [reduceMotion, setReduceMotion] = useState(false);
+  useEffect(() => {
+    AccessibilityInfo.isReduceMotionEnabled()
+      .then(setReduceMotion)
+      .catch(() => {});
+    const subscription = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduceMotion);
+    return () => subscription.remove();
+  }, []);
 
   const today = todayLocalDate();
   const [todayYear, todayMonth] = today.split('-').map(Number);
@@ -216,7 +236,66 @@ export default function CalendarScreen({
     setSelectedLocalDate(null);
   };
 
-  const monthSwipeHandlers = useHorizontalSwipe((direction) => goToMonth(direction === 'next' ? 1 : -1));
+  // Month change motion: the grid follows the finger while dragging, then
+  // slides out and the new month slides in from the other side (or springs
+  // back if the swipe didn't complete). Each step is ONE Animated run started
+  // by a user action; nothing re-adjusts a position after a scroll (CLAUDE.md:
+  // no snap/correction loops). Skipped entirely with Reduce Motion on.
+  const slideX = useRef(new Animated.Value(0)).current;
+  const animatingRef = useRef(false);
+  // Set when the slide-out has finished and the new month was requested; the
+  // slide-in starts only after React has committed the new month (effect on
+  // `visible` below), so the old month never slides back in.
+  const pendingSlideInRef = useRef(false);
+
+  const changeMonth = (delta: 1 | -1) => {
+    if (animatingRef.current) return; // a slide is already running; ignore until it lands
+    if (reduceMotion) {
+      goToMonth(delta);
+      return;
+    }
+    animatingRef.current = true;
+    const outTo = delta === 1 ? -width : width;
+    Animated.timing(slideX, {
+      toValue: outTo,
+      duration: 140,
+      easing: Easing.in(Easing.quad),
+      useNativeDriver: true,
+    }).start(() => {
+      slideX.setValue(-outTo);
+      pendingSlideInRef.current = true;
+      goToMonth(delta);
+    });
+  };
+
+  useEffect(() => {
+    if (!pendingSlideInRef.current) return;
+    pendingSlideInRef.current = false;
+    Animated.timing(slideX, {
+      toValue: 0,
+      duration: 200,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: true,
+    }).start(() => {
+      animatingRef.current = false;
+    });
+  }, [visible, slideX]);
+
+  const gridOpacity = slideX.interpolate({
+    inputRange: [-width, 0, width],
+    outputRange: [0, 1, 0],
+    extrapolate: 'clamp',
+  });
+
+  const monthSwipeHandlers = useHorizontalSwipe((direction) => changeMonth(direction === 'next' ? 1 : -1), {
+    onDrag: (dx) => {
+      if (!animatingRef.current && !reduceMotion) slideX.setValue(dx);
+    },
+    onCancel: () => {
+      if (animatingRef.current) return;
+      Animated.spring(slideX, { toValue: 0, bounciness: 0, speed: 20, useNativeDriver: true }).start();
+    },
+  });
   const tabSwipeHandlers = useHorizontalSwipe(onSwipeTab);
 
   return (
@@ -224,10 +303,11 @@ export default function CalendarScreen({
       <Text style={[styles.screenTitle, { color: colors.textPrimary }]}>{t('navigation.tabs.calendar')}</Text>
 
       {/* Month swipe area: header + weekday row + grid (see the file doc comment). */}
-      <View collapsable={false} {...monthSwipeHandlers}>
+      {/* overflow hidden: the grid slides out past the screen edge; keep it from drawing over the neighbouring pager page. */}
+      <View collapsable={false} style={styles.monthArea} {...monthSwipeHandlers}>
         <View style={styles.monthHeader}>
           <Pressable
-            onPress={() => goToMonth(-1)}
+            onPress={() => changeMonth(-1)}
             hitSlop={8}
             style={styles.navButton}
             accessibilityRole="button"
@@ -237,7 +317,7 @@ export default function CalendarScreen({
           </Pressable>
           <Text style={[styles.monthTitle, { color: colors.textPrimary }]}>{monthLabel(t, visible.year, visible.month)}</Text>
           <Pressable
-            onPress={() => goToMonth(1)}
+            onPress={() => changeMonth(1)}
             hitSlop={8}
             style={styles.navButton}
             accessibilityRole="button"
@@ -269,7 +349,7 @@ export default function CalendarScreen({
               ))}
             </View>
 
-            <View style={styles.grid}>
+            <Animated.View style={[styles.grid, { opacity: gridOpacity, transform: [{ translateX: slideX }] }]}>
               {grid.map((cell, i) => {
                 if (!cell) return <View key={i} style={styles.dayCell} />;
                 const dayActivities = byDate.get(cell.localDate) ?? [];
@@ -300,7 +380,7 @@ export default function CalendarScreen({
                   </Pressable>
                 );
               })}
-            </View>
+            </Animated.View>
           </>
         )}
       </View>
@@ -361,6 +441,7 @@ export default function CalendarScreen({
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
   screenTitle: { fontSize: 22, fontWeight: '700', paddingHorizontal: spacing.md, paddingTop: spacing.md },
+  monthArea: { overflow: 'hidden' },
   monthHeader: {
     flexDirection: 'row',
     alignItems: 'center',
