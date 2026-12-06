@@ -575,6 +575,25 @@ Health Connect は触れない（この版で変わらない）。**詳しい説
 
 ---
 
+## リリースノート（v1.0.7 / versionCode 13 の見込み、カレンダーの月スワイプ。下書き、未ビルド）
+
+カレンダータブで、月のグリッドを左右にスワイプして前月・次月へ移れるようにした版（2026-12-06 に main へ入れた3コミット）。
+一覧のスワイプはこれまでどおりタブの切り替え。Health Connect・データ・権限は変わらないので、触れない。
+各言語 500 文字以内（en 177、ja 94）。
+
+```
+<en-US>
+- On the Calendar tab, swipe left or right on the month grid to move to the next or previous month. The month slides with your finger. Swiping the list below still switches tabs
+</en-US>
+<ja-JP>
+・カレンダーで、月のグリッドを左右にスワイプして、前月・次月へ移動できるようにしました。月は指に付いてきて入れ替わります。下の一覧を左右にスワイプすると、これまでどおりタブが切り替わります
+</ja-JP>
+```
+
+リリース名は、ビルド後の versionCode で `13 (1.0.7)` のようにする。
+
+---
+
 ## Play Console 申告の記録（2026-09-24、v0.1.0 提出時）
 
 更新版を出すときに、同じ回答で通るか／変わったかを判断するための控え。
