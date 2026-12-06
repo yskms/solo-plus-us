@@ -367,7 +367,7 @@ Protection/Duration/Mood/Notes）は Phase 1 の時点で既に実装済みだ�
 | `lib/calendarGrid.ts` | 月グリッドの純粋関数（週の開始曜日・月またぎ・閏年を考慮した日数計算）。DB/native 依存なしで単体テスト可能 |
 | `lib/timeFormat.ts` | `preferences.timeFormat`（12h/24h）に従った時刻表示。Activity Detail の日時表示もこれに合わせて修正（従来は 12h 固定だった） |
 | `lib/relativeDate.ts` | `formatMonthDay`（"Sep 14" 形式）を追加。`ActivityRow` にあった同等のプライベート実装を置き換え |
-| `screens/CalendarScreen.tsx` | 月表示グリッド・前月/次月ナビゲーション・日別ドット（§13「同日複数」の1-2件個別ドット/3件以上まとめ表示ルールに準拠）・日付タップで一覧表示・Activity Detail への遷移 |
+| `screens/CalendarScreen.tsx` | 月表示グリッド・前月/次月ナビゲーション・日別ドット（§13「同日複数」の1-2件個別ドット/3件以上まとめ表示ルールに準拠）・日付タップで一覧表示・Activity Detail への遷移・グリッド上の左右スワイプで月送り（一覧側のスワイプはタブ切替。`hooks/useHorizontalSwipe.ts`、`lib/swipe.ts`） |
 
 `findActivitiesByDateRange`（Phase 1 で実装済み）をそのまま利用し、月内の Activity を1回のクエリで
 取得してクライアント側で日付ごとにグルーピングする方式とした。新規の Repository/Service 関数は

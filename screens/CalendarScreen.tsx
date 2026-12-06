@@ -13,6 +13,14 @@
  * color plus each cell's `accessibilityLabel`, but a label only reaches
  * screen-reader users; a sighted person with a color-vision deficiency
  * would still have had to tap every day to tell them apart.
+ *
+ * Swiping: left/right on the month header + grid moves to the next/previous
+ * month (same as the ‹ › buttons, which stay for accessibility). Swiping on
+ * the day list below it still changes tab, as it did when the tabs were a
+ * plain pager. Both are handled here in JS because the tab pager's own
+ * swiping is turned off while this page shows (it would take the drag from
+ * the month swipe) — see `app/(tabs)/_layout.tsx`. Don't move the tab swipe
+ * back onto the pager, or the month swipe stops working.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -40,6 +48,7 @@ import { formatMonthDay } from '../lib/relativeDate';
 import { contextLabel } from '../lib/labels';
 import { ActivityBadge } from '../components/ActivityBadge';
 import { EmptyState } from '../components/EmptyState';
+import { useHorizontalSwipe, type SwipeDirection } from '../hooks/useHorizontalSwipe';
 import { logError } from '../lib/log';
 import type { Activity } from '../types/Activity';
 import type { FirstDayOfWeek, TimeFormat } from '../types/Settings';
@@ -109,7 +118,14 @@ function dayCellAccessibilityLabel(t: TFunction, cell: CalendarCell, dayActiviti
   return t('calendar.dayCellA11y.withActivities', { date: dateLabel, parts: parts.join(t('common.listSeparator')) });
 }
 
-export default function CalendarScreen({ isActive }: { isActive: boolean }) {
+export default function CalendarScreen({
+  isActive,
+  onSwipeTab,
+}: {
+  isActive: boolean;
+  /** A horizontal swipe on the day list (below the month grid): go to the neighbouring tab. */
+  onSwipeTab: (direction: SwipeDirection) => void;
+}) {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const db = useDatabase();
@@ -200,135 +216,144 @@ export default function CalendarScreen({ isActive }: { isActive: boolean }) {
     setSelectedLocalDate(null);
   };
 
+  const monthSwipeHandlers = useHorizontalSwipe((direction) => goToMonth(direction === 'next' ? 1 : -1));
+  const tabSwipeHandlers = useHorizontalSwipe(onSwipeTab);
+
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]} edges={['top']}>
       <Text style={[styles.screenTitle, { color: colors.textPrimary }]}>{t('navigation.tabs.calendar')}</Text>
 
-      <View style={styles.monthHeader}>
-        <Pressable
-          onPress={() => goToMonth(-1)}
-          hitSlop={8}
-          style={styles.navButton}
-          accessibilityRole="button"
-          accessibilityLabel={t('calendar.previousMonth')}
-        >
-          <Text style={[styles.navArrow, { color: colors.textPrimary }]}>‹</Text>
-        </Pressable>
-        <Text style={[styles.monthTitle, { color: colors.textPrimary }]}>{monthLabel(t, visible.year, visible.month)}</Text>
-        <Pressable
-          onPress={() => goToMonth(1)}
-          hitSlop={8}
-          style={styles.navButton}
-          accessibilityRole="button"
-          accessibilityLabel={t('calendar.nextMonth')}
-        >
-          <Text style={[styles.navArrow, { color: colors.textPrimary }]}>›</Text>
-        </Pressable>
-      </View>
-
-      {loadStatus === 'loading' && (
-        <View style={styles.statusBlock}>
-          <Text style={[styles.statusText, { color: colors.textSecondary }]}>{t('common.loading')}</Text>
+      {/* Month swipe area: header + weekday row + grid (see the file doc comment). */}
+      <View collapsable={false} {...monthSwipeHandlers}>
+        <View style={styles.monthHeader}>
+          <Pressable
+            onPress={() => goToMonth(-1)}
+            hitSlop={8}
+            style={styles.navButton}
+            accessibilityRole="button"
+            accessibilityLabel={t('calendar.previousMonth')}
+          >
+            <Text style={[styles.navArrow, { color: colors.textPrimary }]}>‹</Text>
+          </Pressable>
+          <Text style={[styles.monthTitle, { color: colors.textPrimary }]}>{monthLabel(t, visible.year, visible.month)}</Text>
+          <Pressable
+            onPress={() => goToMonth(1)}
+            hitSlop={8}
+            style={styles.navButton}
+            accessibilityRole="button"
+            accessibilityLabel={t('calendar.nextMonth')}
+          >
+            <Text style={[styles.navArrow, { color: colors.textPrimary }]}>›</Text>
+          </Pressable>
         </View>
-      )}
 
-      {loadStatus === 'error' && (
-        <View style={styles.statusBlock}>
-          <Text style={[styles.statusText, { color: colors.textSecondary }]}>{t('calendar.loadError')}</Text>
-        </View>
-      )}
-
-      {loadStatus === 'ready' && headerLabels && grid && (
-        <>
-          <View style={styles.weekdayRow}>
-            {headerLabels.map((label, i) => (
-              <Text key={i} style={[styles.weekdayLabel, { color: colors.textTertiary }]}>
-                {label}
-              </Text>
-            ))}
+        {loadStatus === 'loading' && (
+          <View style={styles.statusBlock}>
+            <Text style={[styles.statusText, { color: colors.textSecondary }]}>{t('common.loading')}</Text>
           </View>
+        )}
 
-          <View style={styles.grid}>
-            {grid.map((cell, i) => {
-              if (!cell) return <View key={i} style={styles.dayCell} />;
-              const dayActivities = byDate.get(cell.localDate) ?? [];
-              const isSelected = cell.localDate === selectedLocalDate;
-              const isToday = cell.localDate === today;
-              return (
-                <Pressable
-                  key={i}
-                  onPress={() => setSelectedLocalDate(cell.localDate)}
-                  style={[styles.dayCell, isSelected && { borderColor: colors.solo }]}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: isSelected }}
-                  accessibilityLabel={dayCellAccessibilityLabel(t, cell, dayActivities)}
-                >
-                  <View style={styles.dayNumberArea}>
-                    <Text
-                      style={[
-                        styles.dayNumber,
-                        { color: isToday ? colors.solo : colors.textPrimary, fontWeight: isToday ? '800' : '500' },
-                      ]}
-                    >
-                      {cell.dayOfMonth}
-                    </Text>
-                  </View>
-                  <View style={styles.dayDotArea}>
-                    <DayDots dayActivities={dayActivities} colors={colors} />
-                  </View>
-                </Pressable>
-              );
-            })}
+        {loadStatus === 'error' && (
+          <View style={styles.statusBlock}>
+            <Text style={[styles.statusText, { color: colors.textSecondary }]}>{t('calendar.loadError')}</Text>
           </View>
-        </>
-      )}
+        )}
 
-      <ScrollView style={styles.dayPanel} contentContainerStyle={styles.dayPanelContent}>
-        {loadStatus === 'ready' && selectedLocalDate && (
+        {loadStatus === 'ready' && headerLabels && grid && (
           <>
-            <Text style={[styles.selectedDateLabel, { color: colors.textSecondary }]}>
-              {formatMonthDay(t, selectedLocalDate)}
-            </Text>
-            {sortedSelectedActivities.length === 0 ? (
-              <EmptyState />
-            ) : (
-              sortedSelectedActivities.map((activity) => (
-                <Pressable
-                  key={activity.id}
-                  onPress={() => router.push(`/activity/${activity.id}`)}
-                  style={({ pressed }) => [styles.activityRow, { opacity: pressed ? 0.6 : 1 }]}
-                  accessibilityRole="button"
-                  accessibilityLabel={t('calendar.activityRowA11y', {
-                    context: contextLabel(t, activity.context),
-                    time: formatLocalTime(t, activity.occurredLocalTime, timeFormat),
-                  })}
-                >
-                  <ActivityBadge context={activity.context} />
-                  <Text style={[styles.activityTime, { color: colors.textSecondary }]}>
-                    {formatLocalTime(t, activity.occurredLocalTime, timeFormat)}
-                  </Text>
-                </Pressable>
-              ))
-            )}
-            {/* Quiet on purpose — the Today tab's record button is the primary
-                way in; this is for back-filling a day. Not offered for a future
-                day (a future time can be picked on the Add Activity wheels, with
-                a confirmation, but this shortcut is only for the past, D-56). */}
-            {selectedLocalDate <= today && (
-              <Pressable
-                onPress={() => router.push({ pathname: '/record', params: { date: selectedLocalDate } })}
-                hitSlop={{ top: 5, bottom: 5 }}
-                style={({ pressed }) => [styles.addRow, { borderColor: colors.border, opacity: pressed ? 0.6 : 1 }]}
-                accessibilityRole="button"
-                accessibilityLabel={t('calendar.addForDayA11y', { date: formatMonthDay(t, selectedLocalDate) })}
-              >
-                <Ionicons name="add" size={16} color={colors.solo} />
-                <Text style={[styles.addText, { color: colors.solo }]}>{t('calendar.addForDay')}</Text>
-              </Pressable>
-            )}
+            <View style={styles.weekdayRow}>
+              {headerLabels.map((label, i) => (
+                <Text key={i} style={[styles.weekdayLabel, { color: colors.textTertiary }]}>
+                  {label}
+                </Text>
+              ))}
+            </View>
+
+            <View style={styles.grid}>
+              {grid.map((cell, i) => {
+                if (!cell) return <View key={i} style={styles.dayCell} />;
+                const dayActivities = byDate.get(cell.localDate) ?? [];
+                const isSelected = cell.localDate === selectedLocalDate;
+                const isToday = cell.localDate === today;
+                return (
+                  <Pressable
+                    key={i}
+                    onPress={() => setSelectedLocalDate(cell.localDate)}
+                    style={[styles.dayCell, isSelected && { borderColor: colors.solo }]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: isSelected }}
+                    accessibilityLabel={dayCellAccessibilityLabel(t, cell, dayActivities)}
+                  >
+                    <View style={styles.dayNumberArea}>
+                      <Text
+                        style={[
+                          styles.dayNumber,
+                          { color: isToday ? colors.solo : colors.textPrimary, fontWeight: isToday ? '800' : '500' },
+                        ]}
+                      >
+                        {cell.dayOfMonth}
+                      </Text>
+                    </View>
+                    <View style={styles.dayDotArea}>
+                      <DayDots dayActivities={dayActivities} colors={colors} />
+                    </View>
+                  </Pressable>
+                );
+              })}
+            </View>
           </>
         )}
-      </ScrollView>
+      </View>
+
+      {/* Tab swipe area: everything below the grid. */}
+      <View collapsable={false} style={styles.dayPanel} {...tabSwipeHandlers}>
+        <ScrollView style={styles.dayPanelScroll} contentContainerStyle={styles.dayPanelContent}>
+          {loadStatus === 'ready' && selectedLocalDate && (
+            <>
+              <Text style={[styles.selectedDateLabel, { color: colors.textSecondary }]}>
+                {formatMonthDay(t, selectedLocalDate)}
+              </Text>
+              {sortedSelectedActivities.length === 0 ? (
+                <EmptyState />
+              ) : (
+                sortedSelectedActivities.map((activity) => (
+                  <Pressable
+                    key={activity.id}
+                    onPress={() => router.push(`/activity/${activity.id}`)}
+                    style={({ pressed }) => [styles.activityRow, { opacity: pressed ? 0.6 : 1 }]}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('calendar.activityRowA11y', {
+                      context: contextLabel(t, activity.context),
+                      time: formatLocalTime(t, activity.occurredLocalTime, timeFormat),
+                    })}
+                  >
+                    <ActivityBadge context={activity.context} />
+                    <Text style={[styles.activityTime, { color: colors.textSecondary }]}>
+                      {formatLocalTime(t, activity.occurredLocalTime, timeFormat)}
+                    </Text>
+                  </Pressable>
+                ))
+              )}
+              {/* Quiet on purpose — the Today tab's record button is the primary
+                  way in; this is for back-filling a day. Not offered for a future
+                  day (a future time can be picked on the Add Activity wheels, with
+                  a confirmation, but this shortcut is only for the past, D-56). */}
+              {selectedLocalDate <= today && (
+                <Pressable
+                  onPress={() => router.push({ pathname: '/record', params: { date: selectedLocalDate } })}
+                  hitSlop={{ top: 5, bottom: 5 }}
+                  style={({ pressed }) => [styles.addRow, { borderColor: colors.border, opacity: pressed ? 0.6 : 1 }]}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('calendar.addForDayA11y', { date: formatMonthDay(t, selectedLocalDate) })}
+                >
+                  <Ionicons name="add" size={16} color={colors.solo} />
+                  <Text style={[styles.addText, { color: colors.solo }]}>{t('calendar.addForDay')}</Text>
+                </Pressable>
+              )}
+            </>
+          )}
+        </ScrollView>
+      </View>
     </SafeAreaView>
   );
 }
@@ -376,6 +401,7 @@ const styles = StyleSheet.create({
   dotHollow: { borderWidth: 1.5 },
   dotCount: { fontSize: 10, lineHeight: 13, fontWeight: '600' },
   dayPanel: { flex: 1, marginTop: spacing.md },
+  dayPanelScroll: { flex: 1 },
   dayPanelContent: { paddingHorizontal: spacing.md, paddingBottom: 32, gap: spacing.xs },
   selectedDateLabel: { fontSize: 13, fontWeight: '700', letterSpacing: 0.5, marginBottom: spacing.xs },
   activityRow: {

@@ -24,6 +24,16 @@
  * return. `routeFocused` (via `useFocusEffect` on this layout itself, the
  * screen actually registered in the root Stack) covers that — screens
  * reload when `isActive && routeFocused`.
+ *
+ * Calendar swipes by itself (left/right on the month grid = previous/next
+ * month, `screens/CalendarScreen.tsx`). A native pager and a JS
+ * `PanResponder` can't both own the same horizontal drag (the pager takes it
+ * away), so while Calendar is showing and the pager is at rest, the pager's
+ * own swiping is switched off (`scrollEnabled`), and Calendar asks for a tab
+ * change through `onSwipeTab` when the swipe lands outside the grid. Don't
+ * "simplify" this back to a plain always-swipeable pager: month swiping stops
+ * working. `idle` is part of the condition because turning swiping off in
+ * the middle of the settle animation could stop it short on iOS.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -41,6 +51,8 @@ import InsightsScreen from '../../screens/InsightsScreen';
 
 type IoniconName = ComponentProps<typeof Ionicons>['name'];
 
+const CALENDAR_INDEX = 1;
+
 export default function TabLayout() {
   const { colors } = useTheme();
   const { t } = useTranslation();
@@ -54,11 +66,21 @@ export default function TabLayout() {
   ];
   const pagerRef = useRef<PagerView>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [pagerIdle, setPagerIdle] = useState(true);
   const [routeFocused, setRouteFocused] = useState(true);
 
   const goToPage = useCallback((index: number) => {
     pagerRef.current?.setPage(index);
   }, []);
+
+  // Calendar page, swipe landed outside the month grid: behave like the
+  // pager's own swipe would (left = next tab, right = previous tab).
+  const onCalendarSwipeTab = useCallback(
+    (direction: 'next' | 'previous') => {
+      goToPage(direction === 'next' ? CALENDAR_INDEX + 1 : CALENDAR_INDEX - 1);
+    },
+    [goToPage],
+  );
 
   useFocusEffect(
     useCallback(() => {
@@ -87,7 +109,7 @@ export default function TabLayout() {
   );
 
   const isActive = routeFocused && activeIndex === 0;
-  const isCalendarActive = routeFocused && activeIndex === 1;
+  const isCalendarActive = routeFocused && activeIndex === CALENDAR_INDEX;
   const isInsightsActive = routeFocused && activeIndex === 2;
 
   return (
@@ -96,13 +118,15 @@ export default function TabLayout() {
         ref={pagerRef}
         style={styles.pager}
         initialPage={0}
+        scrollEnabled={!(activeIndex === CALENDAR_INDEX && pagerIdle)}
         onPageSelected={(event) => setActiveIndex(event.nativeEvent.position)}
+        onPageScrollStateChanged={(event) => setPagerIdle(event.nativeEvent.pageScrollState === 'idle')}
       >
         <View key="today" style={styles.page}>
           <TodayScreen isActive={isActive} />
         </View>
         <View key="calendar" style={styles.page}>
-          <CalendarScreen isActive={isCalendarActive} />
+          <CalendarScreen isActive={isCalendarActive} onSwipeTab={onCalendarSwipeTab} />
         </View>
         <View key="insights" style={styles.page}>
           <InsightsScreen isActive={isInsightsActive} />

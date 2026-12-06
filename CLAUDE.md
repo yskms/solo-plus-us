@@ -77,6 +77,17 @@ OS バージョン帯では「Recent Apps 非表示」を優先し、副作用�
 設定が事実上 ON 固定（無効化不可）になることを受け入れる方針とした（2026-09-18）。
 詳細は README「Phase 3 実装状況 > 画面マスク」参照。
 
+### カレンダータブの左右スワイプ：月グリッドは月送り、その下の一覧はタブ切替（`screens/CalendarScreen.tsx`、`app/(tabs)/_layout.tsx`）
+
+月のヘッダー・曜日・グリッドの上で左右にスワイプすると、前月・次月へ移る（`‹ ›` ボタンと同じ処理）。その下の日別リストで左右にスワイプすると、これまでどおりタブが切り替わる。どちらも `hooks/useHorizontalSwipe.ts`（`PanResponder`、判定は `lib/swipe.ts`）で、JS 側で処理している。
+
+- **カレンダーが表示されて止まっている間は、`PagerView` 自身のスワイプを切っている**（`scrollEnabled={!(activeIndex === 1 && pagerIdle)}`）。ネイティブのページャーと JS の `PanResponder` は、同じ横ドラッグを取り合い、ページャーが奪う（Android は ViewPager2 が横取りし、iOS は UIScrollView が JS のタッチをキャンセルする）。**この `scrollEnabled` を外して「常にスワイプできるページャー」へ戻さない。** 月スワイプが効かなくなり、カレンダーからサマリーへ移ってしまう
+- 条件に `pagerIdle`（`onPageScrollStateChanged` が `idle`）を含めるのは、遷移のアニメーション中に切ると、iOS で途中で止まりうるため。外さない
+- 一覧側のタブ切替を、ページャーのネイティブスワイプへ戻さない（上と同じ理由）。他のタブからカレンダーへは、これまでどおりネイティブのスワイプで入れる
+- `‹ ›` ボタンは、スクリーンリーダー向けにも残す
+
+確認: iOS Simulator（iPhone 18 Pro）で、月送り・戻し・一覧のタブ切替・サマリーから戻って再び月スワイプが効くこと、を確認した（2026-12-06）。Android の実機・エミュレータでは未確認。
+
 ### 日時 picker の「digit carrier」パターン（`app/activity/[id].tsx`）
 
 `app/activity/[id].tsx` の日時編集で picker に渡す `Date` は、実際の瞬間ではなく
