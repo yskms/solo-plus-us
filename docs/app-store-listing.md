@@ -254,6 +254,41 @@ documentation for encryption」）に基づく判断**——Apple 側の扱い�
 
 ---
 
+## What's New（バージョン情報）
+
+### 1.0.7（Android に追従する最初の iOS の更新）の下書き（2026-12-06）
+
+iOS 1.0.0 (4) から 1.0.7 までに入った共有 JS の変更のうち、iOS に意味のあるものを集めた。
+Play 専用の項目は入れない（v1.0.2 の R8、v1.0.5 の Health Connect、v1.0.6 の「Android の機種変更で
+アプリのデータをコピーしない」）。出典は [store-listing.md](store-listing.md) の v1.0.1〜v1.0.7 のリリースノート。
+上限は 4000 文字（下記は en 880、ja 394）。**性行為・自慰行為を名指しする語は入れない**
+（概要と同じ方針。Guideline 1.1 の却下の原因が特定されていないため）。
+書いた機能のうち、日時セレクタ・未来の日時の確認・カレンダーの月スワイプと日を選んでの追加・ロック画面のボタンは、
+iOS Simulator で動くことを確認した（2026-12-06。範囲と未確認の項目: [ios-notes.md](ios-notes.md)「iOS Simulator での確認の記録」）。
+**機種変更の案内の2つ目（ホームのカード）は未確認**で、iPhone 8 実機（TestFlight）の確認でカードが出ることを見るか、
+見られなければその項目を落としてから確定する。
+
+```
+<en-US>
+- Redesigned the date and time on the Add Activity screen: tap the arrows to move a value up or down, or tap a number to choose from a list. Minutes move in 5-minute steps
+- You can now record a future time (you will be asked to confirm before it is saved)
+- On the Calendar tab, you can add an activity to a selected day, and swipe the month grid left or right to move to the next or previous month
+- Added a note that your records are not carried over to a new phone automatically, because the encryption key never leaves your device. Before you switch phones, export JSON from Settings > Export & Import, then import it on the new phone
+- Settings and the Export screen now show the date of your last JSON export. Home shows a reminder card about every six months, and you can close it
+- The "Unlock with device authentication" button on the lock screen now looks like a button
+</en-US>
+<ja>
+・記録を追加の画面の日時選択を作り直しました。矢印で1つずつ増減したり、数字をタップして一覧から選べます。分は5分刻みです
+・未来の日時も記録できるようになりました（保存の前に確認が出ます）
+・カレンダーで、選んだ日に記録を追加できるようになりました。月のグリッドを左右にスワイプして、前月・次月へ移動することもできます
+・機種変更しても、記録は新しい端末へ自動では引き継がれません（暗号化の鍵が端末から出ないため）。その案内を追加しました。変更の前に、設定 > エクスポートとインポート で JSON をエクスポートし、新しい端末でインポートしてください
+・設定とエクスポート画面に、最後に JSON をエクスポートした日を表示します。ホームには、半年に一度ほど案内のカードを表示します（閉じられます）
+・ロック画面の「端末認証でロック解除」を、ボタンとして分かりやすい見た目にしました
+</ja>
+```
+
+---
+
 ## App Review の記録
 
 ### 1.0 (4) の却下（Guideline 1.1、2026-10-10）

@@ -139,4 +139,66 @@ VoiceOver のいずれも同じフォールバック先になる。`app/_layout.
   オンボーディングの「記録を保護しますか？」は「後で」で進む
 - 初回の Metro のバンドルは、iOS 向けに約50秒かかる（「Bundling 71%…」が出ている間は待つ）
 - シミュレータの言語が日本語の場合、時刻表示の既定は24時間になる（12時間表記は、設定 > 時刻表示で切り替える）
+- **Metro を使わずに確認するなら、Release 構成でビルドする**（2026-12-06）。`xcodebuild -workspace SoloUs.xcworkspace -scheme SoloUs -configuration Release -sdk iphonesimulator -destination 'id=<UDID>' ONLY_ACTIVE_ARCH=YES build`。初回は Pods 全体のコンパイルで十数分かかる。その前に `expo prebuild --platform ios --no-clean --no-install` で、`ios/` の版と buildNumber を `app.json` に合わせる（Info.plist が古いままになる）
+- **`idb ui tap` は、短いタップだと `Switch`（アプリロックのトグル）に効かないことがある。** `--duration 0.15` を付けると効く
+- **日時の一覧（`OptionListPopover`）は、選択中の値が中央に来るように開く。** 行の座標は開くたびに変わるので、`describe-all` で読み直してからタップする（前回の座標を使うと、別の値を選ぶ）
+- **App Lock をオンにして解除ボタンを押すと、システムの「iPhone のパスコードを入力」画面が出る**（2026-12-06）。このシミュレータのパスコードは不明で、解除はできなかった。✕で閉じると、ロック画面に戻る
 
+
+## Android 版への追従（iOS の更新の出し方、2026-12-06）
+
+iOS 1.0.0 (4) が 2026-11-24 に公開されていたと気づいた 2026-12-06 時点で、Android は 1.0.7 まで進んでいた。そのときの整理と、以後の方針。
+
+### 基本の考え方
+
+- **コードは1本（`main`）。iOS 用のブランチも、変更の移植も要らない。** 追従は、`main` をそのまま iOS ビルドして出すだけ。`app.json` の `version` は iOS と共通で、`buildNumber` は `eas build -p ios` の `autoIncrement` で iOS だけが上がる（ビルド後に `app.json` の差分をコミットして揃える）。1.0.0 から 1.0.7 へ飛んでもよい（Apple は増えていれば受け付ける）
+- 1.0.0 (4)（`ios-1.0.0-4`）から 1.0.7 までは、`package.json`・`database/migrations/`・`schema.ts` に差分が無い。`database/key.ts` と `plugins/withIosSceneDelegate.js` はコメントだけの変更で、生成されるコードは同じ。差分の大半は Android 専用（R8、バックアップ除外、縦向き plugin、pager-view の patch、Health Connect）で、iOS に載るのは共有 JS の変更だけ
+
+### 公開版の対応表（スナップショット。提出・公開のたびに更新する）
+
+| | 版 | 状態 | tag |
+|---|---|---|---|
+| iOS | 1.0.0 (4) | App Store で公開（2026-11-24） | `ios-1.0.0-4`（後付け） |
+| Android | 1.0.7（versionCode 13） | 製品版で審査へ提出（2026-12-06） | `android-1.0.7-13`（後付け） |
+
+状態は 2026-12-06 時点の記録。最新は、この表より README と各ストアの Console を優先する。
+
+### tag の運用
+
+- 提出のたびに、ビルド元のコミット（ビルド後に `app.json` を揃えたコミット）へ annotated tag を打つ。iOS は `ios-<version>-<buildNumber>`、Android は `android-<version>-<versionCode>`。
+- 後付けの tag は、メッセージに「後付け」「推定」と書く。上の2つは後付けで、ビルド元は `app.json` の履歴と docs の記録からの推定（作業ツリーがきれいな状態でそのコミットからビルドしたかは、履歴からは確認できない）
+- tag の `git push` も、ブランチの push と同じく、指示があったときだけ行う
+
+### iOS はまとめて出す。優先して出す条件
+
+- **Android と同じ頻度では出さない。** 理由は、提出のたびに Guideline 1.1 で却下されうるリスクがあること（2026-10-10 の却下は、原因の語句が特定されないまま通った。更新の What's New や審査メモにも、同じ配慮が要る）と、iPhone 8 の TestFlight 確認の手間。**審査の長さは理由にしない**（初回の約8週間は、却下と返信待ちを含む期間で、更新の審査の目安ではない）
+- 次のどれかがあるときは、まとめるのを待たず出す。いずれも**公開版からの更新確認が必須**
+  - DB の migration の追加
+  - Expo / RN / ネイティブ依存の更新（SDK 58 への更新を含む）
+  - iOS に効く plugin の変更（`withIosSceneDelegate.js`、`enableSceneSupport` への乗り換えなど）
+  - iOS 固有の不具合の修正
+
+### iOS の更新を出す前の確認
+
+- **iOS Simulator（iPhone 18 Pro）で、共有 JS の変更を一通り確認する。** 1.0.0 (4) 以降に入った変更の範囲は、`git diff ios-1.0.0-4..HEAD --stat -- . ':!docs' ':!README.md'` で見る
+- **公開版からの更新は、iPhone 8 の実機で確認する。** 先に App Store 版を入れておき、その上に TestFlight 版を上書きすれば、データを残したまま本物の更新経路を確かめられ、TestFlight の確認と1回で済む。migration が無い更新なら、Simulator で旧版を再現しない（旧コミットの prebuild とフルビルドが、ファンレス機で二重になる）。**migration を足した更新では、この確認を省かない**
+- What's New は、Play のリリースノート（[store-listing.md](store-listing.md)）から、iOS で意味のある項目だけを集める。Play 専用の項目（Health Connect、バックアップ除外、縦向き、R8）は外す。説明文（概要）は変えない。下書きは [app-store-listing.md](app-store-listing.md)「What's New（バージョン情報）」
+
+### iOS Simulator での確認の記録（2026-12-06）
+
+`main`（`31de54d`）を、iPhone 18 Pro のシミュレータ（日本語、Release 構成、1.0.7 (4)）に、このアプリを消した直後の状態から入れて確認した。**iPhone 8 の実機（TestFlight）は未確認。**
+
+確認できたこと（`idb` のアクセシビリティの木とスクリーンショット）:
+
+- 記録を追加の日時セレクタ（`DateTimeSelector`）: 矢印（分は 27 → 30 → 25 と、5分刻みに寄る。時の増減）、数字をタップして開く一覧（選択中の値が中央に来る、12月は31日まで、画面内に収まる）、未来の日時で「ソロ」を押したときだけ出る確認アラート（キャンセルで戻る）
+- 一覧を開いたままバックグラウンドへ送り、戻ったとき、ロック画面（「端末認証でロック解除」。ボタンの見た目になっている）が一覧を完全に覆い、背後の要素は読み上げの木にも出ない
+- カレンダー: 月グリッドの左右スワイプで前月・次月へ移る、一覧の左右スワイプでタブが切り替わる（サマリー → カレンダーへ戻る）、戻ったあとも月スワイプが効く、日を選んでの「この日に記録を追加」（選んだ日＋現在時刻が入り、保存するとカレンダーに反映される）
+- 記録済みの編集画面: ネイティブの日時 picker（ホイール）が開く。削除の確認に Health Connect の文言は出ない
+- 設定: HEALTH の項目は出ない。データの欄に、まだ JSON をエクスポートしていない旨の機種変更の案内が出る。バージョンは 1.0.7
+
+確認していないこと:
+
+- iPhone 8 実機での表示と、公開版（1.0.0 (4)）からの上書き更新（上の「iOS の更新を出す前の確認」）
+- Home の「機種変更の前に、エクスポートを」カード（半年に一度ほど出る条件の確認は、単体テスト `lib/__tests__/backupReminder.test.ts` のみ）
+- App Lock の解除に成功した後の動き（シミュレータのパスコードが不明で解除できなかった。この版で変わったのは、ロック画面のボタンの見た目だけ）
+- 英語表示、VoiceOver、大きな文字サイズ
