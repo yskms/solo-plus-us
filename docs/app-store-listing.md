@@ -149,6 +149,24 @@ Solo + Us は、性行為（セックス）と自慰行為（オナニー）を�
 
 ---
 
+## ヘッダ（「アプリプレビューとスクリーンショット」の「ヘッダ」、言語ごと）
+
+- en-US：`assets/images/app-store-header-3840x1646.png`
+- ja：`assets/images/app-store-header-3840x1646-ja.png`
+
+名前とサブタイトルを、上の文面のとおり描いている（「Solo + Us」の下に、名前の後半とサブタイトル）。アップロード後、ASC のプレビューで、どの向きでも文字が切れないか確かめる。
+名前・サブタイトルを変えたら、ヘッダも作り直す（`assets/store-screenshots/ios/build-header.sh`。元画像は `ios/raw/app-store-header-base.png`、ロゴと背景だけを使う）。
+却下されて承認済みの文面へ戻すときは、ヘッダも外すか、元画像（タグライン「Private. Offline. Yours.」）に戻す。
+
+```
+cd assets/store-screenshots/ios
+AB="/System/Library/Fonts/Supplemental/Arial Black.ttf"
+./build-header.sh raw/app-store-header-base.png ../../images/app-store-header-3840x1646.png 'Sex Tracker' 'Self-pleasure & partner log' "$AB" "$AB"
+./build-header.sh raw/app-store-header-base.png ../../images/app-store-header-3840x1646-ja.png '性行為・自慰行為の記録' '回数や間隔の変化を、数字で確認' "/System/Library/Fonts/ヒラギノ角ゴシック W7.ttc" "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc"
+```
+
+---
+
 ## App Review に関する情報（言語共通）
 
 - サインイン情報：「サインインが必要です」のチェックを外す（ログイン機能が無い）
