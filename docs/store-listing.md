@@ -350,7 +350,7 @@ en は、2段落目を足すだけ（1段落目は変えない。英語は「lif
 **この更新の後に、ページを更新する（必要）。** 公開されたら、ブランチを切って次を直す（`public/index.html`・`public/ja/index.html`）：
 - ヒーローの1段落目を、Play の1段落目と同じ文にする（ja「Solo + Us は、性行為（セックス）とオナニー（自慰行為）を記録するトラッカーアプリです。パートナーとの時間も、ひとりの時間も、自分だけのライフログとして残せます。」、en「Solo + Us is a private log for sex and masturbation (self-pleasure), whether you are on your own or with a partner.」）。2・3段落目は今のまま（すでに同じ文）
 - title・meta description・og・JSON-LD、見出し（h1）は、変えない（簡単な説明に合わせてあり、簡単な説明は変えていない）
-- CLAUDE.md の「masturbation はページにも書かない」の注記と、「ヒーローの本文は掲載文とは別の文面」の記述（この docs の「ウェブサイト」の段落）を、揃えた形に直す。`/ios/` は、Appleの決着まで変えない
+- CLAUDE.md の「masturbation はページにも書かない」の注記と、「ヒーローの本文は掲載文とは別の文面」の記述（この docs の「ウェブサイト」の段落）を、揃えた形に直す。`/ios/` は、承認された今の文面のまま変えない（CLAUDE.md の「紹介ページ」の節）
 
 基準値（2026-11-23 取得。Play のウェブ検索、ログアウト・個人化なし）：
 

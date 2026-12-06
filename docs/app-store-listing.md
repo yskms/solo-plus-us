@@ -336,11 +336,16 @@ Android 用で、制約の対象ではない。
 2026-10-29 の時点では、`public/index.html`（`https://yskms.github.io/solo-plus-us/`）が、
 Play のストア掲載情報の「ウェブサイト」欄であり、App Store Connect の「サポート URL」でもあった。
 
-- **文面を触らない**：Apple がマーケティングの語句を指摘しているので、決着するまで
+- **文面を触らない**：Apple がマーケティングの語句を指摘していたので、決着するまで
   title・description・本文を書き足さず、言い換えない。og・JSON-LD の description は、
-  meta description をそのまま写したもの
+  meta description をそのまま写したもの。**2026-11-24 に、この文面のままで App Store 版が
+  公開された。** 決着はしたが、通った文面を変えると、次の提出で同じ指摘を呼びうるので、
+  今も変えない（変えるときはユーザーに確認する）
 - **App Store のリンクと `/ja/` は足さない**：決着して文面が定まってから足す。JSON-LD の
-  `operatingSystem` は `Android` のままで、iOS が公開されたら `"iOS, Android"` にする
+  `operatingSystem` は `Android` のままで、iOS が公開されたら `"iOS, Android"` にする。
+  **→ 2026-12-06 に、`/ios/` へ App Store のバッジ（`https://apps.apple.com/us/app/solo-us/id6817953901`）と
+  `"iOS, Android"` を足した**（ブランチ `feat/ios-page-app-store-badge`、マージ前）。`/ja/` は
+  Android 用なので足さない（下の節と同じ）
 - **Google Play のバッジは、審査中でも載せたままにする**（ユーザーが判断。2026-10-29）。
   RE:TR4CKS の紹介ページ（iOS のサポート・マーケティング URL）も、App Store・Google Play の
   両バッジを載せたまま iOS 1.1.1・1.2.0 が公開されているため。**Apple が他プラットフォームの
@@ -376,6 +381,7 @@ canonical・og:url は `/ios/`）→ ② ユーザーが App Store Connect の�
   は、ルートが iOS のサポート URL を兼ねていたための制約だった。2026-11-21 に `public/ja/index.html`
   として作成した。ルートは英語、`/ja/` は日本語の静的ページ）
 - App Store のリンクは `/ios/` に、iOS が公開されてから足す。ルートには足さない
+  （2026-12-06 に `/ios/` へ足した。バッジは Apple 公式の SVG を `developer.apple.com` から読み込む）
 - sitemap と、ハブ（`yskms.github.io`）からのリンクは、新しいページを足す前に必ず見直す
   （yskms-marketing の `docs/site-plan.md`）。ハブのカードの説明は、2026-10-31 に、ルートの文面に
   合わせて直した（`yskms.github.io` の `0d364fd`。英語「Private sex and self-pleasure log」、
