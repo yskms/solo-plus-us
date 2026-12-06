@@ -4433,3 +4433,12 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
 - `mapping.txt.gz` は `docs/_local/mapping/1.0.7-vc13-hc/`（gitignore 済み）。AAB（SHA-256 `3761b375…a6fce`）は、審査に出したので 2026-12-06 に削除した
 - リリースノートの下書きは [docs/store-listing.md](docs/store-listing.md)「リリースノート（v1.0.7 / versionCode 13）」
 - 内部テストは省略し、製品版で審査に提出した（ユーザーの判断）。Pixel 3 の実機での確認は、ユーザーが済ませたと報告した（どのビルドかは記録なし）。**提出した AAB 自体の内部テストでの確認は未実施**
+
+### iOS 1.0.7 (5) を App Store Connect へアップロード（2026-12-06）
+
+iOS 1.0.0 (4) の公開（2026-11-24）の後、Android の 1.0.1〜1.0.7 の変更をまとめて載せる最初の iOS の更新。方針・確認の記録・What's New の下書きは、[docs/ios-notes.md](docs/ios-notes.md)「Android 版への追従」と [docs/app-store-listing.md](docs/app-store-listing.md)「What's New（バージョン情報）」。
+
+- `main`（`147af5f`）から `eas build --local -p ios --profile production`（`nice -n 10`、`FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT=120`）でビルドし、`eas submit -p ios --profile production --path <ipa> --non-interactive` で App Store Connect へアップロードした。`app.json` の `ios.buildNumber` は 4→5（`autoIncrement`。`version` は 1.0.7 のまま、`android.versionCode` は 13 のまま）。tag は `ios-1.0.7-5`（ローカルのみ、未 push）
+- ipa の確認（2026-12-06）: Bundle ID `com.yskms.soloplusus`、1.0.7 (5)、最低 iOS 16.4（iPhone 8 の 16.7 に入る）、`get-task-allow` が false の配布用署名、サイズは約 23 MB。アップロード後に、この ipa は削除した
+- **Apple の処理（5〜10分）が終わった後、App Store Connect で、このビルドの暗号化の質問に答える。** `app.json` に `ITSAppUsesNonExemptEncryption` を書いていないので、ビルドごとに回答する運用。回答の方針は [docs/app-store-listing.md](docs/app-store-listing.md)「輸出コンプライアンス（暗号化）」（標準的な暗号化アルゴリズム、フランスは配信国から除外済み。Apple の公式ヘルプを、提出のたびに再確認する）
+- **未実施**: TestFlight での iPhone 8 実機確認（App Store 版 1.0.0 (4) の上に上書き。migration が無いので、データは残る）、App Store Connect でのバージョン 1.0.7 の作成、What's New の入力、ビルドの選択、審査への提出
