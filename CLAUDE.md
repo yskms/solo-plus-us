@@ -8,7 +8,7 @@
 
 | 作業 | 読むファイル |
 |---|---|
-| iOS のビルド・TestFlight、UIScene、戻るボタン・UndoSnackbar、Android に追従する iOS の更新（公開版の対応表・tag・出す条件・What's New） | `docs/ios-notes.md` |
+| iOS のビルド・TestFlight、UIScene、戻るボタン・UndoSnackbar、Android に追従する iOS の更新（提出した版の記録・tag・出す条件・What's New） | `docs/ios-notes.md` |
 | Health Connect の同期・切断・全削除、ビルド分離、`EXPO_PUBLIC_*` | `docs/health-connect-dev-notes.md` |
 | Health Connect 対応版のリリース準備（健康アプリ申告の HC 欄、審査の懸念、データセーフティ・掲載文・カテゴリの見直し） | `docs/health-connect-release.md` |
 | ネイティブモジュール追加、Android のリリースビルド・AAB 確認、R8、バックアップ除外、ダーク/ライト切替 | `docs/android-build-notes.md` |

@@ -152,22 +152,24 @@ iOS 1.0.0 (4) が 2026-11-24 に公開されていたと気づいた 2026-12-06 
 ### 基本の考え方
 
 - **コードは1本（`main`）。iOS 用のブランチも、変更の移植も要らない。** 追従は、`main` をそのまま iOS ビルドして出すだけ。`app.json` の `version` は iOS と共通で、`buildNumber` は `eas build -p ios` の `autoIncrement` で iOS だけが上がる（ビルド後に `app.json` の差分をコミットして揃える）。1.0.0 から 1.0.7 へ飛んでもよい（Apple は増えていれば受け付ける）
-- 1.0.0 (4)（`ios-1.0.0-4`）から 1.0.7 までは、`package.json`・`database/migrations/`・`schema.ts` に差分が無い。`database/key.ts` と `plugins/withIosSceneDelegate.js` はコメントだけの変更で、生成されるコードは同じ。差分の大半は Android 専用（R8、バックアップ除外、縦向き plugin、pager-view の patch、Health Connect）で、iOS に載るのは共有 JS の変更だけ
+- 1.0.0 (4)（`ios-1.0.0-4`）から 1.0.7 までは、`package.json`・`database/migrations/`・`schema.ts` に差分が無い。`database/key.ts` と `plugins/withIosSceneDelegate.js` はコメントだけの変更（plugin が生成する `SceneDelegate.swift` のコメントの文面は変わるが、動作は同じ）。差分の大半は Android 専用（R8、バックアップ除外、縦向き plugin、pager-view の patch、Health Connect）で、iOS に載るのは共有 JS の変更だけ
 
-### 公開版の対応表（スナップショット。提出・公開のたびに更新する）
+### 提出した版の記録（追記専用。公開が分かったら、その列だけ埋める）
 
-| | 版 | 状態 | tag |
-|---|---|---|---|
-| iOS | 1.0.0 (4) | App Store で公開（2026-11-24） | `ios-1.0.0-4`（後付け） |
-| Android | 1.0.7（versionCode 13） | 製品版で審査へ提出（2026-12-06） | `android-1.0.7-13`（後付け） |
+| ストア | 版 | tag | 提出 | 公開が分かった日（確認元） |
+|---|---|---|---|---|
+| iOS | 1.0.0 (4) | `ios-1.0.0-4`（後付け） | 2026-10-01（10-10 に却下、11-04 に再提出） | 2026-11-24（App Store Connect のメール） |
+| Android | 1.0.6（versionCode 12） | なし（後付けしていない） | 2026-11-20 | 2026-11-23 までに（ユーザーの報告） |
+| Android | 1.0.7（versionCode 13） | `android-1.0.7-13`（後付け） | 2026-12-06 | 未確認 |
 
-状態は 2026-12-06 時点の記録。最新は、この表より README と各ストアの Console を優先する。
+**「今、ストアで公開されている版」は、この表に書かない。** 審査の結果で変わり、書き換え続けないと古くなって誤りの元になる（Android 1.0.7 は、提出しただけで、公開されたとは限らない）。現在の公開版は、各ストアの Console と README で見る。この表は、どのビルドをどのコミットから出したか（追従の差分の起点）を残すためのもの。
 
 ### tag の運用
 
-- 提出のたびに、ビルド元のコミット（ビルド後に `app.json` を揃えたコミット）へ annotated tag を打つ。iOS は `ios-<version>-<buildNumber>`、Android は `android-<version>-<versionCode>`。
+- 提出のたびに、ビルド元のコミット（ビルド後に `app.json` を揃えたコミット）へ annotated tag を打つ。iOS は `ios-<version>-<buildNumber>`、Android は `android-<version>-<versionCode>`
+- **tag は「提出したビルド」の印で、公開された印ではない。** 審査で却下されて出し直すと、`versionCode` / `buildNumber` が変わるので、新しい名前の tag を足す。旧い tag は、提出した事実の記録として残す（公開されたかは、上の表の最後の列）
 - 後付けの tag は、メッセージに「後付け」「推定」と書く。上の2つは後付けで、ビルド元は `app.json` の履歴と docs の記録からの推定（作業ツリーがきれいな状態でそのコミットからビルドしたかは、履歴からは確認できない）
-- tag の `git push` も、ブランチの push と同じく、指示があったときだけ行う
+- **tag は `git push` だけでは送られない。** push は、ブランチと同じく、指示があったときだけ行う。送るときは `git push origin ios-1.0.0-4 android-1.0.7-13` のように名指しする（`--tags` は、意図しない tag まで送るので使わない）
 
 ### iOS はまとめて出す。優先して出す条件
 
@@ -182,6 +184,7 @@ iOS 1.0.0 (4) が 2026-11-24 に公開されていたと気づいた 2026-12-06 
 
 - **iOS Simulator（iPhone 18 Pro）で、共有 JS の変更を一通り確認する。** 1.0.0 (4) 以降に入った変更の範囲は、`git diff ios-1.0.0-4..HEAD --stat -- . ':!docs' ':!README.md'` で見る
 - **公開版からの更新は、iPhone 8 の実機で確認する。** 先に App Store 版を入れておき、その上に TestFlight 版を上書きすれば、データを残したまま本物の更新経路を確かめられ、TestFlight の確認と1回で済む。migration が無い更新なら、Simulator で旧版を再現しない（旧コミットの prebuild とフルビルドが、ファンレス機で二重になる）。**migration を足した更新では、この確認を省かない**
+  - **iPhone 8 に実際の記録が入っているなら、上書きの前に Export（JSON）を取り、保存先にファイルがあることを確かめてから行う。** 共有シートは保存の成否を返さない。iOS の DB は OS のバックアップから除外していて（D-07）、migration に不具合があって壊れても、OS 側からは戻せない。JSON で戻せるのは記録と、記録項目・表示・言語の設定だけで、App Lock・スクリーンショットの設定は戻らない（CLAUDE.md の「DBスキーマ変更後の実機テストはmigrationを確認する」、`docs/device-testing-notes.md` と同じ扱い）
 - What's New は、Play のリリースノート（[store-listing.md](store-listing.md)）から、iOS で意味のある項目だけを集める。Play 専用の項目（Health Connect、バックアップ除外、縦向き、R8）は外す。説明文（概要）は変えない。下書きは [app-store-listing.md](app-store-listing.md)「What's New（バージョン情報）」
 
 ### iOS Simulator での確認の記録（2026-12-06）
@@ -195,10 +198,11 @@ iOS 1.0.0 (4) が 2026-11-24 に公開されていたと気づいた 2026-12-06 
 - カレンダー: 月グリッドの左右スワイプで前月・次月へ移る、一覧の左右スワイプでタブが切り替わる（サマリー → カレンダーへ戻る）、戻ったあとも月スワイプが効く、日を選んでの「この日に記録を追加」（選んだ日＋現在時刻が入り、保存するとカレンダーに反映される）
 - 記録済みの編集画面: ネイティブの日時 picker（ホイール）が開く。削除の確認に Health Connect の文言は出ない
 - 設定: HEALTH の項目は出ない。データの欄に、まだ JSON をエクスポートしていない旨の機種変更の案内が出る。バージョンは 1.0.7
+- JSON のインポート（同日、2回目の確認）: iOS のファイルピッカーでファイルを選ぶ → 「1件の記録が見つかりました」の確認 → 「新しい記録だけを追加」で追加完了、まで動く。取り込んだ記録は、Home の「直近の記録」「最近の記録」に出る。試験用の JSON は、Simulator の「このiPhone内」（`.../AppGroup/<group.com.apple.FileProvider.LocalStorage>/File Provider Storage/`）に置いた（確認後に削除した）
 
 確認していないこと:
 
 - iPhone 8 実機での表示と、公開版（1.0.0 (4)）からの上書き更新（上の「iOS の更新を出す前の確認」）
-- Home の「機種変更の前に、エクスポートを」カード（半年に一度ほど出る条件の確認は、単体テスト `lib/__tests__/backupReminder.test.ts` のみ）
+- Home の「機種変更の前に、エクスポートを」カード。**出ているところは見ていない。そして、JSON のインポートでは、出せない。** インポートが終わると、`reminderDismissedAt` を現在時刻にする（`app/settings/data.tsx` の `markReminderHandledAfterImport`。復元は、バックアップを使ったとみなす）ため、作成日時を 249 日前にした JSON を取り込んでも、カードは出なかった（2026-12-06、Simulator で確認）。カードが出るのは、最古の記録の作成日時・最後のエクスポート・最後にカードを閉じた日のうち、最も新しい日から 180 日後（`lib/backupReminder.ts`）なので、今の実機でも出ない。早くて、Android の利用者は 2027 年 3 月ごろ、iOS の公開後に使い始めた利用者は 2027 年 5 月ごろ。**描画を見るなら、`BACKUP_REMINDER_INTERVAL_DAYS` を一時的に 0 にしたローカルビルド（コミットしない）で、カードの表示と「エクスポートを開く」「閉じる」の動きだけ確かめる。** 判定そのものは、単体テスト `lib/__tests__/backupReminder.test.ts`
 - App Lock の解除に成功した後の動き（シミュレータのパスコードが不明で解除できなかった。この版で変わったのは、ロック画面のボタンの見た目だけ）
 - 英語表示、VoiceOver、大きな文字サイズ
