@@ -8,8 +8,10 @@ App Store Connect の「iOS アプリ バージョン 1.0」ページと「ア�
   （性行為・自慰行為を名指しで書く。store-listing.md「書くときに守ったこと」）、この
   App Store 版から独立した。**この App Store 版は従来の方針のまま**（詳細項目の個別名
   〔オーガズム / 射精〕を出さない）で、変えるかどうかは別に決める（2026-10-31 時点で
-  未着手）。医療効果を主張しない、実装していないこと（同期・共有・通知など）を書かない、
-  は両方に共通
+  未着手）。**2026-12-06 に、ユーザーが Play 寄りへ差し替える挑戦を提案し、案を書いた**
+  （下の「検索で見つけてもらうための掲載文の差し替え案」。**状態は未反映で、このファイルの
+  上の文面が、今の承認済みの文面**）。医療効果を主張しない、実装していないこと（同期・
+  共有・通知など）を書かない、は両方に共通
 - **iOS で書き換えた点**：「アプリ履歴でのプレビュー非表示」→「App Switcher での
   ぼかし」、「指紋 / 顔」→「Face ID / Touch ID」。Health Connect は iOS に
   存在しないため、どちらの言語でも一切触れない
@@ -237,6 +239,9 @@ No sign-in is required. App Lock is off by default, so every screen is reachable
 This is an update to version 1.0, which was released on November 24. It includes the changes made since then: a redesigned date and time input on the Add Activity screen, adding an activity to a selected day from the Calendar tab, swiping the month grid on the Calendar tab, a note and a periodic reminder card about moving records to a new phone, and a more button-like unlock button on the lock screen. There are no changes to permissions, and existing records are kept as they are. The app description is unchanged.
 ```
 
+**名前・サブタイトル・概要も同じ更新で変える場合は、最後の「The app description is unchanged.」が事実と違う。**
+その文を、下の「検索で見つけてもらうための掲載文の差し替え案」の審査メモの文に差し替える。
+
 ### 輸出コンプライアンス（暗号化）
 
 SQLCipher（AES）を OpenSSL 実装で使うため、「標準的な暗号化アルゴリズム
@@ -306,6 +311,186 @@ iOS Simulator で動くことを確認した（2026-12-06。範囲と未確認�
 ・ロック画面の「端末認証でロック解除」を、ボタンとして分かりやすい見た目にしました
 </ja>
 ```
+
+---
+
+## 検索で見つけてもらうための掲載文の差し替え案（2026-12-06、ユーザー提案。状態: 未反映）
+
+きっかけ（2026-12-06、ユーザー）：App Store で「sex tracker」などと検索しても出てこない。Android（Play）と同じような
+アプリ名・説明に差し替え、機能をきちんと紹介する文言を入れたい。別のアプリ（わりかん生活）は、リリース時に却下されたが、
+更新では通った事例がある。**正確な内容を書いたうえで、1.0.7 の更新で挑戦する。**
+
+### 確認したこと
+
+- **Apple が検索に使うのは、名前・サブタイトル・キーワード（100文字）・プライマリカテゴリ、と利用者の行動。概要（description）とプロモーション用テキストは、検索に使われない**
+  （Apple 公式の検索の説明）。つまり、**見つけてもらうために変えるのは、名前・サブタイトル・キーワード**。概要は、検索ではなく、
+  ページを開いた人に機能を正しく伝えるための欄（Guideline 2.3 の正確さ）
+- 2026-12-06 時点（iTunes Search API、`entity=software`、`limit=200`、`trackId` 6817953901）。**ブランド名の検索は出る。一般語は出ない**。
+  API は、アプリ内の検索と順位が違いうる。また、「sex log」「masturbation tracker」「self pleasure」（US）は、API の結果が 0 件で、測れない
+  （成人向けの語を API が返さないとみられる。実機の App Store の検索で、手で確認する）
+
+| 国 | 検索語 | 順位（2026-12-06、反映前） |
+|---|---|---|
+| US | solo + us | **2位**（88件） |
+| US | sex tracker / sex diary / intimacy log | 出ない（159 / 177 / 177件） |
+| JP | solo + us | **1位**（45件） |
+| JP | セックス 記録 / 性行為 記録 / 自慰行為 記録 / オナニー 記録 | 出ない（19 / 27 / 10 / 10件） |
+| JP | オナニー / セックス / ライフログ | 出ない（104 / 157 / 185件） |
+
+- 同じ種類の語を名前に入れた他のアプリが、公開されている（「Sex Tracker」「Sex Diary」「セックス記録」の系統。年齢制限 17+ 以上）。
+  **通る前例はあるが、審査の結果を保証しない**（競合名は、公開される docs に書かない）
+- **1.0 (4) の却下（Guideline 1.1）は、原因の語句が特定されないまま、掲載文を変えずに再提出して通った**（下の「App Review の記録」）。
+  どの語が引っかかったかは、いまも分からない。**今回の案は、却下のときより、直接的な語を、明確に足す**。通る保証は無い
+- 申告済みの年齢制限は 18+（「成人向けまたは露骨な表現のテーマ：頻繁」）。主題を名指しで書くことは、申告と矛盾しない
+
+### 案（en-US と ja。承認済みの文面からの変更を最小にした）
+
+**変えるもの：** 名前、サブタイトル、キーワード、概要。プロモーション用テキストは、**この審査では変えない**
+（検索に効かず、審査なしで、いつでも差し替えられる。承認の後に、別に試す）。**変えないもの：** スクリーンショット
+（露骨な語を使わない見出しのまま）、カテゴリ（ライフスタイル）、サポート URL とマーケティング URL（`/ios/`。CLAUDE.md の
+「`/ios/` の文面は変えない」。変えるなら別の判断）、年齢制限、App のプライバシー。
+
+**入れない語：** 詳細項目の個別名（オーガズム / orgasm、射精 / ejaculation）、競合のアプリ名、価格・広告の有無を売りにする語を名前・サブタイトルに。
+アプリが実際に持たない機能（同期・共有・通知・Health Connect）。
+
+名前・サブタイトルは、App Store Connect の「アプリ情報」（ローカライズ可能な情報）の欄。キーワード・概要・プロモーション用テキストは、バージョンのページの欄。
+**名前・サブタイトルは、編集できるバージョン（「提出準備中」）があるときだけ変えられる。**
+
+```
+<en-US>
+名前（22文字）
+Solo + Us: Sex Tracker
+
+サブタイトル（27文字）
+Self-pleasure & partner log
+
+キーワード（99文字）
+masturbation,private,diary,journal,couple,intimacy,calendar,encrypted,offline,mood,selfcare,lifelog
+
+<ja>
+名前（22文字）
+Solo + Us: 性行為・自慰行為の記録
+
+サブタイトル（16文字）
+ソロもパートナーも、ライフログに
+
+キーワード（65文字）
+セックス,オナニー,トラッカー,日記,カップル,夫婦,恋人,暗号化,オフライン,カレンダー,セルフケア,気分,ロック,プライベート
+```
+
+- 名前は、Play の名前と同じ（2026-10-31 に決定した、en「Solo + Us: Sex Tracker」、ja「Solo + Us: 性行為・自慰行為の記録」）。端末上の名前は「Solo + Us」のまま
+- **サブタイトルとキーワードで、同じ語を繰り返さない**（Apple が名前・サブタイトルを別にインデックスするので、重複は100文字の枠の無駄）。en は、名前の
+  solo / us / sex / tracker と、サブタイトルの self-pleasure / partner / log を、キーワードから除いた。ja は、名前の性行為 / 自慰行為 / 記録と、サブタイトルの
+  ソロ / パートナー / ライフログを除いた
+- **一番目立つ名前とサブタイトルには、Play の簡単な説明と同じ程度の語（sex、self-pleasure、性行為・自慰行為）までに留めた。** 「masturbation」「セックス」「オナニー」は、
+  見えないキーワード欄と、概要の冒頭に置く（Play で 2026-11-23 に公開された、同じ位置づけ）。ja のサブタイトルの「ライフログ」は、Play の詳しい説明で足した語（検索語としての効果は未検証。
+  Play の基準値では、足す前は 30〜50 件の中に出なかった）
+- en のキーワードは、承認済みの「wellness」「health」「tracker」「partner」「relationship」を外した（名前・サブタイトルと重複するもの、100文字に収まらないもの、医療・健康管理と
+  誤解されうるもの）。ja も、承認済みの「ウェルネス」「パートナー」を外した。**ASC の欄が文字数を数える。入らなければ、後ろの語から削る**
+
+```
+<en-US> 概要（承認済みの文面からの変更は、冒頭2段落と、機能の説明の追記。それ以外は同じ）
+Solo + Us is a private log for sex and masturbation (self-pleasure), whether you are on your own or with a partner.
+
+Just as you might track your steps or sleep, you can track your sex life too. Over time, you can see changes in frequency that you might not have noticed otherwise.
+
+Everything stays on your device. There is no account to create, no server to sync with, and no advertising. Your records are stored locally in an encrypted database.
+
+RECORD IN SECONDS
+Open the app and tap once for Solo or Partnered. If you tap by mistake, you can undo it immediately. Recorded the wrong day or time? You can change it afterwards. You can also pick any date and time, in the past or the future, with arrows or a list (a future time asks you to confirm before it is saved).
+
+TRACK ONLY WHAT YOU WANT
+Details are always optional and never asked for while recording. Turn on just the ones you care about (protection, duration, mood before and after, and a free-text note) and add them later, on the days you want to. You can also set a default value so a detail is filled in for you.
+
+SEE YOUR PATTERNS
+Today shows this month at a glance, with a solo and partnered breakdown and your most recent entries. Calendar gives you a month view and the entries for any day. Swipe the month left or right to move between months, and add an entry to a past day right from the calendar. Summary shows your totals, the solo/partnered split, and your average interval between entries.
+
+BUILT FOR PRIVACY
+- Encrypted local database, excluded from iCloud backup
+- App Lock with Face ID, Touch ID or your passcode
+- The app is blurred in the app switcher
+- Optional screenshot blocking
+- No account, no ads, no tracking
+
+YOUR DATA IS YOURS
+Export a full JSON backup at any time, or a CSV for your own analysis. Import a backup to restore your records, either adding only new entries or replacing everything. Your data stays portable and under your control. Your records do not carry over to a new phone automatically, because the encryption key never leaves your device. Before you switch phones, export a JSON backup and import it on the new one. About every six months, Home also shows a card that reminds you to back up (you can close it).
+
+Available in English and Japanese.
+```
+
+```
+<ja> 概要（承認済みの文面からの変更は、冒頭の段落と、機能の説明の追記。それ以外は同じ）
+Solo + Us は、性行為（セックス）とオナニー（自慰行為）を記録するトラッカーアプリです。パートナーとの時間も、ひとりの時間も、自分だけのライフログとして残せます。
+
+歩数や睡眠を記録するように、性生活も記録してみませんか？なんとなく感じていた変化も、記録を続けることで数字として見えてきます。
+
+データはすべて端末の中に保存されます。アカウント登録は不要で、サーバーとの同期もなく、広告もありません。記録は端末内の暗号化されたデータベースに保存されます。
+
+数秒で記録できる
+アプリを開いて、「ソロ」か「パートナーと」を選ぶだけ。間違えて押しても、その場で取り消せます。日時を間違えたときは、あとから変更できます。矢印や一覧から、過去や未来の好きな日時を選んで記録することもできます（未来の日時は、保存の前に確認が出ます）。
+
+記録する項目は自分で選ぶ
+詳細項目の入力は常に任意で、記録のときに尋ねられることはありません。避妊、所要時間、前後の気分、自由記入のメモなどから、気になるものだけをオンにして、記録したい日にだけ書き足せます。既定値を設定して、自動で入力させることもできます。
+
+記録を振り返る
+「今日」では今月の件数と、ソロ / パートナーとの内訳、直近の記録をひと目で確認できます。「カレンダー」では月表示と、その日の記録の一覧が見られます。月は左右のスワイプで移動でき、カレンダーから過去の日に記録を追加することもできます。「サマリー」では合計、内訳、記録と記録の平均間隔が分かります。
+
+プライバシーのための設計
+・暗号化されたローカルデータベース（iCloud バックアップの対象外）
+・Face ID / Touch ID / パスコードによるアプリロック
+・App Switcher（アプリの切り替え画面）でアプリをぼかして表示
+・スクリーンショットのブロック（任意）
+・アカウント登録なし、広告なし、トラッキングなし
+
+データはあなたのもの
+いつでも JSON で完全なバックアップを書き出せます。分析用に CSV で書き出すこともできます。バックアップからの復元にも対応しており、新しい記録だけを追加するか、すべて置き換えるかを選べます。データはいつでも持ち出せ、あなたの手元で管理できます。暗号化の鍵は端末の外に出ないため、機種変更をしても記録は自動では引き継がれません。変更の前に JSON のバックアップを書き出し、新しい端末で読み込んでください。半年に一度ほど、ホームにバックアップをすすめるカードも表示します（閉じられます）。
+
+日本語と英語に対応しています。
+```
+
+概要の根拠：
+
+- iOS で意味のある機能だけを書いた。Health Connect は書かない。**「Everything stays on your device」「端末の中に保存」は、iOS では書いてよい**（iOS に Health Connect は無く、端末外へ書く経路が
+  無い。承認済みの文面も同じ）。Play の文面と、この点だけが逆になる（CLAUDE.md の「紹介ページ」の節の禁止は、Android の HC 同期がある文面とページに対するもの）
+- 機能の記述は、1.0.7 の中身と、`docs/ios-notes.md` の iOS Simulator での確認（日時セレクタ、未来の確認、カレンダーのスワイプと日を選んでの追加）に対応する。
+  **ホームのバックアップカードは、出る条件が「180日後」で、実機で見ていない**（ios-notes.md）。概要に書くのは、判定が単体テスト済みで、他のカードと同じ View のため
+- 「orgasm」「オーガズム」は入れない（Play の詳しい説明には入っているが、検索の効果が薄く、App Store の審査で引っかかるリスクだけが増える）
+- 「まず直接的に」でなく、**Play で公開済みで指摘が出ていない文面と同じ位置・同じ語だけを使った**（簡単な説明の語は名前とサブタイトルへ、詳しい説明の冒頭の語は概要の冒頭へ）
+
+### 審査メモ（この差し替えを同じ更新に入れるとき）
+
+上の「公開後の更新（1.0.7 以降）の審査メモ」の最後の文「The app description is unchanged.」を、次の2文に差し替える。審査担当者に、変えたことを隠さない。
+
+```
+The app name, subtitle, keywords and description were rewritten to state the app's purpose and features more directly. The app itself is unchanged in this respect: it records only a category (Solo/Partnered), a date and time, and optional details the user chooses, and it never displays sexual images or explicit descriptions.
+```
+
+### リスクと判断
+
+- **挑戦の中身：** 1.0 のとき Apple が「description を含むマーケティング」を指摘した（Guideline 1.1）。今回は、その同じ欄を、より直接的にする。却下される可能性はある。
+  **Apple の1.0 のときの警告（同種の提出を繰り返すとアカウントに措置）が、今も残る前提で、1回の提出で結果を見る。小さな言い換えを繰り返さない**
+- **推奨：1.0.7 に同梱する。** 新しいビルドは要らず（ビルド 5 のまま）、掲載文だけの却下なら、掲載文を直して再提出できる（ビルドの作り直しは不要）。
+  同梱しない場合は、メタデータを変えるためだけに、次のバージョンのビルドが要る（バージョンを上げ、Android と版がずれる）
+- **最悪の場合：** 1.0 のときは、却下から Apple の返信まで約3.5週間かかった（10/10 → 11/04）。同梱した場合、1.0.7 の更新も、その間公開されない。
+  iOS の利用者に急ぎの修正は無い（追従の内容は機能の追加）ので、許容できると見ている。**許容できないなら、1.0.7 は承認済みの文面で先に出し、掲載文の差し替えは次の更新に回す**
+- **却下されたときの戻し方：** 具体的な語の指摘があれば、その語だけ外して再提出する。指摘が曖昧なら、**このファイルの上の、承認済みの文面（名前「Solo + Us」、サブタイトル、キーワード、概要）へ全部戻して**再提出する
+  （名前・サブタイトルも、編集できる状態になる）。Resolution Center への質問は、1回だけにする（1.0 のとき、2通目に返信が無かった）
+- **公開される情報：** 掲載文は、どちらにしても公開される。この docs も公開される前提（CLAUDE.md）で、競合名は書いていない
+- **検索の効果は、保証できない。** 新しいアプリで、評価・インストールの蓄積が少ないので、名前に語を入れても、上位に出るとは限らない（Apple は、名前・サブタイトル・キーワードに加え、利用者の行動も使う）
+
+### 手順（ユーザーが App Store Connect で行う）
+
+1. 1.0.7 のページ（「提出準備中」）で、en-US と ja の、キーワードと概要を、上の文面に置き換える。プロモーション用テキストは、そのまま
+2. 「アプリ情報」で、en-US と ja の、名前とサブタイトルを置き換える（名前が他のアプリと重複すると、保存時にエラーが出る）
+3. 審査メモの最後の文を、上の2文に差し替える
+4. 他の項目（What's New、ビルド、リリース方法）は、1.0.7 の下書きのとおり。提出する
+
+### 結果の見方
+
+- 承認・公開されたら、**反映の2〜7日後に、上の表と同じ検索を取り直す**（iTunes Search API。同じ手順）。**1回で判断しない**（順位は国・端末・時期で変わる。インデックスの反映にも遅れがある）。
+  API で測れない語は、実機の App Store の検索で、手で見る
+- 順位が変わらなかった場合も、その結果を、この節に書く（「名前とサブタイトルとキーワードを変えても、一般語で出なかった」も、次の判断の材料）
+- 公開が済んだら、紹介ページ `/ios/` を変えるかを、別に決める（掲載文と食い違うため。変える場合は、先にユーザーに確認する。CLAUDE.md）
 
 ---
 
