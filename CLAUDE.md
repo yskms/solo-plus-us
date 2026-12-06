@@ -14,7 +14,7 @@
 | ネイティブモジュール追加、Android のリリースビルド・AAB 確認、R8、バックアップ除外、ダーク/ライト切替 | `docs/android-build-notes.md` |
 | `schema.ts`/migration を変えた後の実機テスト、adb のタップ無反応 | `docs/device-testing-notes.md` |
 | `t()`・翻訳キー・複数形 | `docs/i18n-notes.md` |
-| ストア掲載・紹介ページの文面、審査対応 | `docs/store-listing.md`、`docs/app-store-listing.md` |
+| ストア掲載・紹介ページの文面、審査対応 | `docs/store-listing.md`、`docs/app-store-listing.md`（Play の多言語の掲載文: `docs/store-listing-i18n.md`） |
 | 仕様・設計判断 | README「ドキュメント」の表（設計判断記録 v0.11 が正本） |
 
 ## ローカル iOS ビルドは M4 MacBook Air 移行後にブロック解除済み（2026-09-30 確認）
