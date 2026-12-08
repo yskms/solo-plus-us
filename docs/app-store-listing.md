@@ -462,6 +462,7 @@ Play のストア掲載情報の「ウェブサイト」欄であり、App Store
   meta description をそのまま写したもの。**2026-11-24 に、この文面のままで App Store 版が
   公開された。** 決着はしたが、通った文面を変えると、次の提出で同じ指摘を呼びうるので、
   今も変えない（変えるときはユーザーに確認する）
+  **→ 2026-12-08 に、この凍結はやめた**（CLAUDE.md「ストア掲載・審査への姿勢」。審査を理由に文面を凍結しない）
 - **App Store のリンクと `/ja/` は足さない**：決着して文面が定まってから足す。JSON-LD の
   `operatingSystem` は `Android` のままで、iOS が公開されたら `"iOS, Android"` にする。
   **→ 2026-12-06 に、`/ios/` へ App Store のバッジ（`https://apps.apple.com/us/app/solo-us/id6817953901`）と
