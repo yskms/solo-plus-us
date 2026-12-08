@@ -1,26 +1,27 @@
 # App Store 掲載情報（iOS）
 
-App Store Connect（ASC）に、上から順にコピペする文面。**今の内容は 1.0.7 で提出する文面**（2026-12-06。Play 寄りに、性行為・自慰行為を名指しする形へ変えた）。
+App Store Connect（ASC）に、上から順にコピペする文面。**今の内容は 1.0.7 (5) の再提出の文面**（2026-12-08）。
 
-- **状態：2026-12-06 に ASC へ反映済み（en・ja の全欄、名前・サブタイトル、en のヘッダ。2026-12-06 に 1.0.7 (5) を審査へ提出）。** ストアに出ている承認済みの文面（1.0、名前「Solo + Us」）は、`git show f41b186:docs/app-store-listing.md` の上半分。却下されて戻すときは、そこからコピペする
+- **経緯：** 名前・概要を Play 寄りに直接的にした 1.0.7 (5) は、2026-12-08 に Guideline 1.1 で却下された（名前と description を名指し。下の「App Review の記録」）。**今回は通すことを優先し、承認済みの 1.0 の文面へ戻して再提出する**（2026-12-08、ユーザーの方針）。概要には、1.0.7 で増えた機能の文だけを足した（性的な語は足していない）
+- **次のリリースで、また直接的な掲載文に挑戦する予定。** 却下された文面は `git show 981c901:docs/app-store-listing.md` の上半分。その文面の方針・キーワード設計は、下の「書くときの方針」以降に残してある
+- **状態：** 未反映（2026-12-08 時点）
 - 文字数の上限：名前 30、サブタイトル 30、プロモーション用テキスト 170、概要 4000、キーワード 100、What's New 4000
-- 名前・サブタイトルは「アプリ情報」の欄で、編集できるバージョン（「提出準備中」）があるときだけ変えられる。それ以外はバージョンのページの欄
-- 書き方の方針と根拠は、下の「書くときの方針」。審査のリスクと戻し方は「リスクと戻し方」
+- 名前・サブタイトルは「アプリ情報」の欄で、編集できるバージョン（却下された 1.0.7 は編集できる）があるときだけ変えられる。それ以外はバージョンのページの欄
 
 ---
 
 ## en-US
 
-### 名前（アプリ情報、22文字）
+### 名前（アプリ情報、9文字。1.0 と同じ）
 
 ```
-Solo + Us: Sex Tracker
+Solo + Us
 ```
 
-### サブタイトル（アプリ情報、27文字）
+### サブタイトル（アプリ情報、25文字。1.0 と同じ）
 
 ```
-Self-pleasure & partner log
+Your private intimacy log
 ```
 
 ### プロモーション用テキスト（114文字、1.0 から変えない）
@@ -29,12 +30,10 @@ Self-pleasure & partner log
 Record in a single tap. Everything stays on your device in an encrypted database. No account, no ads, no tracking.
 ```
 
-### 概要
+### 概要（1.0 の文面に、1.0.7 の機能の文を足したもの）
 
 ```
-Solo + Us is a private log for sex and masturbation (self-pleasure), whether you are on your own or with a partner.
-
-Just as you might track your steps or sleep, you can track your sex life too. Over time, you can see changes in frequency that you might not have noticed otherwise.
+Solo + Us is a private log for your intimate life — solo and partnered alike.
 
 Everything stays on your device. There is no account to create, no server to sync with, and no advertising. Your records are stored locally in an encrypted database.
 
@@ -42,7 +41,7 @@ RECORD IN SECONDS
 Open the app and tap once for Solo or Partnered. If you tap by mistake, you can undo it immediately. Recorded the wrong day or time? You can change it afterwards. You can also pick any date and time, in the past or the future, with arrows or a list (a future time asks you to confirm before it is saved).
 
 TRACK ONLY WHAT YOU WANT
-Details are always optional and never asked for while recording. Turn on just the ones you care about (protection, duration, mood before and after, and a free-text note) and add them later, on the days you want to. You can also set a default value so a detail is filled in for you.
+Details are always optional and never asked for while recording. Turn on just the ones you care about — protection, duration, mood before and after, and a free-text note — and add them later, on the days you want to. You can also set a default value so a detail is filled in for you.
 
 SEE YOUR PATTERNS
 Today shows this month at a glance, with a solo and partnered breakdown and your most recent entries. Calendar gives you a month view and the entries for any day. Swipe the month left or right to move between months, and add an entry to a past day right from the calendar. Summary shows your totals, the solo/partnered split, and your average interval between entries.
@@ -60,13 +59,13 @@ Export a full JSON backup at any time, or a CSV for your own analysis. Import a 
 Available in English and Japanese.
 ```
 
-### キーワード（98文字）
+### キーワード（97文字。1.0 と同じ）
 
 ```
-masturbation,diary,intimacy,sexual,frequency,journal,couple,calendar,private,mood,pleasure,lifelog
+journal,diary,tracker,wellness,health,couple,relationship,partner,encrypted,offline,mood,selfcare
 ```
 
-### What's New（1.0.7）
+### What's New（1.0.7。却下前から変えない）
 
 ```
 - Redesigned the date and time on the Add Activity screen: tap the arrows to move a value up or down, or tap a number to choose from a list. Minutes move in 5-minute steps
@@ -81,16 +80,16 @@ masturbation,diary,intimacy,sexual,frequency,journal,couple,calendar,private,moo
 
 ## ja
 
-### 名前（アプリ情報、22文字）
+### 名前（アプリ情報。1.0 と同じ）
 
 ```
-Solo + Us: 性行為・自慰行為の記録
+Solo + Us
 ```
 
-### サブタイトル（アプリ情報、15文字）
+### サブタイトル（アプリ情報、14文字。1.0 と同じ）
 
 ```
-回数や間隔の変化を、数字で確認
+性の記録を、自分だけのものに
 ```
 
 ### プロモーション用テキスト（57文字、1.0 から変えない）
@@ -99,12 +98,10 @@ Solo + Us: 性行為・自慰行為の記録
 1タップで記録。データはすべて端末の中で暗号化して保存します。アカウント登録も、広告も、トラッキングもありません。
 ```
 
-### 概要
+### 概要（1.0 の文面に、1.0.7 の機能の文を足したもの）
 
 ```
-Solo + Us は、性行為（セックス）と自慰行為（オナニー）を記録するトラッカーアプリです。パートナーとの時間も、ひとりの時間も、自分だけのライフログとして残せます。
-
-歩数や睡眠を記録するように、性生活も記録してみませんか？なんとなく感じていた変化も、記録を続けることで数字として見えてきます。
+Solo + Us は、ひとりの時間もふたりの時間も記録できる、自分だけの記録アプリです。
 
 データはすべて端末の中に保存されます。アカウント登録は不要で、サーバーとの同期もなく、広告もありません。記録は端末内の暗号化されたデータベースに保存されます。
 
@@ -130,13 +127,13 @@ Solo + Us は、性行為（セックス）と自慰行為（オナニー）を�
 日本語と英語に対応しています。
 ```
 
-### キーワード（88文字）
+### キーワード（64文字。1.0 と同じ）
 
 ```
-セックス,オナニー,エッチ,マスターベーション,性生活,トラッカー,頻度,日記,ログ,カップル,夫婦,恋人,パートナー,ソロ,カレンダー,気分,プライベート,ロック,ライフログ
+日記,ログ,プライベート,ウェルネス,セルフケア,パートナー,カップル,恋人,夫婦,暗号化,オフライン,ロック,気分,カレンダー
 ```
 
-### What's New（1.0.7）
+### What's New（1.0.7。却下前から変えない）
 
 ```
 ・記録を追加の画面の日時選択を作り直しました。矢印で1つずつ増減したり、数字をタップして一覧から選べます。分は5分刻みです
@@ -147,21 +144,19 @@ Solo + Us は、性行為（セックス）と自慰行為（オナニー）を�
 ・ロック画面の「端末認証でロック解除」を、ボタンとして分かりやすい見た目にしました
 ```
 
+- 1.0 のキーワードの「wellness」「health」は、下の「書くときの方針」では入れない語にしているが、承認済みの組み合わせを崩さないため、再提出ではそのまま使う
+
 ---
 
 ## ヘッダ（「アプリプレビューとスクリーンショット」の「ヘッダ」）
 
-- en-US：`assets/images/app-store-header-3840x1646.png`
-- ja：**使わない**（2026-12-06、ユーザーの判断）。ja のページでは「英語（アメリカ）のヘッダアセットの使用」で en のヘッダが出る
-
-「Solo + Us」の下に「Sex Tracker」とサブタイトルを描いている。アップロード後、ASC のプレビューで、どの向きでも文字が切れないか見る。
-名前・サブタイトルを変えたら作り直す（`assets/store-screenshots/ios/build-header.sh`。元画像は `ios/raw/app-store-header-base.png` で、ロゴと背景だけを使う）。
-承認済みの文面へ戻すときは、ヘッダも外すか、元画像（タグライン「Private. Offline. Yours.」）に戻す。
+- **再提出では外す**（en のヘッダを削除する。ja は元から使っていない）。1.0 はヘッダなしで承認された。今のヘッダ画像（`assets/images/app-store-header-3840x1646.png`）は「Sex Tracker」を描いていて、却下された名前と同じ語を含む
+- 次に直接的な掲載文へ挑戦するときに、名前・サブタイトルに合わせて作り直す（`assets/store-screenshots/ios/build-header.sh`。元画像は `ios/raw/app-store-header-base.png` で、ロゴと背景だけを使う）。アップロード後、ASC のプレビューで、どの向きでも文字が切れないか見る
 
 ```
 cd assets/store-screenshots/ios
 AB="/System/Library/Fonts/Supplemental/Arial Black.ttf"
-./build-header.sh raw/app-store-header-base.png ../../images/app-store-header-3840x1646.png 'Sex Tracker' 'Self-pleasure & partner log' "$AB" "$AB"
+./build-header.sh raw/app-store-header-base.png ../../images/app-store-header-3840x1646.png '<名前の後半>' '<サブタイトル>' "$AB" "$AB"
 ```
 
 ---
@@ -171,18 +166,19 @@ AB="/System/Library/Fonts/Supplemental/Arial Black.ttf"
 - サインイン情報：「サインインが必要です」のチェックを外す（ログイン機能が無い）
 - 連絡先：名・姓・電話番号・メール（審査担当者からの連絡用で、公開されない）
 
-### メモ（1.0.7、全文を置き換える）
+### メモ（1.0.7 の再提出、全文を置き換える）
 
 ```
 Solo + Us is a private, offline log of the user's own intimate activity (solo or partnered). It has no account, no server and no network features; all data stays on the device in an encrypted SQLite database (SQLCipher).
 
 No sign-in is required. App Lock is off by default, so every screen is reachable right after the first-launch privacy introduction. The app never displays sexual images or explicit descriptions. It records a category (Solo/Partnered), a date and time, and optional details the user chooses.
 
-This is an update to version 1.0, which was released on November 24. It includes the changes made since then: a redesigned date and time input on the Add Activity screen, adding an activity to a selected day from the Calendar tab, swiping the month grid on the Calendar tab, a note and a periodic reminder card about moving records to a new phone, and a more button-like unlock button on the lock screen. There are no changes to permissions, and existing records are kept as they are. The app name, subtitle, keywords and description were rewritten to state the app's purpose and features more directly. The app itself is unchanged in this respect: it records only a category (Solo/Partnered), a date and time, and optional details the user chooses, and it never displays sexual images or explicit descriptions.
+This is an update to version 1.0, which was released on November 24. It includes the changes made since then: a redesigned date and time input on the Add Activity screen, adding an activity to a selected day from the Calendar tab, swiping the month grid on the Calendar tab, a note and a periodic reminder card about moving records to a new phone, and a more button-like unlock button on the lock screen. There are no changes to permissions, and existing records are kept as they are.
+
+The app name, subtitle, keywords and description have been changed back to the wording approved for version 1.0. The only addition to the description is a short mention of the new features listed above.
 ```
 
-- 1.0 の再提出の文（「This is a resubmission. …」）は、1.0.7 の準備画面に残っているので消す。審査の指摘の経緯（Submission ID など）は書かない
-- 名前などの書き換えを審査担当者に隠さない（最後の2文）。承認済みの文面へ戻して出すときは、この2文を「The app description is unchanged.」に戻す
+- 却下への対応であることは最後の段落で伝える。Submission ID や指摘の引用は書かない
 
 ### 輸出コンプライアンス（暗号化）
 
@@ -191,6 +187,8 @@ This is an update to version 1.0, which was released on November 24. It includes
 ---
 
 ## 書くときの方針
+
+**この節から「What's New の根拠」の前までは、却下された直接的な文面（`git show 981c901:docs/app-store-listing.md`）の方針。** 次のリリースで再挑戦するときに使う。1.0.7 の却下で分かったことは「App Review の記録」の 1.0.7 (5) の節。
 
 - **性的な語を、性的だからという理由だけで婉曲表現に置き換えない**（2026-12-06、ユーザーの方針）。目的は、アプリの実態を正確に伝えたうえで、検索から見つけてもらうこと。
   守るのは、実装している機能だけを書く、医療効果を主張しない、露骨な描写・煽情的な宣伝をしない、の3つ。審査のリスクは、根拠（条文、過去の指摘）と推測を分けて書き、リスクだけを理由に語を弱めない
@@ -246,6 +244,7 @@ This is an update to version 1.0, which was released on November 24. It includes
 - 1.0 (4) は Guideline 1.1（description を含むマーケティング）で却下され、原因の語句が特定されないまま、掲載文を変えずに再提出して通った（下の「App Review の記録」）。今回は、その欄をより直接的にする。通る保証は無い
 - **根拠のあるリスク（条文）：** Guideline 2.3.8 は、年齢制限が高くても、メタデータ（名前・アイコン・スクリーンショット・プレビュー）は 4+ に適したものにするよう求めている。2.3.7 は不適切な語・無関係な語を禁じている。
   今回の語はどれもアプリの機能そのもので、描写・画像は無い。どこまでが「4+ に適した」名前かは条文に基準が無く、そこからは推測。同じ種類の語を名前に入れた他のアプリは公開されている（17+ 以上）が、結果の保証にはならない
+- **結果：2026-12-08 に却下（name と description を名指し）。承認済みの文面へ戻して再提出した。** 以下は提出前の判断
 - **このリスクを承知のうえで、1.0.7 に同梱して1回の提出で結果を見る。** 1.0 のときの警告（同種の提出を繰り返すとアカウントに措置）が今も残る前提で、小さな言い換えを繰り返さない
 - 掲載文だけの却下なら、ビルド 5 のまま掲載文を直して再提出できる。最悪、1.0 のときは却下から返信まで約3.5週間かかった（その間 1.0.7 も公開されない。急ぎの修正は無いので許容）
 - **却下されたら：** 具体的な語の指摘があれば、その語だけ外して再提出する。指摘が曖昧なら、承認済みの文面（冒頭の `git show`）へ全部戻し、審査メモの最後の2文も戻して再提出する。Resolution Center への質問は1回だけ（1.0 のとき、2通目に返信が無かった）
@@ -425,6 +424,23 @@ Connect 側で変えた記録があるのは、サポート URL・マーケテ�
 - 「App Store 版を正本にして Play 版が追従する」関係は、2026-10-31 にやめた
   （store-listing.md 冒頭）。この App Store 版の掲載文を直しても、Play Console には
   反映しない
+
+### 1.0.7 (5) の却下（Guideline 1.1、2026-12-08）
+
+| 日時（JST） | 出来事 |
+|---|---|
+| 2026-12-06 22:14 頃 | 1.0.7 (5) を提出（提出 ID `4a3a93c0-c620-4761-b7b2-0348b3da3123`。PST 05:14）。名前「Solo + Us: Sex Tracker」、概要の冒頭で sex / masturbation を名指し |
+| 2026-12-08 | Apple が審査（審査端末 iPhone 17 Pro Max） |
+| 2026-12-08 10:42 | **Guideline 1.1 - Safety - Objectionable Content で却下**（メールの受信時刻） |
+
+**Apple の指摘の要点**（原文は英語）：
+
+- 「アプリのマーケティングに、好ましくない内容・サービスに言及する語や画像がある。該当する項目は **description と name** を含む（`including, but not limited to`）」
+- 1.0 のときと同じ定型文（似たマーケティング・コンセプトでの再提出は同じ違反になる、Extended Review の警告）。具体的な語句は今回も示されていない
+
+**分かったこと：** 1.0 のときは description だけの指摘だったが、今回は **name** が名指しされた。名前の後半「Sex Tracker」が理由の一つとみられる（どの語かは推測）。概要は 1.0 でも指摘されたので、語句ではなく欄そのものが見られている可能性もある。
+
+**対応（2026-12-08、ユーザーの方針）：** 運の要素が大きく、明言も無いので、まず通すことを優先する。名前・サブタイトル・キーワード・概要を承認済みの 1.0 の文面へ戻し、ヘッダを外して、ビルド 5 のまま再提出する（ファイル冒頭の文面）。Resolution Center への質問はしない。**次のリリースで、また直接的な掲載文に挑戦する。** そのときは、今回 name が名指しされたことを踏まえて、変える欄を絞るかを決める（1回の提出で変えるのは1つの欄まで、など）
 
 ### 紹介ページとサポート URL（2026-10-29 の判断）
 
