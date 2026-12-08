@@ -2,7 +2,7 @@
 
 App Store Connect（ASC）に、上から順にコピペする文面。**今の内容は 1.0.7 (5) の再提出の文面**（2026-12-08）。
 
-- **経緯：** 名前・概要を Play 寄りに直接的にした 1.0.7 (5) は、2026-12-08 に Guideline 1.1 で却下された（名前と description を名指し。下の「App Review の記録」）。**今回は通すことを優先し、承認済みの 1.0 の文面へ戻して再提出する**（2026-12-08、ユーザーの方針）。概要には、1.0.7 で増えた機能の文だけを足した（性的な語は足していない）
+- **経緯：** 名前・概要を Play 寄りに直接的にした 1.0.7 (5) は、2026-12-08 に Guideline 1.1 で却下された（名前と description を名指し。下の「App Review の記録」）。**今回は通すことを優先し、見える欄（名前・サブタイトル・概要）は承認済みの 1.0 の文面へ戻し、ヘッダを外して再提出する**（2026-12-08、ユーザーの方針）。概要には、1.0.7 で増えた機能の文だけを足した（性的な語は足していない）。**キーワードだけは直接的な語を残す**（理由は ja のキーワードの下）
 - **次のリリースで、また直接的な掲載文に挑戦する予定。** 却下された文面は `git show 981c901:docs/app-store-listing.md` の上半分。その文面の方針・キーワード設計は、下の「書くときの方針」以降に残してある
 - **状態：** 未反映（2026-12-08 時点）
 - 文字数の上限：名前 30、サブタイトル 30、プロモーション用テキスト 170、概要 4000、キーワード 100、What's New 4000
@@ -59,10 +59,10 @@ Export a full JSON backup at any time, or a CSV for your own analysis. Import a 
 Available in English and Japanese.
 ```
 
-### キーワード（97文字。1.0 と同じ）
+### キーワード（93文字。却下前の 1.0.7 の版を、名前を戻した分だけ組み直した）
 
 ```
-journal,diary,tracker,wellness,health,couple,relationship,partner,encrypted,offline,mood,selfcare
+sex,tracker,masturbation,sexual,diary,journal,frequency,couple,calendar,mood,pleasure,lifelog
 ```
 
 ### What's New（1.0.7。却下前から変えない）
@@ -127,10 +127,10 @@ Solo + Us は、ひとりの時間もふたりの時間も記録できる、自�
 日本語と英語に対応しています。
 ```
 
-### キーワード（64文字。1.0 と同じ）
+### キーワード（97文字。却下前の 1.0.7 の版を、名前を戻した分だけ組み直した）
 
 ```
-日記,ログ,プライベート,ウェルネス,セルフケア,パートナー,カップル,恋人,夫婦,暗号化,オフライン,ロック,気分,カレンダー
+性行為,自慰行為,セックス,オナニー,エッチ,マスターベーション,性生活,トラッカー,頻度,日記,ログ,カップル,夫婦,恋人,パートナー,ソロ,カレンダー,気分,プライベート,ロック,ライフログ
 ```
 
 ### What's New（1.0.7。却下前から変えない）
@@ -144,7 +144,9 @@ Solo + Us は、ひとりの時間もふたりの時間も記録できる、自�
 ・ロック画面の「端末認証でロック解除」を、ボタンとして分かりやすい見た目にしました
 ```
 
-- 1.0 のキーワードの「wellness」「health」は、下の「書くときの方針」では入れない語にしているが、承認済みの組み合わせを崩さないため、再提出ではそのまま使う
+- **キーワードは戻さない**（2026-12-08、ユーザーの判断）。利用者に見えない欄で、指摘された欄でもない。公開後のインプレッションは 2026-11-21〜12-06 で計25回で、承認済みの 1.0 のキーワードでは検索にほぼ出ていなかった。リスクより検索の価値を取った
+- 組み直した点：名前から外れた語（en の sex・tracker、ja の性行為・自慰行為）を足し、1.0 のサブタイトルにある語（en の intimacy・private）を外した（名前・サブタイトルの語は別にインデックスされるので、枠の無駄）
+- 再び却下されて、指摘にキーワードが含まれていたら、1.0 のキーワード（`git show f41b186:docs/app-store-listing.md`）へ戻す
 
 ---
 
@@ -175,7 +177,7 @@ No sign-in is required. App Lock is off by default, so every screen is reachable
 
 This is an update to version 1.0, which was released on November 24. It includes the changes made since then: a redesigned date and time input on the Add Activity screen, adding an activity to a selected day from the Calendar tab, swiping the month grid on the Calendar tab, a note and a periodic reminder card about moving records to a new phone, and a more button-like unlock button on the lock screen. There are no changes to permissions, and existing records are kept as they are.
 
-The app name, subtitle, keywords and description have been changed back to the wording approved for version 1.0. The only addition to the description is a short mention of the new features listed above.
+The app name, subtitle and description have been changed back to the wording approved for version 1.0. The only addition to the description is a short mention of the new features listed above.
 ```
 
 - 却下への対応であることは最後の段落で伝える。Submission ID や指摘の引用は書かない
@@ -440,7 +442,7 @@ Connect 側で変えた記録があるのは、サポート URL・マーケテ�
 
 **分かったこと：** 1.0 のときは description だけの指摘だったが、今回は **name** が名指しされた。名前の後半「Sex Tracker」が理由の一つとみられる（どの語かは推測）。概要は 1.0 でも指摘されたので、語句ではなく欄そのものが見られている可能性もある。
 
-**対応（2026-12-08、ユーザーの方針）：** 運の要素が大きく、明言も無いので、まず通すことを優先する。名前・サブタイトル・キーワード・概要を承認済みの 1.0 の文面へ戻し、ヘッダを外して、ビルド 5 のまま再提出する（ファイル冒頭の文面）。Resolution Center への質問はしない。**次のリリースで、また直接的な掲載文に挑戦する。** そのときは、今回 name が名指しされたことを踏まえて、変える欄を絞るかを決める（1回の提出で変えるのは1つの欄まで、など）
+**対応（2026-12-08、ユーザーの方針）：** 運の要素が大きく、明言も無いので、まず通すことを優先する。名前・サブタイトル・概要を承認済みの 1.0 の文面へ戻し、ヘッダを外して（キーワードは直接的な語を残す）、ビルド 5 のまま再提出する（ファイル冒頭の文面）。Resolution Center への質問はしない。**次のリリースで、また直接的な掲載文に挑戦する。** そのときは、今回 name が名指しされたことを踏まえて、変える欄を絞るかを決める（1回の提出で変えるのは1つの欄まで、など）
 
 ### 紹介ページとサポート URL（2026-10-29 の判断）
 
