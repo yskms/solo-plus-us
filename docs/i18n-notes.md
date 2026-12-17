@@ -10,6 +10,7 @@
 
 日本語 + 英語対応（`i18next`/`react-i18next`）を実装済み（設計判断記録 D-53、
 D-48 のスコープ外指定を撤回）。翻訳リソースは `locales/en.json`/`locales/ja.json`。
+2026-12-17 にロシア語・ヒンディー語を足した（`locales/ru.json`/`hi.json`、設計判断記録 D-59。下の「ロシア語・ヒンディー語の追加」）。
 
 - **`lib/` 配下の関数は `i18next` singleton を直接 import せず、呼び出し元
   （コンポーネントの `useTranslation()`）から `TFunction` を引数で渡す**
@@ -29,7 +30,9 @@ D-48 のスコープ外指定を撤回）。翻訳リソースは `locales/en.js
   （新しいキーを大量に追加した後は、このコマンドを一度走らせて確認する。
   CI には組み込んでいない——手動実行が前提）。
 - 複数形は i18next の `count` + `_one`/`_other` 接尾辞（CLDR plural rules）に
-  委ねている——日本語は常に "other" カテゴリのみだが、`locales/ja.json` 側も
+  委ねている。**ru は `_one`/`_few`/`_many`/`_other` の4つ、hi は en と同じ `_one`/`_other`**
+  （`npm run check-i18n` が、言語ごとに必要なカテゴリを `Intl.PluralRules` から取って検査する）。
+  日本語は常に "other" カテゴリのみだが、`locales/ja.json` 側も
   **`_other` 接尾辞を省略せず付けている**（`statistics.days_other` 等。21キー
   すべてこの形）。**注：接尾辞なしのキーでも i18next は解決できる**（未接尾辞
   キーへのフォールバックが実装されている——実際に確認済み）ので、これは
@@ -57,3 +60,42 @@ D-48 のスコープ外指定を撤回）。翻訳リソースは `locales/en.js
   意図的に未翻訳——壊れた backup JSON のスキーマ違反を説明する開発者向けの
   技術的詳細で、通常の UI 文言よりログ出力に近いと判断した（設計判断記録 D-53）。
   周囲の「このファイルはバックアップに見えません」等の文言は翻訳済み。
+
+---
+
+## ロシア語・ヒンディー語の追加（D-59、2026-12-17。ブランチ `feat/i18n-ru-hi`、未リリース）
+
+アプリの画面を ru・hi に対応した。Play の掲載文の ru・hi の下書き（[store-listing-i18n.md](store-listing-i18n.md)）と対になる。
+言語は、Console の言語別の数字を見ずに、2026-12-06 の方針（ru と hi を先に）のまま進めた（ユーザーが「数字は見ない」と決めた）。
+
+**翻訳は Claude が書いた機械翻訳で、母語話者の確認をしていない。** 用語は掲載文の下書きと揃えた（ru は記録を「запись」、hi は活動を「गतिविधि」、記録を「रिकॉर्ड」）。
+直接的な語は en・ja と同じ硬さにそろえた（ru「Эякуляция」、hi「स्खलन」「ऑर्गेज़्म」「प्रोटेक्शन」）。指摘があれば、そこから直す。
+
+言語を足すときに触る場所（ru・hi で触った全部。**どれか1つ欠けると、その言語だけ静かに英語に戻る、または落ちる**）:
+
+1. `locales/<言語>.json`（キーは `en.json` と同じ。`check-i18n` が欠け・余り・`{{変数}}`・配列の長さ・複数形のカテゴリを見る）
+2. `lib/i18n/index.ts`: `SUPPORTED_LANGUAGES`、`resources`、**Hermes 用の複数形ポリフィルの `locale-data/<言語>.js`**（足さないと、その言語の端末で `Intl.PluralRules` のポリフィルが失敗する。`tsc`/`jest` では出ない）
+3. `types/Settings.ts` の `Language`、`services/importValidation.ts` の `preferences.language`（足さないと、その言語を選んだ人の設定が、JSON の読み込みで黙って捨てられる。`importValidation.test.ts` が `SUPPORTED_LANGUAGES` から見張る）
+4. `app/settings/language.tsx` の選択肢（言語名はその言語の文字で書き、`t()` に通さない）
+5. `app.json` の `locales`（iOS の Face ID の説明、`locales/ios-infoplist/<言語>.json`）と `expo-localization` の `supportedLocales.ios`（`CFBundleLocalizations` を書く。iOS は、この宣言に合わせて端末の言語の並びを解決するので、宣言に無い言語のままだと、端末が ru でもアプリが en と解釈するおそれがある。**これは未確認**。言語を選ぶ画面は、どちらでも動く）。変えたら `expo prebuild --platform ios --no-clean --no-install` で `ios/` に反映する
+6. `lib/__tests__/i18nRuHi.test.ts` のような、複数形と日付の単体テスト
+
+ru・hi で決めたこと（コードを読んでも分からないもの）:
+
+- **`common.monthsFullGenitive`（月の名前の属格）を足した。** ru は、日付の中では月が属格になる（「17 декабря」）が、カレンダーの見出しでは主格（「Декабрь 2026」）。同じ配列では書けないので、Today の見出し（`app/(tabs)/index.tsx` の `weekdayHeader`）だけ属格の配列を使う。**en・ja・hi は `monthsFull` と同じ中身。`monthsFull` に統合しない**（ru の日付が「17 декабрь」になる）。`common.months`（略称）は、ru は属格の略称（「дек.」）で、日付専用（`monthDay`・`calendarDate`）
+- **ru の `common.weekdayInitials` は、頭文字1字でなく2字（Пн、Вт、…）。** 1字だと、В（вторник と воскресенье）・П・С が重なって区別できない。キー名は `weekdayInitials` のまま（en・ja・hi は1字）
+- **ru の `common.weekdaysFull` は、先頭を大文字にした**（Today の見出し「Четверг, 17 декабря」の文頭）
+- am/pm は、ru・hi とも「AM」「PM」（ru・hi は24時間表示が普通で、12時間表示を選んだ人だけに出る）
+- 文字列の中に、長い横棒（—）は使わない（プロジェクトの文面の規則）。ru・hi は、コロンや読点、文の分割で言い換えた
+- **`statistics.*`（平均間隔）は、ru では4つのカテゴリすべて属格の単数形（「5.0 дня」「12.0 часа」「0.0 минуты」）。** 値は常に小数1桁で表示され、ロシア語では小数は整数部に関わらず属格の単数になる。`_many` を「дней」にすると「5.0 дней」「0.0 минут」と出て不自然。小数点は ru でも `.`（コードが `toFixed(1)` で作る。慣習は `,` だが、en・ja と同じ形のまま）。**整数を数える複数形（`today.activities`、`settings.data.*` など）は、4つの形を使い分ける**
+- **Health Connect の許可画面の説明文（`plugins/withHealthConnectPermissionsRationale.js`）は、ru・hi に広げていない。** Play Console に登録するプライバシーポリシー（en・ja のみ）と同一でなければならず、ポリシーに無い言語の文面を足すと食い違う。端末が ru・hi のときは、既定（英語）の文面が出る。ポリシーを ru・hi にする判断を先にしないと、足せない
+- Export の JSON は、`preferences.language` に `ru`・`hi` が入りうる。**この版より前のアプリで、この JSON を読み込むと、その1項目は捨てられる**（`sanitizeImportedSettings` は不正な値を捨てるだけで、読み込み自体は失敗しない）
+
+ロシア語・ヒンディー語のアプリが公開されたら、直すもの（今の公開版は日英のままなので、先に直さない）:
+
+- Play・App Store の掲載文の末尾「Available in English and Japanese.」（`docs/store-listing.md`、`docs/app-store-listing.md`）と、`public/ios/index.html` の注記
+- ru・hi の掲載（`store-listing-i18n.md`）を Console に入れる。スクリーンショットを ru・hi の画面で撮り直すかを決める
+- `docs/store-listing.md` のリリースノートの末尾「English and Japanese」
+
+確認の記録は、このファイルの末尾（下）に書く。
+

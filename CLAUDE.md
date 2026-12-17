@@ -247,12 +247,15 @@ HTML コメントはそのまま配信されて誰でもソースで読めるの
 
 ### 多言語対応（i18n）——`lib/` は `t` を引数で受け取る、`t()` のキーに厳密な型は付けていない
 
-日本語 + 英語（`i18next`/`react-i18next`、D-53）。リソースは `locales/en.json`/`locales/ja.json`。
+日本語・英語・ロシア語・ヒンディー語（`i18next`/`react-i18next`、D-53。ru・hi は 2026-12-17 に追加、D-59）。リソースは `locales/{en,ja,ru,hi}.json`。
 
 - **`lib/` 配下の関数は `i18next` を直接 import せず、呼び出し元の `useTranslation()` から `TFunction` を引数で渡す**（新しい関数も踏襲する）
 - **`t()` のキーに厳密な型は付けていない**（試して撤回済み）。typo はコンパイルを通るので、`npm run check-i18n`（手動実行）で確認する
-- 複数形は `count` + `_one`/`_other`。`en.json` は両方が必要。`ja.json` は `_other` 付きが規約（接尾辞なしでも解決できるので必須ではない）
+- 複数形は `count` + `_one`/`_other`。`en.json` は両方が必要。**ru は `_one`/`_few`/`_many`/`_other` の4つ、hi は `_one`/`_other`**（`check-i18n` が言語ごとに検査する）。`ja.json` は `_other` 付きが規約（接尾辞なしでも解決できるので必須ではない）
 - **Hermes には `Intl.PluralRules` が無い。** `lib/i18n/index.ts` がポリフィルを実行時ガード付き `require` で読み込んでいる（静的 `import` にしない）。**複数形キーを足したら、実機で count=1 のケースを目視確認する**（`tsc`/`jest` では検出できない）
+- **言語を足すときは、`locales/` だけでなく、Hermes 用の複数形ポリフィルの `locale-data`、`preferences.language` の型と `importValidation.ts`、言語の選択肢、`app.json` の `locales`・`supportedLocales` も要る**（欠けると、その言語だけ静かに英語へ戻る、または設定が捨てられる。一覧: `docs/i18n-notes.md`）
+- **ru・hi は機械翻訳で、母語話者の確認をしていない。** ru の月は、日付の中は属格（`common.monthsFullGenitive`）、カレンダーの見出しは主格（`monthsFull`）。**この2つの配列を1つにまとめない**
+- **Health Connect の許可画面の説明文（`plugins/withHealthConnectPermissionsRationale.js`）は en・ja のまま。ru・hi へ広げない**（Play のプライバシーポリシー、en・ja のみ、と同一でなければならない）
 - `services/importValidation.ts` の検証メッセージ（約25種類）は意図的に未翻訳
 - **日本語の「Health Connect」は、次のアプリ更新で、カタカナ「ヘルスコネクト」に一括で統一する予定**（公式の日本語名。ストアの掲載文は 2026-11-13 にカタカナ化済み）。**それまで、日本語の文言の HC 表記は既存の「Health Connect」に揃え、一部だけカタカナにしない**（混在を避ける）。範囲と注意: `docs/health-connect-release.md`「次のアプリ更新で入れること」
 

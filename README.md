@@ -4110,10 +4110,10 @@ Settings > Activity Details で既定値欄の表示（Orgasm/Ejaculation はト
 - **iOS は未確認**（CLAUDE.md 参照、iOS ローカルビルドがブロック中のため
   この機能固有の問題ではない）
 
-### 多言語対応（日本語 + 英語、設計判断記録 D-53、実装完了）
+### 多言語対応（日本語・英語・ロシア語・ヒンディー語、設計判断記録 D-53・D-59）
 
-`i18next`/`react-i18next` による日本語・英語対応。Settings › Language
-（`system`/`ja`/`en`、既定 `system`）で切り替える。方針・却下案は D-53、
+`i18next`/`react-i18next` による日本語・英語対応（D-53、実装完了）。2026-12-17 にロシア語・ヒンディー語を足した（D-59、`feat/i18n-ru-hi`、未リリース。確認の記録は `docs/i18n-notes.md`）。Settings › Language
+（`system`/`ja`/`en`/`ru`/`hi`、既定 `system`）で切り替える。方針・却下案は D-53、
 `lib/` へ `t` を引数で渡す規約・`npm run check-i18n`・Hermes の
 `Intl.PluralRules` 欠落への対処は CLAUDE.md「多言語対応（i18n）」参照。
 Android（Pixel 11）で確認済み、iOS は未確認。
