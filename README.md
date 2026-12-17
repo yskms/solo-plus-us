@@ -4420,7 +4420,7 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
 - 掲載文の「機種変更の案内」2文は、同じ送信で Console へ反映した（2026-11-20、ユーザーの報告。文面: [docs/store-listing.md](docs/store-listing.md)）
 - **この AAB 自体の実機確認、実際の端末間移行は、未実施**
 
-### v1.0.7 (versionCode 13) のカレンダー月スワイプ版ビルド（2026-12-06 にビルドし、同日に製品版で審査へ提出。ユーザーの報告）
+### v1.0.7 (versionCode 13) のカレンダー月スワイプ版ビルド（2026-12-06 にビルドし、同日に製品版で審査へ提出。2026-12-17 に、公開済みとユーザーが報告。Play ストアの最終更新日は 2026-12-06）
 
 カレンダータブの月スワイプ（グリッドの左右で前月・次月、指に付いてくる動き。`react-native-pager-view` の patch を含む）を入れた版。`chore/release-1.0.7` から
 `eas build --local -p android --profile production-with-health-connect`（`nice -n 10`）でビルドした（公開中の 1.0.6 が HC 版なので、`production` ではなくこちら）。
