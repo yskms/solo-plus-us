@@ -1,6 +1,7 @@
 import { sanitizeImportedSettings, validateExportFile } from '../importValidation';
 import { CURRENT_EXPORT_VERSION } from '../../types/Export';
 import { EXPORTABLE_SETTING_KEYS, STATIC_DEFAULTS } from '../../types/Settings';
+import { SUPPORTED_LANGUAGES } from '../../lib/i18n';
 
 function validActivity(overrides: Record<string, unknown> = {}) {
   return {
@@ -188,6 +189,14 @@ describe('sanitizeImportedSettings — §13.3 lenient (bad values dropped, never
       'activityDetails.orgasm': true,
       'preferences.firstDayOfWeek': 'monday',
     });
+  });
+
+  it('accepts every supported UI language (and "system") for preferences.language, and drops anything else', () => {
+    for (const language of ['system', ...SUPPORTED_LANGUAGES]) {
+      const raw = { 'preferences.language': language };
+      expect(sanitizeImportedSettings(raw)).toStrictEqual(raw);
+    }
+    expect(sanitizeImportedSettings({ 'preferences.language': 'fr' })).toStrictEqual({});
   });
 
   it('returns {} for a missing or malformed settings block, without throwing', () => {

@@ -10,7 +10,9 @@
     "backgroundColor": "#F8F7FA",
     "locales": {
       "en": "./locales/ios-infoplist/en.json",
-      "ja": "./locales/ios-infoplist/ja.json"
+      "ja": "./locales/ios-infoplist/ja.json",
+      "ru": "./locales/ios-infoplist/ru.json",
+      "hi": "./locales/ios-infoplist/hi.json"
     },
     "ios": {
       "supportsTablet": false,
@@ -77,7 +79,9 @@
           "supportedLocales": {
             "ios": [
               "en",
-              "ja"
+              "ja",
+              "ru",
+              "hi"
             ]
           }
         }

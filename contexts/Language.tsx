@@ -1,5 +1,5 @@
 /**
- * `preferences.language` (system / ja / en) — same shape as
+ * `preferences.language` (system / ja / en / ru / hi) — same shape as
  * `contexts/Appearance.tsx`'s `preferences.appearance`: a persisted
  * override, defaulting to `'system'` (follow the device).
  *
@@ -18,14 +18,14 @@
  */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
-import i18n, { resolveSystemLanguage } from '../lib/i18n';
+import i18n, { resolveSystemLanguage, type SupportedLanguageTag } from '../lib/i18n';
 import { useDatabase } from './DatabaseContext';
 import { useDataRevision } from './DataRevision';
 import { getSetting, setSetting } from '../services/SettingsRepository';
 import { logError } from '../lib/log';
 import type { Language } from '../types/Settings';
 
-function resolveLanguage(preference: Language): 'ja' | 'en' {
+function resolveLanguage(preference: Language): SupportedLanguageTag {
   return preference === 'system' ? resolveSystemLanguage() : preference;
 }
 

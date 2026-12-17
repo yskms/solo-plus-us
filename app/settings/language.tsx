@@ -1,10 +1,10 @@
 /**
- * Settings > Language — System / 日本語 / English, backed by
+ * Settings > Language — System / 日本語 / English / Русский / हिन्दी, backed by
  * `preferences.language` via `contexts/Language.tsx`. Mirrors
  * `app/settings/appearance.tsx` exactly; see that file and
  * `contexts/Language.tsx`'s doc comment for the shared design.
  *
- * The two language names are deliberately NOT run through `t()` — each
+ * The language names are deliberately NOT run through `t()` — each
  * displays in its own script regardless of the current UI language
  * (the standard convention other apps' language pickers use).
  */
@@ -25,6 +25,8 @@ export default function LanguageSettingsScreen() {
     { value: 'system', label: t('settings.language.system') },
     { value: 'ja', label: '日本語' },
     { value: 'en', label: 'English' },
+    { value: 'ru', label: 'Русский' },
+    { value: 'hi', label: 'हिन्दी' },
   ];
 
   const persist = async (next: Language) => {

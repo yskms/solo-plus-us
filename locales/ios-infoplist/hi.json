@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSFaceIDUsageDescription": "Solo + Us ऐप को अनलॉक करने के लिए Face ID का उपयोग करता है, ताकि आपके रिकॉर्ड निजी रहें।"
+  }
+}

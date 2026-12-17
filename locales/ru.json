@@ -1,0 +1,575 @@
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Отмена",
+    "save": "Сохранить",
+    "delete": "Удалить",
+    "couldNotSave": "Не удалось сохранить",
+    "pleaseTryAgain": "Попробуйте ещё раз.",
+    "done": "Готово",
+    "loading": "Загрузка…",
+    "listSeparator": ", ",
+    "am": "AM",
+    "pm": "PM",
+    "months": ["янв.", "февр.", "мар.", "апр.", "мая", "июн.", "июл.", "авг.", "сент.", "окт.", "нояб.", "дек."],
+    "monthsFull": ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
+    "monthsFullGenitive": ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
+    "weekdayInitials": ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+    "weekdaysFull": ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"]
+  },
+  "dateFormat": {
+    "time12h": "{{hour}}:{{minute}} {{period}}",
+    "time24h": "{{hour}}:{{minute}}",
+    "monthDay": "{{day}} {{month}}",
+    "calendarDate": "{{day}} {{month}} {{year}} г.",
+    "calendarDateTime": "{{day}} {{month}} {{year}} г. · {{time}}"
+  },
+  "settings": {
+    "language": {
+      "system": "Как в системе",
+      "caption": "Вариант «Как в системе» следует языку, выбранному в настройках этого устройства."
+    },
+    "appearance": {
+      "system": "Как в системе",
+      "light": "Светлая",
+      "dark": "Тёмная",
+      "caption": "Вариант «Как в системе» следует светлой или тёмной теме этого устройства."
+    },
+    "index": {
+      "privacy": "КОНФИДЕНЦИАЛЬНОСТЬ",
+      "appLock": "Блокировка приложения",
+      "hideAppPreview": "Скрыть превью приложения",
+      "blockScreenshots": "Блокировка скриншотов",
+      "health": "ЗДОРОВЬЕ",
+      "healthConnect": "Health Connect",
+      "data": "ДАННЫЕ",
+      "exportImport": "Экспорт и импорт",
+      "exportNever": "Вы ещё не экспортировали JSON. Записи не переносятся на новый телефон автоматически, поэтому экспортируйте JSON до смены телефона.",
+      "deleteData": "Удалить данные",
+      "tracking": "ОТСЛЕЖИВАНИЕ",
+      "activityDetails": "Подробности записи",
+      "preferences": "ПАРАМЕТРЫ",
+      "firstDayOfWeek": "Первый день недели",
+      "timeFormat": "Формат времени",
+      "appearance": "Оформление",
+      "language": "Язык",
+      "about": "О ПРИЛОЖЕНИИ",
+      "aboutApp": "О Solo + Us",
+      "version": "Версия"
+    },
+    "appLock": {
+      "useAppLock": "Использовать блокировку",
+      "unlockWithSectionLabel": "РАЗБЛОКИРОВКА",
+      "deviceAuthentication": "Аутентификация устройства",
+      "deviceAuthCaption": "Биометрия или код устройства, если биометрия недоступна.",
+      "lockSectionLabel": "БЛОКИРОВКА",
+      "timing": {
+        "immediately": "Сразу",
+        "after1m": "Через 1 минуту",
+        "after5m": "Через 5 минут"
+      },
+      "noDeviceAuthTitle": "Аутентификация устройства не настроена",
+      "noDeviceAuthMessage": "Перед включением блокировки приложения настройте на устройстве код, отпечаток пальца или разблокировку по лицу.",
+      "confirmTurnOffReason": "Подтвердите отключение блокировки приложения"
+    },
+    "blockScreenshots": {
+      "androidLegacyCaption": "В этой версии Android нельзя отдельно блокировать скриншоты и запись экрана: скрытие превью в списке недавних приложений уже блокирует их как побочный эффект.",
+      "caption": "Запрещает скриншоты и запись экрана, пока открыто приложение Solo + Us."
+    },
+    "firstDayOfWeek": {
+      "monday": "Понедельник",
+      "sunday": "Воскресенье"
+    },
+    "timeFormat": {
+      "option12h": "12-часовой (1:30 PM)",
+      "option24h": "24-часовой (13:30)"
+    },
+    "about": {
+      "tagline": "Личный журнал сексуального благополучия",
+      "intro": "Solo + Us помогает приватно и без осуждения вести учёт своей активности на протяжении долгого времени.",
+      "principlesSectionLabel": "ПРИНЦИПЫ",
+      "principles": {
+        "judgmentFree": { "title": "Без осуждения", "body": "Solo + Us не оценивает вашу активность как высокую, низкую, хорошую или плохую." },
+        "noStreakPressure": { "title": "Никакого давления серий", "body": "Здесь нет счётчика серий, и ничего не нужно поддерживать." },
+        "lowFriction": { "title": "Просто и быстро", "body": "Запись занимает одно касание: выберите тип, и запись сохранится с текущим временем." },
+        "privacyFirst": { "title": "Приватность прежде всего", "body": "Ваши данные очень личные, поэтому по умолчанию они остаются на этом устройстве." },
+        "longTermData": { "title": "Данные на годы", "body": "Приложение создано для записей на годы вперёд, а не только для краткосрочной привычки." }
+      },
+      "privacyFacts": {
+        "noAccount": "Аккаунт не нужен",
+        "encryptedOnDevice": "Ваши записи хранятся на этом устройстве в зашифрованном виде",
+        "noServer": "У нас нет сервера, который получал бы ваши записи",
+        "healthConnectSubset": "Если включить синхронизацию с Health Connect, туда также записываются дата, время и отметка об использовании защиты",
+        "exportsNotEncrypted": "Экспортируемые файлы не шифруются",
+        "noAdvertising": "Ваши данные никогда не используются для рекламы",
+        "noAnalytics": "В этой версии нет SDK для аналитики и отчётов о сбоях"
+      }
+    },
+    "data": {
+      "exportSectionLabel": "ЭКСПОРТ",
+      "exportCaption": "Экспортируйте всё, что вы записали в Solo + Us.",
+      "lastExportNever": "Вы ещё не экспортировали JSON.",
+      "lastExport": "Последний экспорт JSON: {{date}}",
+      "deviceChangeNotice": "Записи не переносятся на новый телефон автоматически, потому что ключ шифрования никогда не покидает это устройство. Перед сменой телефона экспортируйте здесь JSON и импортируйте его на новом телефоне.",
+      "exportPlaintextNotice": "Эти файлы не зашифрованы. Любой, у кого есть к ним доступ, сможет прочитать всё их содержимое, поэтому передавайте и храните их осторожно.",
+      "exportJson": "Экспорт JSON",
+      "exportJsonSubLabel": "Полная резервная копия",
+      "exportCsv": "Экспорт CSV",
+      "exportCsvSubLabel": "Для таблиц и анализа",
+      "importSectionLabel": "ИМПОРТ",
+      "importCaption": "Восстановление из резервной копии Solo + Us в формате JSON.",
+      "importFromBackup": "Импорт из резервной копии",
+      "foundInBackup_one": "В этой копии найдена {{count}} запись.",
+      "foundInBackup_few": "В этой копии найдено {{count}} записи.",
+      "foundInBackup_many": "В этой копии найдено {{count}} записей.",
+      "foundInBackup_other": "В этой копии найдено {{count}} записи.",
+      "currentlyHave_one": "На этом устройстве сейчас {{count}} запись.",
+      "currentlyHave_few": "На этом устройстве сейчас {{count}} записи.",
+      "currentlyHave_many": "На этом устройстве сейчас {{count}} записей.",
+      "currentlyHave_other": "На этом устройстве сейчас {{count}} записи.",
+      "addOnlyNewRecords": "Добавить только новые записи",
+      "replaceAllData": "Заменить все данные",
+      "willBeImported_one": "Будет импортирована {{count}} запись.",
+      "willBeImported_few": "Будут импортированы {{count}} записи.",
+      "willBeImported_many": "Будут импортированы {{count}} записей.",
+      "willBeImported_other": "Будут импортированы {{count}} записи.",
+      "willBeReplaced_one": "Ваша текущая {{count}} запись будет безвозвратно заменена.",
+      "willBeReplaced_few": "Ваши текущие {{count}} записи будут безвозвратно заменены.",
+      "willBeReplaced_many": "Ваши текущие {{count}} записей будут безвозвратно заменены.",
+      "willBeReplaced_other": "Ваши текущие {{count}} записи будут безвозвратно заменены.",
+      "activitiesRestored_one": "Восстановлена {{count}} запись.",
+      "activitiesRestored_few": "Восстановлено {{count}} записи.",
+      "activitiesRestored_many": "Восстановлено {{count}} записей.",
+      "activitiesRestored_other": "Восстановлено {{count}} записи.",
+      "offerResyncExplanation1": "Синхронизация с Health Connect включена на этом устройстве, но Solo + Us не отправляет восстановленные данные автоматически.",
+      "offerResyncExplanation2": "Если продолжить, каждая восстановленная запись будет отправлена в Health Connect заново и заменит то, что там сейчас.",
+      "offerResyncExplanation3": "Для нескольких записей может понадобиться повторная попытка вручную. Ход выполнения можно посмотреть в любой момент: Настройки › Health Connect.",
+      "syncToHealthConnect": "Синхронизировать с Health Connect",
+      "notNow": "Не сейчас",
+      "checkingBackupFile": "Проверка файла резервной копии…",
+      "addingNewRecords": "Добавление новых записей…",
+      "creatingSafetyBackup": "Создание страховочной копии…",
+      "replacingYourData": "Замена ваших данных…",
+      "queuingHealthConnectSync": "Постановка синхронизации с Health Connect в очередь…",
+      "importCompleteTitle": "Импорт завершён",
+      "appendImportAdded_one": "Добавлена {{count}} новая запись.",
+      "appendImportAdded_few": "Добавлено {{count}} новые записи.",
+      "appendImportAdded_many": "Добавлено {{count}} новых записей.",
+      "appendImportAdded_other": "Добавлено {{count}} новые записи.",
+      "appendImportSkipped_one": " Пропущена {{count}} уже существующая запись.",
+      "appendImportSkipped_few": " Пропущено {{count}} уже существующие записи.",
+      "appendImportSkipped_many": " Пропущено {{count}} уже существующих записей.",
+      "appendImportSkipped_other": " Пропущено {{count}} уже существующие записи.",
+      "replaceImportResult_one": "Восстановлена {{count}} запись. {{notice}}",
+      "replaceImportResult_few": "Восстановлено {{count}} записи. {{notice}}",
+      "replaceImportResult_many": "Восстановлено {{count}} записей. {{notice}}",
+      "replaceImportResult_other": "Восстановлено {{count}} записи. {{notice}}",
+      "healthConnectSyncQueued": "Синхронизация с Health Connect поставлена в очередь. Ход выполнения можно посмотреть в любой момент: Настройки › Health Connect.",
+      "couldNotExport": "Не удалось экспортировать",
+      "couldNotOpenFilePicker": "Не удалось открыть выбор файла",
+      "couldNotReadFile": "Не удалось прочитать файл",
+      "notValidJson": "Этот файл не является корректным JSON.",
+      "doesntLookLikeBackup": "Этот файл не похож на резервную копию",
+      "notABackup": "Этот файл не похож на резервную копию Solo + Us:\n{{errors}}{{more}}",
+      "andNMore": "\n…и ещё {{count}}",
+      "couldNotImport": "Не удалось импортировать",
+      "couldNotReplaceData": "Не удалось заменить данные",
+      "couldNotQueueHealthConnectSync": "Не удалось поставить синхронизацию с Health Connect в очередь",
+      "safetyExportLocationNotice": {
+        "android": "Перед заменой данных вам предложат выбрать папку, в которую будет сохранена страховочная копия текущих данных.",
+        "ios": "Перед заменой данных страховочная копия текущих данных будет сохранена в закрытом хранилище Solo + Us на этом устройстве. Она не видна в приложении «Файлы», но, в отличие от базы данных приложения, попадает в резервную копию iCloud/iTunes этого устройства в виде незашифрованного файла, пока остаётся на устройстве."
+      },
+      "safetyExportLocationShortNotice": {
+        "android": "Страховочная копия ваших прежних данных сохранена в выбранную вами папку.",
+        "ios": "Страховочная копия ваших прежних данных сохранена в закрытом хранилище приложения (она входит в резервную копию iCloud/iTunes этого устройства)."
+      },
+      "safetyExportError": {
+        "generic": "Не удалось создать страховочную копию. Попробуйте ещё раз.",
+        "noLocationChosen": "Выберите место сохранения, чтобы продолжить: для замены данных сначала нужна проверенная резервная копия.",
+        "writeFailed": "Не удалось сохранить страховочную копию.",
+        "readBackFailed": "Страховочную копию не удалось прочитать после сохранения.",
+        "verificationMismatch": "Страховочную копию не удалось проверить после сохранения (ожидалось строк: {{expected}}, найдено: {{actual}}). Попробуйте ещё раз.",
+        "noneFound": "нет"
+      }
+    },
+    "deleteData": {
+      "confirmTitle": "Удалить все данные?",
+      "confirmCaption": "Все записи на этом устройстве будут удалены немедленно.",
+      "androidCaption": "Записи, уже отправленные в Health Connect, тоже будут удалены оттуда, но не сразу. Если закрыть Solo + Us до завершения, удаление приостановится и продолжится при следующем открытии приложения. Если удалить Solo + Us до завершения, эти записи останутся в Health Connect.",
+      "cannotBeUndoneCaption": "Это нельзя отменить. Если хотите сохранить копию, сначала экспортируйте данные: Настройки › Экспорт и импорт.",
+      "deleteAllData": "Удалить все данные",
+      "deleting": "Удаление…",
+      "allDataDeletedTitle": "Все данные удалены",
+      "allDataDeletedMessage": "Все записи удалены безвозвратно.",
+      "deletedFromDeviceTitle": "Удалено с этого устройства",
+      "cannotSyncMessage_one": "Все записи удалены с этого устройства. Эта версия приложения не может синхронизировать {{count}} ожидающее удаление в Health Connect. Оно будет отправлено автоматически, если на это устройство придёт обновление с поддержкой Health Connect.",
+      "cannotSyncMessage_few": "Все записи удалены с этого устройства. Эта версия приложения не может синхронизировать {{count}} ожидающих удаления в Health Connect. Они будут отправлены автоматически, если на это устройство придёт обновление с поддержкой Health Connect.",
+      "cannotSyncMessage_many": "Все записи удалены с этого устройства. Эта версия приложения не может синхронизировать {{count}} ожидающих удалений в Health Connect. Они будут отправлены автоматически, если на это устройство придёт обновление с поддержкой Health Connect.",
+      "cannotSyncMessage_other": "Все записи удалены с этого устройства. Эта версия приложения не может синхронизировать {{count}} ожидающих удаления в Health Connect. Они будут отправлены автоматически, если на это устройство придёт обновление с поддержкой Health Connect.",
+      "stillSendingMessage_one": "Все записи удалены с этого устройства. {{count}} удаление всё ещё отправляется в Health Connect. Ход выполнения можно посмотреть в любой момент: Настройки › Health Connect.",
+      "stillSendingMessage_few": "Все записи удалены с этого устройства. {{count}} удаления всё ещё отправляются в Health Connect. Ход выполнения можно посмотреть в любой момент: Настройки › Health Connect.",
+      "stillSendingMessage_many": "Все записи удалены с этого устройства. {{count}} удалений всё ещё отправляются в Health Connect. Ход выполнения можно посмотреть в любой момент: Настройки › Health Connect.",
+      "stillSendingMessage_other": "Все записи удалены с этого устройства. {{count}} удаления всё ещё отправляются в Health Connect. Ход выполнения можно посмотреть в любой момент: Настройки › Health Connect.",
+      "waitingMessage_one": "Все записи удалены с этого устройства. В Health Connect ожидает {{count}} удаление. Чтобы продолжить, подключитесь заново: Настройки › Health Connect.",
+      "waitingMessage_few": "Все записи удалены с этого устройства. В Health Connect ожидают {{count}} удаления. Чтобы продолжить, подключитесь заново: Настройки › Health Connect.",
+      "waitingMessage_many": "Все записи удалены с этого устройства. В Health Connect ожидают {{count}} удалений. Чтобы продолжить, подключитесь заново: Настройки › Health Connect.",
+      "waitingMessage_other": "Все записи удалены с этого устройства. В Health Connect ожидают {{count}} удаления. Чтобы продолжить, подключитесь заново: Настройки › Health Connect.",
+      "couldNotDelete": "Не удалось удалить"
+    },
+    "activityDetails": {
+      "intro": "Выберите, что вы хотите отмечать. Это можно изменить в любое время.",
+      "sectionLabel": "ОТМЕЧАЕМЫЕ ПОДРОБНОСТИ",
+      "defaultLabel": "По умолчанию",
+      "defaultLabelPartnered": "По умолчанию (с партнёром)",
+      "caption": "Значения, которые вы уже записали, всегда показываются, даже если подробность отключена. Защита также всегда показывается для записей с партнёром. Если задать значение по умолчанию, оно подставляется автоматически при быстрой записи (значение по умолчанию для защиты применяется только к записям с партнёром). Значение, подставленное по умолчанию, считается таким же, как введённое вами, в том числе в статистике.",
+      "captionHealthConnect": "Это относится и к синхронизации с Health Connect."
+    },
+    "healthConnect": {
+      "status": {
+        "connected": "Подключено",
+        "notConnected": "Не подключено",
+        "unavailable": "Health Connect не установлен",
+        "permissionRevoked": "Нужно разрешение"
+      },
+      "retryBlocked": {
+        "notConnected": "Чтобы повторить, включите синхронизацию с Health Connect.",
+        "unavailable": "Health Connect не установлен. Установите его, чтобы повторить.",
+        "permissionRevoked": "Чтобы повторить, нужно разрешение Health Connect."
+      },
+      "job": {
+        "retryNow": "Повторить",
+        "syncing": "Синхронизация…",
+        "internalError": {
+          "status": "Ошибка синхронизации",
+          "discardLabel": "Скрыть эту ошибку"
+        },
+        "delete": {
+          "status": "Удаление не применено",
+          "discardLabel": "Больше не повторять",
+          "discardConfirmTitle": "Больше не повторять это удаление?",
+          "discardConfirmMessage": "Эта запись может остаться в Health Connect."
+        },
+        "notSynced": {
+          "status": "Не синхронизировано с Health Connect",
+          "discardLabel": "Не синхронизировать",
+          "discardConfirmTitle": "Не синхронизировать эту запись?",
+          "discardConfirmMessage": "Solo + Us и Health Connect перестанут совпадать."
+        }
+      },
+      "stillInProgressTitle": "Ещё выполняется",
+      "stillInProgressMessage": "Повторите попытку после завершения.",
+      "couldNotRetry": "Не удалось повторить",
+      "couldNotComplete": "Не удалось завершить",
+      "notInstalledTitle": "Health Connect не установлен",
+      "notInstalledMessage": "Установите Health Connect, чтобы синхронизировать записи.",
+      "permissionNeededTitle": "Нужно разрешение",
+      "permissionNeededMessage": "Solo + Us нужно разрешение на запись в Health Connect.",
+      "couldNotConnect": "Не удалось подключиться",
+      "couldNotDisconnect": "Не удалось отключиться",
+      "unsyncedDeletionsTitle_one": "В Health Connect {{count}} несинхронизированное удаление",
+      "unsyncedDeletionsTitle_few": "В Health Connect {{count}} несинхронизированных удаления",
+      "unsyncedDeletionsTitle_many": "В Health Connect {{count}} несинхронизированных удалений",
+      "unsyncedDeletionsTitle_other": "В Health Connect {{count}} несинхронизированных удаления",
+      "unsyncedDeletionsMessage": "Если отключиться, эти записи останутся в Health Connect. После повторного подключения можно продолжить ожидающие удаления.",
+      "handleFirst": "Сначала разобраться",
+      "disconnectAnyway": "Всё равно отключить",
+      "nothingToSyncTitle": "Нечего синхронизировать",
+      "nothingToSyncMessage": "Все записи уже синхронизируются или намеренно исключены из синхронизации.",
+      "syncQueuedTitle": "Синхронизация в очереди",
+      "syncQueuedMessage_one": "{{count}} запись поставлена в очередь на синхронизацию. Ход выполнения показан ниже.",
+      "syncQueuedMessage_few": "{{count}} записи поставлены в очередь на синхронизацию. Ход выполнения показан ниже.",
+      "syncQueuedMessage_many": "{{count}} записей поставлено в очередь на синхронизацию. Ход выполнения показан ниже.",
+      "syncQueuedMessage_other": "{{count}} записи поставлены в очередь на синхронизацию. Ход выполнения показан ниже.",
+      "couldNotQueueSync": "Не удалось поставить синхронизацию в очередь",
+      "couldNotCheckSyncStatus": "Не удалось проверить состояние синхронизации",
+      "resyncConfirmTitle_one": "Синхронизировать {{count}} запись с Health Connect?",
+      "resyncConfirmTitle_few": "Синхронизировать {{count}} записи с Health Connect?",
+      "resyncConfirmTitle_many": "Синхронизировать {{count}} записей с Health Connect?",
+      "resyncConfirmTitle_other": "Синхронизировать {{count}} записи с Health Connect?",
+      "resyncConfirmMessage": "Будет повторно отправлено всё, что ещё не синхронизируется. Записи, уже имеющиеся в Health Connect, будут заменены.",
+      "sync": "Синхронизировать",
+      "syncToggleSectionLabel": "СИНХРОНИЗАЦИЯ С HEALTH CONNECT",
+      "syncToggleLabel": "Синхронизация с Health Connect",
+      "connecting": "Подключение…",
+      "disconnecting": "Отключение… Если идёт синхронизация, это может занять некоторое время.",
+      "aboutSectionLabel": "О СИНХРОНИЗАЦИИ",
+      "aboutWhatIsSynced": "В Health Connect сохраняются только дата и время записи и отметка об использовании защиты.",
+      "aboutWhatStaysLocal": "Тип записи (Соло или С партнёром), оргазм, настроение и заметки остаются только в Solo + Us.",
+      "aboutAutomatic": "Новые, изменённые и удалённые записи автоматически отражаются в Health Connect.",
+      "enableConsentTitle": "Включить синхронизацию с Health Connect?",
+      "enableConsentMessage": "Solo + Us будет сохранять в Health Connect дату, время и отметку об использовании защиты для каждой записи в виде записей о сексуальной активности. С этого момента новые, изменённые и удалённые записи будут автоматически отражаться там.\n\nДругие приложения могут читать эти записи, если вы разрешите им это в Health Connect. Solo + Us никогда ничего не читает из Health Connect.\n\nСинхронизацию можно выключить в любой момент. Записи, уже сохранённые в Health Connect, останутся там, пока вы не удалите их в Health Connect.",
+      "enableConsentTurnOn": "Включить",
+      "offerExistingTitle": "Отправить и прежние записи?",
+      "offerExistingMessage_one": "{{count}} запись, сделанную ранее, можно сейчас отправить в Health Connect. Новые записи в любом случае синхронизируются автоматически.\n\nЗаписи, уже имеющиеся в Health Connect, будут заменены. Это можно сделать и позже: Настройки › Health Connect.",
+      "offerExistingMessage_few": "{{count}} записи, сделанные ранее, можно сейчас отправить в Health Connect. Новые записи в любом случае синхронизируются автоматически.\n\nЗаписи, уже имеющиеся в Health Connect, будут заменены. Это можно сделать и позже: Настройки › Health Connect.",
+      "offerExistingMessage_many": "{{count}} записей, сделанных ранее, можно сейчас отправить в Health Connect. Новые записи в любом случае синхронизируются автоматически.\n\nЗаписи, уже имеющиеся в Health Connect, будут заменены. Это можно сделать и позже: Настройки › Health Connect.",
+      "offerExistingMessage_other": "{{count}} записи, сделанные ранее, можно сейчас отправить в Health Connect. Новые записи в любом случае синхронизируются автоматически.\n\nЗаписи, уже имеющиеся в Health Connect, будут заменены. Это можно сделать и позже: Настройки › Health Connect.",
+      "offerExistingLater": "Не сейчас",
+      "offerExistingSend": "Отправить",
+      "lastSynced": "Последняя синхронизация",
+      "never": "Никогда",
+      "resyncSectionLabel": "ПОВТОРНАЯ СИНХРОНИЗАЦИЯ",
+      "resyncExplanation": "Записи, сделанные до включения синхронизации, не отправляются автоматически. Их можно отправить сейчас. Также можно отправить всё заново, если некоторые записи так и не были отправлены или были удалены в Health Connect без ведома Solo + Us, например после восстановления резервной копии.",
+      "resyncNeedsSyncOn": "Сначала включите синхронизацию с Health Connect.",
+      "resyncButton": "Синхронизировать всё с Health Connect",
+      "queuing": "Постановка в очередь…",
+      "unsyncedChangesSectionLabel": "НЕСИНХРОНИЗИРОВАННЫЕ ИЗМЕНЕНИЯ",
+      "unsyncedChangesSectionLabelWithCount": "НЕСИНХРОНИЗИРОВАННЫЕ ИЗМЕНЕНИЯ  {{count}}",
+      "everythingSynced": "Всё синхронизировано."
+    },
+    "hideAppPreview": {
+      "alwaysOn": "ВСЕГДА ВКЛЮЧЕНО",
+      "hideAppPreview": "Скрывать превью приложения",
+      "checking": "Проверка",
+      "enabled": "Включено",
+      "couldNotEnable": "Не удалось включить",
+      "alwaysHidesCaption": "Solo + Us всегда скрывает ваши записи в переключателе приложений. Это нельзя отключить.",
+      "androidLegacySideEffect": " В этой версии Android это также блокирует скриншоты и запись экрана как побочный эффект.",
+      "couldNotEnableWithReason": "Не удалось включить: {{reason}}.",
+      "whatThisDoes": "ЧТО ЭТО ДЕЛАЕТ",
+      "androidExplanation": "В Android 13 и новее превью в списке недавних приложений заменяется пустым экраном, а скриншоты и запись экрана разрешены, если вы не включите блокировку скриншотов. В Android 12 и старше скрытие превью в списке недавних приложений требует блокировать и скриншоты, и запись экрана, поэтому блокировку скриншотов там отключить нельзя.",
+      "iosExplanation": "В iOS превью в переключателе приложений размывается. Скриншоты и запись экрана разрешены, если вы не включите блокировку скриншотов."
+    }
+  },
+  "navigation": {
+    "notFound": "Не найдено",
+    "activity": "Запись",
+    "settings": "Настройки",
+    "appLock": "Блокировка приложения",
+    "hideAppPreview": "Скрыть превью приложения",
+    "blockScreenshots": "Блокировка скриншотов",
+    "healthConnect": "Health Connect",
+    "data": "Данные",
+    "deleteData": "Удалить данные",
+    "activityDetails": "Подробности записи",
+    "appearance": "Оформление",
+    "language": "Язык",
+    "firstDayOfWeek": "Первый день недели",
+    "timeFormat": "Формат времени",
+    "about": "О Solo + Us",
+    "tabs": {
+      "today": "Сегодня",
+      "calendar": "Календарь",
+      "insights": "Сводка"
+    }
+  },
+  "notFound": {
+    "title": "Такого экрана нет.",
+    "goToToday": "К экрану «Сегодня»"
+  },
+  "relativeDate": {
+    "today": "Сегодня",
+    "yesterday": "Вчера",
+    "daysAgo_one": "{{count}} день назад",
+    "daysAgo_few": "{{count}} дня назад",
+    "daysAgo_many": "{{count}} дней назад",
+    "daysAgo_other": "{{count}} дня назад"
+  },
+  "calendar": {
+    "monthLabel": "{{month}} {{year}}",
+    "previousMonth": "Предыдущий месяц",
+    "nextMonth": "Следующий месяц",
+    "loadError": "Не удалось загрузить календарь. Если выйти из этой вкладки и открыть её снова, загрузка повторится.",
+    "addForDay": "Добавить запись на этот день",
+    "addForDayA11y": "Добавить запись на {{date}}",
+    "dayCellA11y": {
+      "noActivities": "{{date}}, записей нет",
+      "withActivities": "{{date}}, {{parts}}",
+      "countPart_one": "{{label}}: {{count}}",
+      "countPart_few": "{{label}}: {{count}}",
+      "countPart_many": "{{label}}: {{count}}",
+      "countPart_other": "{{label}}: {{count}}"
+    },
+    "activityRowA11y": "Запись: {{context}}, {{time}}"
+  },
+  "statistics": {
+    "minutes_one": "{{value}} минута",
+    "minutes_few": "{{value}} минуты",
+    "minutes_many": "{{value}} минут",
+    "minutes_other": "{{value}} минуты",
+    "hours_one": "{{value}} час",
+    "hours_few": "{{value}} часа",
+    "hours_many": "{{value}} часов",
+    "hours_other": "{{value}} часа",
+    "days_one": "{{value}} день",
+    "days_few": "{{value}} дня",
+    "days_many": "{{value}} дней",
+    "days_other": "{{value}} дня"
+  },
+  "activityDetailsFields": {
+    "orgasm": "Оргазм",
+    "ejaculation": "Эякуляция",
+    "protection": "Защита",
+    "duration": "Продолжительность",
+    "mood": "Настроение до и после",
+    "note": "Заметки"
+  },
+  "activityContext": {
+    "solo": {
+      "label": "Соло",
+      "caption": "Наедине с собой"
+    },
+    "partnered": {
+      "label": "С партнёром",
+      "caption": "С кем-то"
+    }
+  },
+  "lockScreen": {
+    "lockoutError": "Слишком много попыток. Повторите позже или используйте код устройства.",
+    "genericError": "Не удалось пройти аутентификацию. Нажмите, чтобы повторить.",
+    "unlockWithDevice": "Разблокировать через\nаутентификацию устройства",
+    "unlockA11y": "Разблокировать через аутентификацию устройства"
+  },
+  "errors": {
+    "screenMask": {
+      "blurFailed": "не удалось размыть превью в переключателе приложений",
+      "hidePreviewFailed": "не удалось скрыть превью в списке недавних приложений",
+      "supportCheckFailed": "не удалось проверить поддержку на этом устройстве",
+      "notAvailable": "недоступно на этом устройстве"
+    }
+  },
+  "today": {
+    "dateHeader": "{{weekdayFull}}, {{day}} {{month}}",
+    "thisMonth": "ЭТОТ МЕСЯЦ",
+    "activities_one": "запись",
+    "activities_few": "записи",
+    "activities_many": "записей",
+    "activities_other": "записи",
+    "lastActivity": "ПОСЛЕДНЯЯ ЗАПИСЬ",
+    "recent": "НЕДАВНИЕ",
+    "backupReminder": {
+      "title": "Перед сменой телефона экспортируйте данные",
+      "body": "Записи не переносятся на новый телефон автоматически. Перед сменой экспортируйте резервную копию JSON и импортируйте её на новом телефоне.",
+      "openExport": "Открыть экспорт",
+      "dismiss": "Закрыть"
+    },
+    "recordActivityA11y": "Сделать запись"
+  },
+  "components": {
+    "activityRow": {
+      "a11yLabel": "Запись: {{context}}, {{date}}"
+    }
+  },
+  "undoSnackbar": {
+    "recorded": "✓ Записано: {{context}}",
+    "undo": "Отменить",
+    "undoFailedTitle": "Не удалось отменить",
+    "undoFailedMessage": "Запись не была удалена. Попробуйте удалить её на странице записи."
+  },
+  "appLock": {
+    "turnedOffTitle": "Блокировка приложения отключена",
+    "turnedOffMessage": "На этом устройстве больше не настроен код, отпечаток пальца или разблокировка по лицу, поэтому блокировка приложения отключена, чтобы ваши записи оставались доступными.",
+    "unlockPromptReason": "Разблокировать Solo + Us"
+  },
+  "emptyState": {
+    "title": "Записей пока нет.",
+    "subtitle": "История начнётся с вашей первой записи."
+  },
+  "insights": {
+    "allTime": "За всё время",
+    "loadError": "Не удалось загрузить сводку. Если выйти из этой вкладки и открыть её снова, загрузка повторится.",
+    "totalActivities": "ВСЕГО ЗАПИСЕЙ",
+    "yourPatterns": "ВАШИ ЗАКОНОМЕРНОСТИ",
+    "averageInterval": "Средний интервал"
+  },
+  "record": {
+    "title": "Добавить запись",
+    "close": "Закрыть",
+    "prompt": "Как вы хотите записать?",
+    "useNowInstead": "Использовать текущее время",
+    "useNowInsteadA11y": "Использовать текущее время",
+    "couldNotRecord": "Не удалось записать",
+    "futureTitle": "Записать будущее время?",
+    "futureMessage": "Выбранное время ({{datetime}}) ещё не наступило. Всё равно записать?",
+    "futureConfirm": "Записать"
+  },
+  "activityDetail": {
+    "notRecorded": "Не записано",
+    "yes": "Да",
+    "no": "Нет",
+    "dateTimeLabel": "ДАТА И ВРЕМЯ",
+    "dateTimeHint": "Открывает выбор даты и времени, чтобы изменить, когда это произошло",
+    "durationLabel": "Продолжительность (минуты)",
+    "durationRoundedCaption": "Записано как {{seconds}} с, здесь показано как {{minutes}} мин. Если изменить это поле, значение будет заменено целым числом минут.",
+    "moodBefore": "Настроение до",
+    "moodAfter": "Настроение после",
+    "notePlaceholder": "Добавить заметку",
+    "addMoreDetails": "+ Добавить подробности",
+    "deleteActivity": "Удалить запись",
+    "invalidDurationTitle": "Неверная продолжительность",
+    "invalidDurationMessage": "Введите продолжительность в минутах или оставьте поле пустым.",
+    "couldNotSaveMessage": "Изменения не сохранены. Попробуйте ещё раз.",
+    "deleteConfirmTitle": "Удалить эту запись?",
+    "deleteConfirmMessage": "Запись будет удалена из этого приложения.",
+    "deleteConfirmMessageHealthConnect": "Запись будет удалена из этого приложения. Если включена синхронизация с Health Connect, она будет удалена и оттуда.",
+    "couldNotDelete": "Не удалось удалить"
+  },
+  "addMoreDetailsSheet": {
+    "dismiss": "Закрыть",
+    "title": "Добавить подробности"
+  },
+  "dateTimePickerSheet": {
+    "dismiss": "Закрыть выбор даты"
+  },
+  "dateTimeSelector": {
+    "year": "Год",
+    "month": "Месяц",
+    "day": "День",
+    "hour": "Час",
+    "minute": "Мин",
+    "hour12": "{{hour}} {{period}}",
+    "increase": "Увеличить: {{field}}",
+    "decrease": "Уменьшить: {{field}}",
+    "listHint": "Открывает список для выбора",
+    "closeList": "Закрыть список"
+  },
+  "migrationRestoredBanner": {
+    "message": "Недавнее обновление Solo + Us не удалось применить. Ваши записи в безопасности, но приложение работает со старой версией формата данных, пока это не будет исправлено."
+  },
+  "loadErrorOverlay": {
+    "message": "Solo + Us не удалось проверить настройки блокировки приложения.",
+    "tryAgain": "Повторить"
+  },
+  "databaseContext": {
+    "couldNotOpenHeadline": "Solo + Us не удалось открыть свою базу данных на этом устройстве.",
+    "migrationRestoreFailedHeadline": "Solo + Us не удалось обновить базу данных и не удалось отменить эту попытку.",
+    "schemaTooNewDetail": "Эта база данных создана более новой версией Solo + Us (v{{current}}, это приложение поддерживает версии до v{{max}}). Обновите приложение, чтобы продолжить.",
+    "migrationRestoreFailedDetail": "Не удалось выполнить миграцию, а также восстановить предыдущую версию. Обратитесь в поддержку.",
+    "unknownErrorDetail": "При открытии базы данных что-то пошло не так. Попробуйте ещё раз."
+  },
+  "recoveryScreen": {
+    "headline": "Solo + Us не удалось разблокировать записи на этом устройстве.",
+    "body": "Так бывает после перехода на новое устройство или восстановления из резервной копии: ключ шифрования мог быть потерян.",
+    "working": "Выполняется…",
+    "restoreFromBackup": "Восстановить из резервной копии",
+    "deleteAndStartOver": "Удалить и начать заново",
+    "confirmDeleteBody": "Записи на этом устройстве будут удалены безвозвратно. Это нельзя отменить.",
+    "restoredTitle": "Восстановлено",
+    "restoredMessage_one": "Из резервной копии восстановлена {{count}} запись.",
+    "restoredMessage_few": "Из резервной копии восстановлено {{count}} записи.",
+    "restoredMessage_many": "Из резервной копии восстановлено {{count}} записей.",
+    "restoredMessage_other": "Из резервной копии восстановлено {{count}} записи.",
+    "couldNotRestoreBackup": "Не удалось восстановить резервную копию",
+    "couldNotDelete": "Не удалось удалить",
+    "verificationFailed": "Восстановленные данные не удалось проверить. Попробуйте ещё раз.",
+    "somethingWentWrong": "При работе с этим файлом что-то пошло не так. Попробуйте ещё раз."
+  },
+  "onboarding": {
+    "privacy": {
+      "tagline": "Ваша интимная жизнь, год за годом.",
+      "belongsLine": "Ваша интимная жизнь принадлежит только вам.",
+      "points": {
+        "storedOnDevice": "Хранится на этом устройстве",
+        "noAccount": "Аккаунт не нужен",
+        "noAdvertising": "Не используется для рекламы",
+        "healthOptional": "Подключение к Health Connect необязательно"
+      },
+      "continue": "Продолжить",
+      "somethingWentWrong": "Что-то пошло не так",
+      "protectEntriesTitle": "Защитить ваши записи?",
+      "protectEntriesMessage": "В настройках можно включить блокировку приложения, чтобы перед открытием требовалась аутентификация устройства.",
+      "notNow": "Не сейчас",
+      "goToSettings": "Перейти в настройки"
+    }
+  }
+}

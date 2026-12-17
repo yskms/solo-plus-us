@@ -14,7 +14,7 @@
 export type FirstDayOfWeek = 'monday' | 'sunday';
 export type TimeFormat = '12h' | '24h';
 export type Appearance = 'system' | 'light' | 'dark';
-export type Language = 'system' | 'ja' | 'en';
+export type Language = 'system' | 'ja' | 'en' | 'ru' | 'hi';
 export type AppLockTiming = 'immediately' | '1m' | '5m';
 
 export interface SettingsMap {

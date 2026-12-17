@@ -1,0 +1,531 @@
+{
+  "common": {
+    "ok": "ठीक है",
+    "cancel": "रद्द करें",
+    "save": "सेव करें",
+    "delete": "हटाएँ",
+    "couldNotSave": "सेव नहीं हो सका",
+    "pleaseTryAgain": "कृपया फिर से कोशिश करें।",
+    "done": "हो गया",
+    "loading": "लोड हो रहा है…",
+    "listSeparator": ", ",
+    "am": "AM",
+    "pm": "PM",
+    "months": ["जन॰", "फ़र॰", "मार्च", "अप्रैल", "मई", "जून", "जुल॰", "अग॰", "सित॰", "अक्तू॰", "नव॰", "दिस॰"],
+    "monthsFull": ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्तूबर", "नवंबर", "दिसंबर"],
+    "monthsFullGenitive": ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्तूबर", "नवंबर", "दिसंबर"],
+    "weekdayInitials": ["र", "सो", "मं", "बु", "गु", "शु", "श"],
+    "weekdaysFull": ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"]
+  },
+  "dateFormat": {
+    "time12h": "{{hour}}:{{minute}} {{period}}",
+    "time24h": "{{hour}}:{{minute}}",
+    "monthDay": "{{day}} {{month}}",
+    "calendarDate": "{{day}} {{month}} {{year}}",
+    "calendarDateTime": "{{day}} {{month}} {{year}} · {{time}}"
+  },
+  "settings": {
+    "language": {
+      "system": "सिस्टम के अनुसार",
+      "caption": "“सिस्टम के अनुसार” चुनने पर ऐप इस डिवाइस की भाषा सेटिंग का पालन करता है।"
+    },
+    "appearance": {
+      "system": "सिस्टम के अनुसार",
+      "light": "लाइट",
+      "dark": "डार्क",
+      "caption": "“सिस्टम के अनुसार” चुनने पर ऐप इस डिवाइस की लाइट/डार्क सेटिंग का पालन करता है।"
+    },
+    "index": {
+      "privacy": "प्राइवेसी",
+      "appLock": "ऐप लॉक",
+      "hideAppPreview": "ऐप प्रीव्यू छिपाएँ",
+      "blockScreenshots": "स्क्रीनशॉट ब्लॉक करें",
+      "health": "स्वास्थ्य",
+      "healthConnect": "Health Connect",
+      "data": "डेटा",
+      "exportImport": "एक्सपोर्ट और इंपोर्ट",
+      "exportNever": "आपने अभी तक JSON एक्सपोर्ट नहीं किया है। आपके रिकॉर्ड नए फ़ोन में अपने-आप नहीं जाते, इसलिए फ़ोन बदलने से पहले JSON एक्सपोर्ट कर लें।",
+      "deleteData": "डेटा हटाएँ",
+      "tracking": "ट्रैकिंग",
+      "activityDetails": "गतिविधि के ब्योरे",
+      "preferences": "पसंद",
+      "firstDayOfWeek": "सप्ताह का पहला दिन",
+      "timeFormat": "समय का प्रारूप",
+      "appearance": "रूप-रंग",
+      "language": "भाषा",
+      "about": "जानकारी",
+      "aboutApp": "Solo + Us के बारे में",
+      "version": "वर्ज़न"
+    },
+    "appLock": {
+      "useAppLock": "ऐप लॉक इस्तेमाल करें",
+      "unlockWithSectionLabel": "अनलॉक करने का तरीका",
+      "deviceAuthentication": "डिवाइस ऑथेंटिकेशन",
+      "deviceAuthCaption": "बायोमेट्रिक्स, या वह उपलब्ध न हो तो डिवाइस का पासकोड।",
+      "lockSectionLabel": "लॉक",
+      "timing": {
+        "immediately": "तुरंत",
+        "after1m": "1 मिनट बाद",
+        "after5m": "5 मिनट बाद"
+      },
+      "noDeviceAuthTitle": "डिवाइस ऑथेंटिकेशन सेट नहीं है",
+      "noDeviceAuthMessage": "ऐप लॉक चालू करने से पहले इस डिवाइस पर पासकोड, फ़िंगरप्रिंट या फ़ेस अनलॉक सेट करें।",
+      "confirmTurnOffReason": "ऐप लॉक बंद करने की पुष्टि करें"
+    },
+    "blockScreenshots": {
+      "androidLegacyCaption": "Android के इस वर्ज़न में स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग को अलग से ब्लॉक नहीं किया जा सकता। रीसेंट ऐप्स में प्रीव्यू छिपाने से वे अपने-आप ब्लॉक हो जाते हैं।",
+      "caption": "Solo + Us खुला होने पर स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग रोकें।"
+    },
+    "firstDayOfWeek": {
+      "monday": "सोमवार",
+      "sunday": "रविवार"
+    },
+    "timeFormat": {
+      "option12h": "12 घंटे (1:30 PM)",
+      "option24h": "24 घंटे (13:30)"
+    },
+    "about": {
+      "tagline": "निजी सेक्शुअल वेलनेस लॉग",
+      "intro": "Solo + Us आपकी गतिविधि को लंबे समय तक निजी तौर पर और बिना किसी जजमेंट के दर्ज करने का तरीका है।",
+      "principlesSectionLabel": "हमारे सिद्धांत",
+      "principles": {
+        "judgmentFree": { "title": "कोई जजमेंट नहीं", "body": "Solo + Us आपकी गतिविधि को ज़्यादा, कम, अच्छा या बुरा नहीं आँकता।" },
+        "noStreakPressure": { "title": "स्ट्रीक का दबाव नहीं", "body": "यहाँ कोई स्ट्रीक काउंटर नहीं है और कुछ भी बनाए रखने की ज़रूरत नहीं है।" },
+        "lowFriction": { "title": "बेहद आसान", "body": "रिकॉर्ड करने में बस एक टैप लगता है: एक प्रकार चुनें, और वह मौजूदा समय के साथ दर्ज हो जाता है।" },
+        "privacyFirst": { "title": "प्राइवेसी सबसे पहले", "body": "आपका डेटा संवेदनशील है, इसलिए वह डिफ़ॉल्ट रूप से इसी डिवाइस पर रहता है।" },
+        "longTermData": { "title": "लंबे समय का डेटा", "body": "यह कई सालों तक रिकॉर्ड रखने के लिए बना है, सिर्फ़ थोड़े समय की आदत बनाने के लिए नहीं।" }
+      },
+      "privacyFacts": {
+        "noAccount": "अकाउंट की ज़रूरत नहीं",
+        "encryptedOnDevice": "आपकी गतिविधि का डेटा एन्क्रिप्ट होकर इसी डिवाइस पर सेव रहता है",
+        "noServer": "हम ऐसा कोई सर्वर नहीं चलाते जो आपकी गतिविधि का डेटा हासिल करे",
+        "healthConnectSubset": "अगर आप Health Connect सिंक चालू करते हैं, तो तारीख़/समय और प्रोटेक्शन इस्तेमाल हुआ या नहीं, यह जानकारी भी वहाँ लिखी जाती है",
+        "exportsNotEncrypted": "एक्सपोर्ट की गई फ़ाइलें एन्क्रिप्टेड नहीं होतीं",
+        "noAdvertising": "आपका डेटा कभी विज्ञापन के लिए इस्तेमाल नहीं होता",
+        "noAnalytics": "इस वर्ज़न में कोई एनालिटिक्स या क्रैश रिपोर्टिंग SDK नहीं है"
+      }
+    },
+    "data": {
+      "exportSectionLabel": "एक्सपोर्ट",
+      "exportCaption": "Solo + Us में आपने जो कुछ भी दर्ज किया है, वह सब एक्सपोर्ट करें।",
+      "lastExportNever": "आपने अभी तक JSON एक्सपोर्ट नहीं किया है।",
+      "lastExport": "पिछला JSON एक्सपोर्ट: {{date}}",
+      "deviceChangeNotice": "आपके रिकॉर्ड नए फ़ोन में अपने-आप नहीं जाते, क्योंकि एन्क्रिप्शन की कुंजी इस डिवाइस से बाहर नहीं जाती। फ़ोन बदलने से पहले यहाँ JSON एक्सपोर्ट करें और उसे नए फ़ोन में इंपोर्ट करें।",
+      "exportPlaintextNotice": "ये फ़ाइलें एन्क्रिप्टेड नहीं हैं। जिसके पास भी इन तक पहुँच होगी, वह इनमें मौजूद सब कुछ पढ़ सकेगा, इसलिए इन्हें सावधानी से शेयर और सेव करें।",
+      "exportJson": "JSON एक्सपोर्ट करें",
+      "exportJsonSubLabel": "पूरा बैकअप",
+      "exportCsv": "CSV एक्सपोर्ट करें",
+      "exportCsvSubLabel": "स्प्रेडशीट और विश्लेषण के लिए",
+      "importSectionLabel": "इंपोर्ट",
+      "importCaption": "Solo + Us के JSON बैकअप से रिस्टोर करें।",
+      "importFromBackup": "बैकअप से इंपोर्ट करें",
+      "foundInBackup_one": "इस बैकअप में {{count}} गतिविधि मिली।",
+      "foundInBackup_other": "इस बैकअप में {{count}} गतिविधियाँ मिलीं।",
+      "currentlyHave_one": "इस डिवाइस पर अभी {{count}} गतिविधि दर्ज है।",
+      "currentlyHave_other": "इस डिवाइस पर अभी {{count}} गतिविधियाँ दर्ज हैं।",
+      "addOnlyNewRecords": "सिर्फ़ नए रिकॉर्ड जोड़ें",
+      "replaceAllData": "सारा डेटा बदलें",
+      "willBeImported_one": "{{count}} गतिविधि इंपोर्ट की जाएगी।",
+      "willBeImported_other": "{{count}} गतिविधियाँ इंपोर्ट की जाएँगी।",
+      "willBeReplaced_one": "आपकी मौजूदा {{count}} गतिविधि हमेशा के लिए बदल दी जाएगी।",
+      "willBeReplaced_other": "आपकी मौजूदा {{count}} गतिविधियाँ हमेशा के लिए बदल दी जाएँगी।",
+      "activitiesRestored_one": "{{count}} गतिविधि रिस्टोर की गई।",
+      "activitiesRestored_other": "{{count}} गतिविधियाँ रिस्टोर की गईं।",
+      "offerResyncExplanation1": "इस डिवाइस पर Health Connect सिंक चालू है, लेकिन Solo + Us रिस्टोर किया गया डेटा अपने-आप दोबारा नहीं भेजता।",
+      "offerResyncExplanation2": "आगे बढ़ने पर हर रिस्टोर की गई गतिविधि Health Connect को दोबारा भेजी जाएगी, और वहाँ मौजूद डेटा बदल जाएगा।",
+      "offerResyncExplanation3": "कुछ रिकॉर्ड के लिए हाथ से दोबारा कोशिश करनी पड़ सकती है। प्रगति आप कभी भी सेटिंग्स › Health Connect में देख सकते हैं।",
+      "syncToHealthConnect": "Health Connect से सिंक करें",
+      "notNow": "अभी नहीं",
+      "checkingBackupFile": "बैकअप फ़ाइल जाँची जा रही है…",
+      "addingNewRecords": "नए रिकॉर्ड जोड़े जा रहे हैं…",
+      "creatingSafetyBackup": "सुरक्षा बैकअप बनाया जा रहा है…",
+      "replacingYourData": "आपका डेटा बदला जा रहा है…",
+      "queuingHealthConnectSync": "Health Connect सिंक कतार में लगाया जा रहा है…",
+      "importCompleteTitle": "इंपोर्ट पूरा हुआ",
+      "appendImportAdded_one": "{{count}} नई गतिविधि जोड़ी गई।",
+      "appendImportAdded_other": "{{count}} नई गतिविधियाँ जोड़ी गईं।",
+      "appendImportSkipped_one": " {{count}} पहले से मौजूद थी, इसलिए छोड़ दी गई।",
+      "appendImportSkipped_other": " {{count}} पहले से मौजूद थीं, इसलिए छोड़ दी गईं।",
+      "replaceImportResult_one": "{{count}} गतिविधि रिस्टोर की गई। {{notice}}",
+      "replaceImportResult_other": "{{count}} गतिविधियाँ रिस्टोर की गईं। {{notice}}",
+      "healthConnectSyncQueued": "Health Connect सिंक कतार में लगा दिया गया है। प्रगति आप कभी भी सेटिंग्स › Health Connect में देख सकते हैं।",
+      "couldNotExport": "एक्सपोर्ट नहीं हो सका",
+      "couldNotOpenFilePicker": "फ़ाइल चुनने की विंडो नहीं खुल सकी",
+      "couldNotReadFile": "फ़ाइल पढ़ी नहीं जा सकी",
+      "notValidJson": "यह फ़ाइल मान्य JSON नहीं है।",
+      "doesntLookLikeBackup": "यह फ़ाइल बैकअप जैसी नहीं लगती",
+      "notABackup": "यह फ़ाइल Solo + Us के बैकअप जैसी नहीं लगती:\n{{errors}}{{more}}",
+      "andNMore": "\n…और {{count}} अन्य",
+      "couldNotImport": "इंपोर्ट नहीं हो सका",
+      "couldNotReplaceData": "डेटा बदला नहीं जा सका",
+      "couldNotQueueHealthConnectSync": "Health Connect सिंक कतार में नहीं लगाया जा सका",
+      "safetyExportLocationNotice": {
+        "android": "कुछ भी बदलने से पहले, आपसे एक फ़ोल्डर चुनने को कहा जाएगा, जिसमें आपके मौजूदा डेटा का सुरक्षा बैकअप सेव होगा।",
+        "ios": "कुछ भी बदलने से पहले, आपके मौजूदा डेटा का एक सुरक्षा बैकअप इस डिवाइस पर Solo + Us के निजी स्टोरेज में सेव किया जाएगा। यह Files ऐप में नहीं दिखता, लेकिन ऐप के अपने डेटाबेस के उलट, जब तक यह इस डिवाइस पर रहता है, तब तक यह इस डिवाइस के iCloud/iTunes बैकअप में बिना एन्क्रिप्शन वाली फ़ाइल के रूप में शामिल रहता है।"
+      },
+      "safetyExportLocationShortNotice": {
+        "android": "आपके पिछले डेटा का सुरक्षा बैकअप आपके चुने हुए फ़ोल्डर में सेव कर दिया गया है।",
+        "ios": "आपके पिछले डेटा का सुरक्षा बैकअप इस ऐप के निजी स्टोरेज में सेव किया गया है (यह इस डिवाइस के iCloud/iTunes बैकअप में शामिल है)।"
+      },
+      "safetyExportError": {
+        "generic": "सुरक्षा बैकअप नहीं बन सका। कृपया फिर से कोशिश करें।",
+        "noLocationChosen": "आगे बढ़ने के लिए सेव करने की जगह चुनें। डेटा बदलने से पहले एक जाँचा हुआ बैकअप ज़रूरी है।",
+        "writeFailed": "सुरक्षा बैकअप सेव नहीं हो सका।",
+        "readBackFailed": "सेव करने के बाद सुरक्षा बैकअप वापस पढ़ा नहीं जा सका।",
+        "verificationMismatch": "सेव करने के बाद सुरक्षा बैकअप की जाँच नहीं हो सकी (अपेक्षित पंक्तियाँ: {{expected}}, मिलीं: {{actual}})। कृपया फिर से कोशिश करें।",
+        "noneFound": "कोई नहीं"
+      }
+    },
+    "deleteData": {
+      "confirmTitle": "सारा डेटा हटाएँ?",
+      "confirmCaption": "इस डिवाइस की हर गतिविधि तुरंत हटा दी जाएगी।",
+      "androidCaption": "जो रिकॉर्ड पहले ही Health Connect को भेजे जा चुके हैं, वे भी वहाँ से कुछ समय में हटा दिए जाएँगे। अगर यह पूरा होने से पहले आप Solo + Us बंद कर देते हैं, तो हटाना रुक जाएगा और ऐप अगली बार खुलने पर आगे बढ़ेगा। अगर यह पूरा होने से पहले आप Solo + Us अनइंस्टॉल कर देते हैं, तो वे रिकॉर्ड Health Connect में रह जाएँगे।",
+      "cannotBeUndoneCaption": "इसे वापस नहीं किया जा सकता। अगर आप एक कॉपी रखना चाहते हैं, तो पहले अपना डेटा एक्सपोर्ट करें: सेटिंग्स › एक्सपोर्ट और इंपोर्ट।",
+      "deleteAllData": "सारा डेटा हटाएँ",
+      "deleting": "हटाया जा रहा है…",
+      "allDataDeletedTitle": "सारा डेटा हटा दिया गया",
+      "allDataDeletedMessage": "हर गतिविधि हमेशा के लिए हटा दी गई है।",
+      "deletedFromDeviceTitle": "इस डिवाइस से हटा दिया गया",
+      "cannotSyncMessage_one": "हर गतिविधि इस डिवाइस से हटा दी गई है। ऐप का यह वर्ज़न Health Connect में लंबित {{count}} हटाने को सिंक नहीं कर सकता। अगर इस डिवाइस को Health Connect सपोर्ट वाला अपडेट मिलता है, तो वह अपने-आप भेज दिया जाएगा।",
+      "cannotSyncMessage_other": "हर गतिविधि इस डिवाइस से हटा दी गई है। ऐप का यह वर्ज़न Health Connect में लंबित {{count}} हटाने को सिंक नहीं कर सकता। अगर इस डिवाइस को Health Connect सपोर्ट वाला अपडेट मिलता है, तो वे अपने-आप भेज दिए जाएँगे।",
+      "stillSendingMessage_one": "हर गतिविधि इस डिवाइस से हटा दी गई है। {{count}} हटाना अब भी Health Connect को भेजा जा रहा है। प्रगति आप कभी भी सेटिंग्स › Health Connect में देख सकते हैं।",
+      "stillSendingMessage_other": "हर गतिविधि इस डिवाइस से हटा दी गई है। {{count}} हटाने अब भी Health Connect को भेजे जा रहे हैं। प्रगति आप कभी भी सेटिंग्स › Health Connect में देख सकते हैं।",
+      "waitingMessage_one": "हर गतिविधि इस डिवाइस से हटा दी गई है। Health Connect में {{count}} हटाना इंतज़ार कर रहा है। जारी रखने के लिए सेटिंग्स › Health Connect में दोबारा कनेक्ट करें।",
+      "waitingMessage_other": "हर गतिविधि इस डिवाइस से हटा दी गई है। Health Connect में {{count}} हटाने इंतज़ार कर रहे हैं। जारी रखने के लिए सेटिंग्स › Health Connect में दोबारा कनेक्ट करें।",
+      "couldNotDelete": "हटाया नहीं जा सका"
+    },
+    "activityDetails": {
+      "intro": "चुनें कि आप क्या ट्रैक करना चाहते हैं। इसे कभी भी बदला जा सकता है।",
+      "sectionLabel": "ट्रैक किए जाने वाले ब्योरे",
+      "defaultLabel": "डिफ़ॉल्ट",
+      "defaultLabelPartnered": "डिफ़ॉल्ट (पार्टनर के साथ)",
+      "caption": "जो मान आप पहले ही दर्ज कर चुके हैं, वे बंद करने पर भी हमेशा दिखते हैं। पार्टनर के साथ की गतिविधि में प्रोटेक्शन भी हमेशा दिखता है। डिफ़ॉल्ट सेट करने पर क्विक रिकॉर्ड के समय वह अपने-आप भर जाता है (प्रोटेक्शन का डिफ़ॉल्ट सिर्फ़ पार्टनर के साथ की गतिविधि पर लागू होता है)। डिफ़ॉल्ट से भरा गया मान, आँकड़ों समेत, आपके खुद भरे मान जैसा ही माना जाता है।",
+      "captionHealthConnect": "यह Health Connect सिंक पर भी लागू होता है।"
+    },
+    "healthConnect": {
+      "status": {
+        "connected": "कनेक्टेड",
+        "notConnected": "कनेक्ट नहीं है",
+        "unavailable": "Health Connect इंस्टॉल नहीं है",
+        "permissionRevoked": "अनुमति चाहिए"
+      },
+      "retryBlocked": {
+        "notConnected": "इन्हें दोबारा आज़माने के लिए Health Connect से सिंक करें चालू करें।",
+        "unavailable": "Health Connect इंस्टॉल नहीं है। इन्हें दोबारा आज़माने के लिए इसे इंस्टॉल करें।",
+        "permissionRevoked": "इन्हें दोबारा आज़माने के लिए Health Connect की अनुमति चाहिए।"
+      },
+      "job": {
+        "retryNow": "अभी दोबारा आज़माएँ",
+        "syncing": "सिंक हो रहा है…",
+        "internalError": {
+          "status": "सिंक में गड़बड़ी",
+          "discardLabel": "इस गड़बड़ी को हटाएँ"
+        },
+        "delete": {
+          "status": "हटाना लागू नहीं हुआ",
+          "discardLabel": "दोबारा आज़माना बंद करें",
+          "discardConfirmTitle": "इस हटाने को दोबारा आज़माना बंद करें?",
+          "discardConfirmMessage": "यह रिकॉर्ड Health Connect में रह सकता है।"
+        },
+        "notSynced": {
+          "status": "Health Connect से सिंक नहीं हुआ",
+          "discardLabel": "सिंक न करें",
+          "discardConfirmTitle": "इस रिकॉर्ड को सिंक न करें?",
+          "discardConfirmMessage": "Solo + Us और Health Connect अब एक जैसे नहीं रहेंगे।"
+        }
+      },
+      "stillInProgressTitle": "अभी जारी है",
+      "stillInProgressMessage": "यह पूरा होने के बाद कृपया फिर से कोशिश करें।",
+      "couldNotRetry": "दोबारा कोशिश नहीं हो सकी",
+      "couldNotComplete": "पूरा नहीं हो सका",
+      "notInstalledTitle": "Health Connect इंस्टॉल नहीं है",
+      "notInstalledMessage": "अपने रिकॉर्ड सिंक करने के लिए Health Connect इंस्टॉल करें।",
+      "permissionNeededTitle": "अनुमति चाहिए",
+      "permissionNeededMessage": "Solo + Us को Health Connect में लिखने की अनुमति चाहिए।",
+      "couldNotConnect": "कनेक्ट नहीं हो सका",
+      "couldNotDisconnect": "डिस्कनेक्ट नहीं हो सका",
+      "unsyncedDeletionsTitle_one": "Health Connect में {{count}} हटाना सिंक नहीं हुआ है",
+      "unsyncedDeletionsTitle_other": "Health Connect में {{count}} हटाने सिंक नहीं हुए हैं",
+      "unsyncedDeletionsMessage": "डिस्कनेक्ट करने पर ये रिकॉर्ड Health Connect में रह जाएँगे। दोबारा कनेक्ट करने पर आप लंबित हटाना जारी रख सकते हैं।",
+      "handleFirst": "पहले इन्हें निपटाएँ",
+      "disconnectAnyway": "फिर भी डिस्कनेक्ट करें",
+      "nothingToSyncTitle": "सिंक करने के लिए कुछ नहीं",
+      "nothingToSyncMessage": "हर गतिविधि या तो पहले से सिंक हो रही है, या जानबूझकर सिंक से बाहर रखी गई है।",
+      "syncQueuedTitle": "सिंक कतार में है",
+      "syncQueuedMessage_one": "{{count}} गतिविधि सिंक के लिए कतार में लगाई गई। प्रगति नीचे देखें।",
+      "syncQueuedMessage_other": "{{count}} गतिविधियाँ सिंक के लिए कतार में लगाई गईं। प्रगति नीचे देखें।",
+      "couldNotQueueSync": "सिंक कतार में नहीं लगाया जा सका",
+      "couldNotCheckSyncStatus": "सिंक की स्थिति जाँची नहीं जा सकी",
+      "resyncConfirmTitle_one": "{{count}} गतिविधि Health Connect से सिंक करें?",
+      "resyncConfirmTitle_other": "{{count}} गतिविधियाँ Health Connect से सिंक करें?",
+      "resyncConfirmMessage": "जो कुछ पहले से सिंक नहीं हो रहा है, यह उसे दोबारा भेजता है, और जो रिकॉर्ड Health Connect में पहले से हैं, उन्हें वहाँ बदल देता है।",
+      "sync": "सिंक करें",
+      "syncToggleSectionLabel": "HEALTH CONNECT से सिंक करें",
+      "syncToggleLabel": "Health Connect से सिंक करें",
+      "connecting": "कनेक्ट हो रहा है…",
+      "disconnecting": "डिस्कनेक्ट हो रहा है… अगर सिंक चल रहा है, तो इसमें थोड़ा समय लग सकता है।",
+      "aboutSectionLabel": "सिंक के बारे में",
+      "aboutWhatIsSynced": "Health Connect में सिर्फ़ आपकी दर्ज की हुई तारीख़ और समय, और प्रोटेक्शन इस्तेमाल हुआ या नहीं, यह सेव होता है।",
+      "aboutWhatStaysLocal": "अकेले/पार्टनर के साथ, ऑर्गेज़्म, मूड और नोट सिर्फ़ Solo + Us में रहते हैं।",
+      "aboutAutomatic": "नए, बदले गए और हटाए गए रिकॉर्ड Health Connect में अपने-आप दिखने लगते हैं।",
+      "enableConsentTitle": "Health Connect से सिंक चालू करें?",
+      "enableConsentMessage": "Solo + Us हर रिकॉर्ड की तारीख़, समय और प्रोटेक्शन इस्तेमाल हुआ या नहीं, यह जानकारी Health Connect में यौन गतिविधि की एंट्री के रूप में सेव करेगा। अब से नए, बदले गए और हटाए गए रिकॉर्ड वहाँ अपने-आप दिखेंगे।\n\nअगर आप Health Connect में अनुमति दें, तो दूसरे ऐप ये एंट्री पढ़ सकते हैं। Solo + Us Health Connect से कभी कुछ वापस नहीं पढ़ता।\n\nआप इसे कभी भी बंद कर सकते हैं। Health Connect में पहले से सेव एंट्री तब तक वहीं रहती हैं, जब तक आप उन्हें Health Connect में डिलीट नहीं करते।",
+      "enableConsentTurnOn": "चालू करें",
+      "offerExistingTitle": "अपने पुराने रिकॉर्ड भी भेजें?",
+      "offerExistingMessage_one": "आपका पहले बनाया हुआ {{count}} रिकॉर्ड अभी Health Connect को भेजा जा सकता है। नए रिकॉर्ड दोनों ही स्थितियों में अपने-आप सिंक होते हैं।\n\nजो रिकॉर्ड Health Connect में पहले से हैं, वे बदल दिए जाएँगे। आप यह बाद में सेटिंग्स › Health Connect में भी कर सकते हैं।",
+      "offerExistingMessage_other": "आपके पहले बनाए हुए {{count}} रिकॉर्ड अभी Health Connect को भेजे जा सकते हैं। नए रिकॉर्ड दोनों ही स्थितियों में अपने-आप सिंक होते हैं।\n\nजो रिकॉर्ड Health Connect में पहले से हैं, वे बदल दिए जाएँगे। आप यह बाद में सेटिंग्स › Health Connect में भी कर सकते हैं।",
+      "offerExistingLater": "अभी नहीं",
+      "offerExistingSend": "अभी भेजें",
+      "lastSynced": "पिछली बार सिंक हुआ",
+      "never": "कभी नहीं",
+      "resyncSectionLabel": "दोबारा सिंक",
+      "resyncExplanation": "सिंक चालू करने से पहले बनाए गए रिकॉर्ड अपने-आप नहीं भेजे जाते। आप उन्हें अभी भेज सकते हैं। अगर कुछ रिकॉर्ड कभी भेजे ही नहीं गए, या Solo + Us को बताए बिना Health Connect में हटा दिए गए (जैसे बैकअप रिस्टोर करने के बाद), तो आप सब कुछ दोबारा भी भेज सकते हैं।",
+      "resyncNeedsSyncOn": "पहले Health Connect से सिंक करें चालू करें।",
+      "resyncButton": "सब कुछ Health Connect से सिंक करें",
+      "queuing": "कतार में लगाया जा रहा है…",
+      "unsyncedChangesSectionLabel": "सिंक न हुए बदलाव",
+      "unsyncedChangesSectionLabelWithCount": "सिंक न हुए बदलाव  {{count}}",
+      "everythingSynced": "सब कुछ सिंक हो चुका है।"
+    },
+    "hideAppPreview": {
+      "alwaysOn": "हमेशा चालू",
+      "hideAppPreview": "ऐप प्रीव्यू छिपाएँ",
+      "checking": "जाँच हो रही है",
+      "enabled": "चालू",
+      "couldNotEnable": "चालू नहीं हो सका",
+      "alwaysHidesCaption": "Solo + Us आपके रिकॉर्ड को ऐप स्विचर में हमेशा छिपाकर रखता है। इसे बंद नहीं किया जा सकता।",
+      "androidLegacySideEffect": " Android के इस वर्ज़न पर इसका असर यह भी होता है कि स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग ब्लॉक हो जाते हैं।",
+      "couldNotEnableWithReason": "चालू नहीं हो सका: {{reason}}।",
+      "whatThisDoes": "यह क्या करता है",
+      "androidExplanation": "Android 13 और उसके बाद के वर्ज़न पर रीसेंट ऐप्स का प्रीव्यू खाली स्क्रीन से बदल जाता है, और स्क्रीनशॉट व स्क्रीन रिकॉर्डिंग तब तक की जा सकती है, जब तक आप स्क्रीनशॉट ब्लॉक करें चालू नहीं करते। Android 12 और उससे पुराने वर्ज़न पर रीसेंट ऐप्स का प्रीव्यू छिपाने के लिए स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग भी ब्लॉक करनी पड़ती है, इसलिए वहाँ स्क्रीनशॉट ब्लॉक करें को बंद नहीं किया जा सकता।",
+      "iosExplanation": "iOS पर ऐप स्विचर का प्रीव्यू धुंधला कर दिया जाता है। स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग तब तक की जा सकती है, जब तक आप स्क्रीनशॉट ब्लॉक करें चालू नहीं करते।"
+    }
+  },
+  "navigation": {
+    "notFound": "नहीं मिला",
+    "activity": "गतिविधि",
+    "settings": "सेटिंग्स",
+    "appLock": "ऐप लॉक",
+    "hideAppPreview": "ऐप प्रीव्यू छिपाएँ",
+    "blockScreenshots": "स्क्रीनशॉट ब्लॉक करें",
+    "healthConnect": "Health Connect",
+    "data": "डेटा",
+    "deleteData": "डेटा हटाएँ",
+    "activityDetails": "गतिविधि के ब्योरे",
+    "appearance": "रूप-रंग",
+    "language": "भाषा",
+    "firstDayOfWeek": "सप्ताह का पहला दिन",
+    "timeFormat": "समय का प्रारूप",
+    "about": "Solo + Us के बारे में",
+    "tabs": {
+      "today": "आज",
+      "calendar": "कैलेंडर",
+      "insights": "सारांश"
+    }
+  },
+  "notFound": {
+    "title": "यह स्क्रीन मौजूद नहीं है।",
+    "goToToday": "आज पर जाएँ"
+  },
+  "relativeDate": {
+    "today": "आज",
+    "yesterday": "कल",
+    "daysAgo_one": "{{count}} दिन पहले",
+    "daysAgo_other": "{{count}} दिन पहले"
+  },
+  "calendar": {
+    "monthLabel": "{{month}} {{year}}",
+    "previousMonth": "पिछला महीना",
+    "nextMonth": "अगला महीना",
+    "loadError": "आपका कैलेंडर लोड नहीं हो सका। इस टैब से बाहर जाकर दोबारा खोलने पर फिर से कोशिश होगी।",
+    "addForDay": "इस दिन के लिए गतिविधि जोड़ें",
+    "addForDayA11y": "{{date}} के लिए गतिविधि जोड़ें",
+    "dayCellA11y": {
+      "noActivities": "{{date}}, कोई गतिविधि नहीं",
+      "withActivities": "{{date}}, {{parts}}",
+      "countPart_one": "{{count}} {{label}}",
+      "countPart_other": "{{count}} {{label}}"
+    },
+    "activityRowA11y": "{{context}} गतिविधि, {{time}}"
+  },
+  "statistics": {
+    "minutes_one": "{{value}} मिनट",
+    "minutes_other": "{{value}} मिनट",
+    "hours_one": "{{value}} घंटा",
+    "hours_other": "{{value}} घंटे",
+    "days_one": "{{value}} दिन",
+    "days_other": "{{value}} दिन"
+  },
+  "activityDetailsFields": {
+    "orgasm": "ऑर्गेज़्म",
+    "ejaculation": "स्खलन",
+    "protection": "प्रोटेक्शन",
+    "duration": "अवधि",
+    "mood": "पहले / बाद का मूड",
+    "note": "नोट"
+  },
+  "activityContext": {
+    "solo": {
+      "label": "अकेले",
+      "caption": "निजी गतिविधि"
+    },
+    "partnered": {
+      "label": "पार्टनर के साथ",
+      "caption": "किसी के साथ"
+    }
+  },
+  "lockScreen": {
+    "lockoutError": "बहुत ज़्यादा कोशिशें हो चुकी हैं। बाद में फिर से कोशिश करें, या अपने डिवाइस का पासकोड इस्तेमाल करें।",
+    "genericError": "ऑथेंटिकेशन विफल रहा। फिर से कोशिश करने के लिए टैप करें।",
+    "unlockWithDevice": "डिवाइस ऑथेंटिकेशन से\nअनलॉक करें",
+    "unlockA11y": "डिवाइस ऑथेंटिकेशन से अनलॉक करें"
+  },
+  "errors": {
+    "screenMask": {
+      "blurFailed": "ऐप स्विचर का प्रीव्यू धुंधला नहीं किया जा सका",
+      "hidePreviewFailed": "रीसेंट ऐप्स का प्रीव्यू छिपाया नहीं जा सका",
+      "supportCheckFailed": "इस डिवाइस पर सपोर्ट की जाँच नहीं हो सकी",
+      "notAvailable": "इस डिवाइस पर उपलब्ध नहीं है"
+    }
+  },
+  "today": {
+    "dateHeader": "{{weekdayFull}}, {{day}} {{month}}",
+    "thisMonth": "इस महीने",
+    "activities_one": "गतिविधि",
+    "activities_other": "गतिविधियाँ",
+    "lastActivity": "पिछली गतिविधि",
+    "recent": "हाल की",
+    "backupReminder": {
+      "title": "फ़ोन बदलने से पहले, एक्सपोर्ट करें",
+      "body": "आपके रिकॉर्ड नए फ़ोन में अपने-आप नहीं जाते। फ़ोन बदलने से पहले JSON बैकअप एक्सपोर्ट करें और उसे नए फ़ोन में इंपोर्ट करें।",
+      "openExport": "एक्सपोर्ट खोलें",
+      "dismiss": "बंद करें"
+    },
+    "recordActivityA11y": "गतिविधि दर्ज करें"
+  },
+  "components": {
+    "activityRow": {
+      "a11yLabel": "{{context}} गतिविधि, {{date}}"
+    }
+  },
+  "undoSnackbar": {
+    "recorded": "✓ {{context}} गतिविधि दर्ज हुई",
+    "undo": "वापस लें",
+    "undoFailedTitle": "वापस नहीं लिया जा सका",
+    "undoFailedMessage": "रिकॉर्ड हटाया नहीं गया। कृपया उसके ब्योरे वाले पेज से उसे हटाने की कोशिश करें।"
+  },
+  "appLock": {
+    "turnedOffTitle": "ऐप लॉक बंद हो गया",
+    "turnedOffMessage": "इस डिवाइस पर अब पासकोड, फ़िंगरप्रिंट या फ़ेस अनलॉक सेट नहीं है, इसलिए आपके रिकॉर्ड तक पहुँच बनी रहे, इसके लिए ऐप लॉक बंद कर दिया गया है।",
+    "unlockPromptReason": "Solo + Us अनलॉक करें"
+  },
+  "emptyState": {
+    "title": "अभी तक कोई गतिविधि दर्ज नहीं है।",
+    "subtitle": "आपका इतिहास आपकी पहली एंट्री से शुरू होता है।"
+  },
+  "insights": {
+    "allTime": "अब तक",
+    "loadError": "आपका सारांश लोड नहीं हो सका। इस टैब से बाहर जाकर दोबारा खोलने पर फिर से कोशिश होगी।",
+    "totalActivities": "कुल गतिविधियाँ",
+    "yourPatterns": "आपके पैटर्न",
+    "averageInterval": "औसत अंतराल"
+  },
+  "record": {
+    "title": "गतिविधि जोड़ें",
+    "close": "बंद करें",
+    "prompt": "आप इसे कैसे दर्ज करना चाहेंगे?",
+    "useNowInstead": "इसकी जगह अभी का समय इस्तेमाल करें",
+    "useNowInsteadA11y": "इसकी जगह मौजूदा समय इस्तेमाल करें",
+    "couldNotRecord": "दर्ज नहीं हो सका",
+    "futureTitle": "भविष्य का समय दर्ज करें?",
+    "futureMessage": "आपका चुना हुआ समय ({{datetime}}) अभी आया नहीं है। फिर भी दर्ज करें?",
+    "futureConfirm": "दर्ज करें"
+  },
+  "activityDetail": {
+    "notRecorded": "दर्ज नहीं",
+    "yes": "हाँ",
+    "no": "नहीं",
+    "dateTimeLabel": "तारीख़ और समय",
+    "dateTimeHint": "यह कब हुआ, इसे बदलने के लिए तारीख़ और समय चुनने की विंडो खोलता है",
+    "durationLabel": "अवधि (मिनट)",
+    "durationRoundedCaption": "{{seconds}} सेकंड के रूप में दर्ज है, यहाँ {{minutes}} मिनट दिख रहा है। इस फ़ील्ड को बदलने पर वह पूरे मिनटों वाली संख्या से बदल जाएगा।",
+    "moodBefore": "पहले का मूड",
+    "moodAfter": "बाद का मूड",
+    "notePlaceholder": "नोट जोड़ें",
+    "addMoreDetails": "+ और ब्योरे जोड़ें",
+    "deleteActivity": "गतिविधि हटाएँ",
+    "invalidDurationTitle": "अमान्य अवधि",
+    "invalidDurationMessage": "अवधि मिनटों में डालें, या उसे खाली छोड़ दें।",
+    "couldNotSaveMessage": "आपके बदलाव सेव नहीं हुए। कृपया फिर से कोशिश करें।",
+    "deleteConfirmTitle": "यह गतिविधि हटाएँ?",
+    "deleteConfirmMessage": "इससे यह रिकॉर्ड इस ऐप से हट जाएगा।",
+    "deleteConfirmMessageHealthConnect": "इससे यह रिकॉर्ड इस ऐप से हट जाएगा। अगर Health Connect सिंक चालू है, तो यह Health Connect से भी हट जाएगा।",
+    "couldNotDelete": "हटाया नहीं जा सका"
+  },
+  "addMoreDetailsSheet": {
+    "dismiss": "बंद करें",
+    "title": "और ब्योरे जोड़ें"
+  },
+  "dateTimePickerSheet": {
+    "dismiss": "तारीख़ चुनने की विंडो बंद करें"
+  },
+  "dateTimeSelector": {
+    "year": "साल",
+    "month": "महीना",
+    "day": "दिन",
+    "hour": "घंटा",
+    "minute": "मिनट",
+    "hour12": "{{hour}} {{period}}",
+    "increase": "{{field}} बढ़ाएँ",
+    "decrease": "{{field}} घटाएँ",
+    "listHint": "चुनने के लिए एक सूची खुलती है",
+    "closeList": "सूची बंद करें"
+  },
+  "migrationRestoredBanner": {
+    "message": "Solo + Us का हाल का अपडेट लागू नहीं हो सका। आपके मौजूदा रिकॉर्ड सुरक्षित हैं, लेकिन जब तक यह ठीक नहीं होता, ऐप अपने डेटा फ़ॉर्मैट के पुराने वर्ज़न पर चल रहा है।"
+  },
+  "loadErrorOverlay": {
+    "message": "Solo + Us आपकी ऐप लॉक सेटिंग्स जाँच नहीं सका।",
+    "tryAgain": "फिर से कोशिश करें"
+  },
+  "databaseContext": {
+    "couldNotOpenHeadline": "Solo + Us इस डिवाइस पर अपना डेटाबेस नहीं खोल सका।",
+    "migrationRestoreFailedHeadline": "Solo + Us अपना डेटाबेस अपडेट नहीं कर सका, और उस कोशिश को वापस भी नहीं ले सका।",
+    "schemaTooNewDetail": "यह डेटाबेस Solo + Us के नए वर्ज़न (v{{current}}) ने बनाया है, जबकि यह ऐप v{{max}} तक ही सपोर्ट करता है। आगे बढ़ने के लिए ऐप अपडेट करें।",
+    "migrationRestoreFailedDetail": "माइग्रेशन विफल रहा, और पिछला वर्ज़न बहाल करना भी विफल रहा। कृपया सपोर्ट से संपर्क करें।",
+    "unknownErrorDetail": "डेटाबेस खोलते समय कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।"
+  },
+  "recoveryScreen": {
+    "headline": "Solo + Us इस डिवाइस के रिकॉर्ड अनलॉक नहीं कर सका।",
+    "body": "ऐसा नए डिवाइस पर जाने या बैकअप से रिस्टोर करने के बाद हो सकता है, क्योंकि एन्क्रिप्शन की कुंजी खो गई हो सकती है।",
+    "working": "काम चल रहा है…",
+    "restoreFromBackup": "बैकअप से रिस्टोर करें",
+    "deleteAndStartOver": "हटाकर नए सिरे से शुरू करें",
+    "confirmDeleteBody": "इससे इस डिवाइस के रिकॉर्ड हमेशा के लिए हट जाएँगे। इसे वापस नहीं किया जा सकता।",
+    "restoredTitle": "रिस्टोर हो गया",
+    "restoredMessage_one": "बैकअप से {{count}} गतिविधि रिस्टोर की गई।",
+    "restoredMessage_other": "बैकअप से {{count}} गतिविधियाँ रिस्टोर की गईं।",
+    "couldNotRestoreBackup": "बैकअप रिस्टोर नहीं हो सका",
+    "couldNotDelete": "हटाया नहीं जा सका",
+    "verificationFailed": "रिस्टोर किए गए डेटा की जाँच नहीं हो सकी। कृपया फिर से कोशिश करें।",
+    "somethingWentWrong": "इस फ़ाइल के साथ काम करते समय कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।"
+  },
+  "onboarding": {
+    "privacy": {
+      "tagline": "आपकी निजी ज़िंदगी, समय के साथ।",
+      "belongsLine": "आपकी निजी ज़िंदगी सिर्फ़ आपकी है।",
+      "points": {
+        "storedOnDevice": "इसी डिवाइस पर सेव",
+        "noAccount": "अकाउंट की ज़रूरत नहीं",
+        "noAdvertising": "विज्ञापन के लिए इस्तेमाल नहीं",
+        "healthOptional": "Health Connect से जुड़ना वैकल्पिक है"
+      },
+      "continue": "आगे बढ़ें",
+      "somethingWentWrong": "कुछ गड़बड़ हो गई",
+      "protectEntriesTitle": "अपनी एंट्री सुरक्षित करें?",
+      "protectEntriesMessage": "ऐप खोलने से पहले डिवाइस ऑथेंटिकेशन ज़रूरी करने के लिए आप सेटिंग्स में ऐप लॉक चालू कर सकते हैं।",
+      "notNow": "अभी नहीं",
+      "goToSettings": "सेटिंग्स में जाएँ"
+    }
+  }
+}
