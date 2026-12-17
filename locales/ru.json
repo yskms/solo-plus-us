@@ -383,17 +383,17 @@
     "activityRowA11y": "Запись: {{context}}, {{time}}"
   },
   "statistics": {
-    "minutes_one": "{{value}} минута",
+    "minutes_one": "{{value}} минуты",
     "minutes_few": "{{value}} минуты",
-    "minutes_many": "{{value}} минут",
+    "minutes_many": "{{value}} минуты",
     "minutes_other": "{{value}} минуты",
-    "hours_one": "{{value}} час",
+    "hours_one": "{{value}} часа",
     "hours_few": "{{value}} часа",
-    "hours_many": "{{value}} часов",
+    "hours_many": "{{value}} часа",
     "hours_other": "{{value}} часа",
-    "days_one": "{{value}} день",
+    "days_one": "{{value}} дня",
     "days_few": "{{value}} дня",
-    "days_many": "{{value}} дней",
+    "days_many": "{{value}} дня",
     "days_other": "{{value}} дня"
   },
   "activityDetailsFields": {
