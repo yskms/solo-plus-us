@@ -97,5 +97,20 @@ ru・hi で決めたこと（コードを読んでも分からないもの）:
 - ru・hi の掲載（`store-listing-i18n.md`）を Console に入れる。スクリーンショットを ru・hi の画面で撮り直すかを決める
 - `docs/store-listing.md` のリリースノートの末尾「English and Japanese」
 
-確認の記録は、このファイルの末尾（下）に書く。
+確認の記録（2026-12-17）:
+
+確認したこと:
+
+- `npm run check-i18n`（4言語、欠け・余り・`{{変数}}`・配列の長さ・複数形のカテゴリ）、`tsc --noEmit`、`jest` 全体（37スイート、532件）が通る
+- **iOS Simulator（iPhone 18 Pro、Release ビルド）** で、設定画面から ru・hi に切り替え、Settings、Data、記録項目の設定、About、データ削除、Add Activity、Today、Calendar、Insights を見た。ru も hi も、はみ出し・欠け（結合文字を含む）は無かった。この確認で、ru の Insights が「0.0 минут」と出る問題が見つかり、`statistics.*` を属格の単数形にそろえた（上の「決めたこと」）
+- **Android エミュレータ（`Filto_API_36`、debug ビルド）** で、hi は Settings、記録項目の設定、About、Data、Add Activity、Today、Calendar、ru は Settings、記録項目の設定、Today、Calendar、Insights を見た。デーヴァナーガリーもキリル文字も、固定の `lineHeight` や `letterSpacing` による欠けは無かった
+- iOS のビルドに `ru.lproj`・`hi.lproj` が入り、`CFBundleLocalizations` に en・ja・ru・hi が入る
+
+確認していないこと（公開前に判断する）:
+
+- **ru・hi の訳は機械翻訳で、母語話者の確認をしていない**
+- 実機（Pixel 11・Pixel 3・iPhone 8）での確認、R8 入りの release ビルドでの確認
+- 端末の言語が ru・hi のとき、「システムに従う」で正しくその言語に解決されるか（iOS・Android とも。iOS は上の項目 5 のとおり未確認）
+- ru の「アプリのロック」「プレビューを隠す」画面、hi の記録画面（iOS）の目視。文字列は `check-i18n` を通っている
+- 複数形の実機での目視。今回は、iOS Simulator の Release ビルドで ru の Today（「2 записи」）、Android の debug ビルドで ru の Today（「1 запись」）を見た。hi の count=1 と、R8 入りの release ビルドでの複数形は見ていない
 
