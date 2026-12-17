@@ -39,9 +39,14 @@
  *   outright ("Cannot use import statement outside a module"). Since the
  *   `require` calls below are then simply never reached under Jest, this
  *   sidesteps that without touching `transformIgnorePatterns`.
- * - iOS's JSC engine has full `Intl.PluralRules` support, so this also
- *   avoids shipping/running unnecessary polyfill code there — Android/
- *   Hermes is the only runtime confirmed to need it.
+ * - The guard is a runtime check, not a platform check, because iOS runs
+ *   Hermes too (`expo.jsEngine: hermes`; this RN version has no JSC) and
+ *   Hermes ships no `Intl.PluralRules` on either platform: the iOS
+ *   `hermesvm` binary in `ios/Pods/hermes-engine` has Collator/NumberFormat/
+ *   DateTimeFormat but no `PluralRules` string, and ru/hi plurals come out
+ *   right in an iOS Release build, so the polyfill is loaded there as well.
+ *   (An earlier version of this comment said iOS's JSC has it natively and
+ *   that only Android needed the polyfill. That was wrong.)
  * Must run before `i18n.init()` below.
  */
 if (typeof (Intl as { PluralRules?: unknown }).PluralRules === 'undefined') {

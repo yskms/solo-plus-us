@@ -77,7 +77,7 @@ D-48 のスコープ外指定を撤回）。翻訳リソースは `locales/en.js
 2. `lib/i18n/index.ts`: `SUPPORTED_LANGUAGES`、`resources`、**Hermes 用の複数形ポリフィルの `locale-data/<言語>.js`**（足さないと、その言語の端末で `Intl.PluralRules` のポリフィルが失敗する。`tsc`/`jest` では出ない）
 3. `types/Settings.ts` の `Language`、`services/importValidation.ts` の `preferences.language`（足さないと、その言語を選んだ人の設定が、JSON の読み込みで黙って捨てられる。`importValidation.test.ts` が `SUPPORTED_LANGUAGES` から見張る）
 4. `app/settings/language.tsx` の選択肢（言語名はその言語の文字で書き、`t()` に通さない）
-5. `app.json` の `locales`（iOS の Face ID の説明、`locales/ios-infoplist/<言語>.json`）と `expo-localization` の `supportedLocales.ios`（`CFBundleLocalizations` を書く。iOS は、この宣言に合わせて端末の言語の並びを解決するので、宣言に無い言語のままだと、端末が ru でもアプリが en と解釈するおそれがある。**これは未確認**。言語を選ぶ画面は、どちらでも動く）。変えたら `expo prebuild --platform ios --no-clean --no-install` で `ios/` に反映する
+5. `app.json` の `locales`（iOS の Face ID の説明、`locales/ios-infoplist/<言語>.json`）と `expo-localization` の `supportedLocales.ios`（`CFBundleLocalizations` を書く。iOS は、この宣言に合わせて端末の言語の並びを解決するので、宣言に無い言語のままだと、端末が ru でもアプリが en と解釈するおそれがある。宣言したうえで、端末の言語が ru・hi の iOS Simulator に新規インストールして、初回起動から ru・hi で出ることを確認した（2026-12-17）。**Android には、同じ宣言（`localeConfig`）が無い**（下の確認の記録）。言語を選ぶ画面は、どちらでも動く）。変えたら `expo prebuild --platform ios --no-clean --no-install` で `ios/` に反映する
 6. `lib/__tests__/i18nRuHi.test.ts` のような、複数形と日付の単体テスト
 
 ru・hi で決めたこと（コードを読んでも分からないもの）:
@@ -86,7 +86,7 @@ ru・hi で決めたこと（コードを読んでも分からないもの）:
 - **ru の `common.weekdayInitials` は、頭文字1字でなく2字（Пн、Вт、…）。** 1字だと、В（вторник と воскресенье）・П・С が重なって区別できない。キー名は `weekdayInitials` のまま（en・ja・hi は1字）
 - **ru の `common.weekdaysFull` は、先頭を大文字にした**（Today の見出し「Четверг, 17 декабря」の文頭）
 - am/pm は、ru・hi とも「AM」「PM」（ru・hi は24時間表示が普通で、12時間表示を選んだ人だけに出る）
-- 文字列の中に、長い横棒（—）は使わない（プロジェクトの文面の規則）。ru・hi は、コロンや読点、文の分割で言い換えた
+- 文字列の中に、長い横棒（emダッシュ）は使わない（プロジェクトの文面の規則）。ru・hi は、コロンや読点、文の分割で言い換えた
 - **`statistics.*`（平均間隔）は、ru では4つのカテゴリすべて属格の単数形（「5.0 дня」「12.0 часа」「0.0 минуты」）。** 値は常に小数1桁で表示され、ロシア語では小数は整数部に関わらず属格の単数になる。`_many` を「дней」にすると「5.0 дней」「0.0 минут」と出て不自然。小数点は ru でも `.`（コードが `toFixed(1)` で作る。慣習は `,` だが、en・ja と同じ形のまま）。**整数を数える複数形（`today.activities`、`settings.data.*` など）は、4つの形を使い分ける**
 - **Health Connect の許可画面の説明文（`plugins/withHealthConnectPermissionsRationale.js`）は、ru・hi に広げていない。** Play Console に登録するプライバシーポリシー（en・ja のみ）と同一でなければならず、ポリシーに無い言語の文面を足すと食い違う。端末が ru・hi のときは、既定（英語）の文面が出る。ポリシーを ru・hi にする判断を先にしないと、足せない
 - Export の JSON は、`preferences.language` に `ru`・`hi` が入りうる。**この版より前のアプリで、この JSON を読み込むと、その1項目は捨てられる**（`sanitizeImportedSettings` は不正な値を捨てるだけで、読み込み自体は失敗しない）
@@ -103,14 +103,18 @@ ru・hi で決めたこと（コードを読んでも分からないもの）:
 
 - `npm run check-i18n`（4言語、欠け・余り・`{{変数}}`・配列の長さ・複数形のカテゴリ）、`tsc --noEmit`、`jest` 全体（37スイート、532件）が通る
 - **iOS Simulator（iPhone 18 Pro、Release ビルド）** で、設定画面から ru・hi に切り替え、Settings、Data、記録項目の設定、About、データ削除、Add Activity、Today、Calendar、Insights を見た。ru も hi も、はみ出し・欠け（結合文字を含む）は無かった。この確認で、ru の Insights が「0.0 минут」と出る問題が見つかり、`statistics.*` を属格の単数形にそろえた（上の「決めたこと」）
-- **Android エミュレータ（`Filto_API_36`、debug ビルド）** で、hi は Settings、記録項目の設定、About、Data、Add Activity、Today、Calendar、ru は Settings、記録項目の設定、Today、Calendar、Insights を見た。デーヴァナーガリーもキリル文字も、固定の `lineHeight` や `letterSpacing` による欠けは無かった
+- **iOS Simulator（iPhone SE 第3世代、375 x 667 pt。iPhone 8 と同じ画面の大きさ）** に新規インストールし、端末の言語を ru、次に hi にして、「システムに従う」のまま確認した。初回起動から、その言語で出た。見た画面は、ru が オンボーディング、Today、Calendar、Insights、Settings、記録項目の設定、アプリのロック、プレビューを隠す、データ削除、Add Activity、hi が Today、Calendar、Insights、Settings、記録項目の設定、プレビューを隠す、Add Activity（12時間表示）。小さい画面でも、タブのラベル・日時の5列の見出しと数字・Solo/Partnered のボタン・設定の行に、はみ出し・欠けは無かった。hi のタブのラベルは、下端に近いが欠けていない（拡大して確認）
+- **Android エミュレータ（`Filto_API_36`、debug ビルド、411 dp 幅）** で、hi は Settings、記録項目の設定、About、Data、Add Activity、Today、Calendar、ru は Settings、記録項目の設定、Today、Calendar、Insights を見た。デーヴァナーガリーもキリル文字も、固定の `lineHeight` や `letterSpacing` による欠けは無かった
 - iOS のビルドに `ru.lproj`・`hi.lproj` が入り、`CFBundleLocalizations` に en・ja・ru・hi が入る
+- 複数形: iOS の Release ビルドで ru（1「запись」、2「записи」）と hi（1「गतिविधि」）、Android の debug ビルドで ru（1「запись」）が正しく出る
 
 確認していないこと（公開前に判断する）:
 
 - **ru・hi の訳は機械翻訳で、母語話者の確認をしていない**
-- 実機（Pixel 11・Pixel 3・iPhone 8）での確認、R8 入りの release ビルドでの確認
-- 端末の言語が ru・hi のとき、「システムに従う」で正しくその言語に解決されるか（iOS・Android とも。iOS は上の項目 5 のとおり未確認）
-- ru の「アプリのロック」「プレビューを隠す」画面、hi の記録画面（iOS）の目視。文字列は `check-i18n` を通っている
-- 複数形の実機での目視。今回は、iOS Simulator の Release ビルドで ru の Today（「2 записи」）、Android の debug ビルドで ru の Today（「1 запись」）を見た。hi の count=1 と、R8 入りの release ビルドでの複数形は見ていない
+- 実機（Pixel 11・Pixel 3・iPhone 8）での確認、R8 入りの release ビルドでの確認。Pixel 3 は約 393 dp 幅で、確認した Android エミュレータ（411 dp）より少し狭いだけ。iOS で 375 pt を確認したので、はみ出しの懸念は小さい
+- **Android で、端末の言語が ru・hi のとき、「システムに従う」で正しく解決されるか**（iOS は上のとおり確認済み）
+- Android の複数形で、hi の count=1 と、R8 入りの release ビルドでの複数形
 
+Android の「アプリごとの言語」（Android 13 以降の設定）に、このアプリは出ない（en・ja のときから）。`app.json` の `expo-localization` が `supportedLocales.ios` だけで、`supportedLocales.android`（`localeConfig` を生成する）が無いため。アプリ自身の「言語」の設定（Settings › Language）で選べるので、機能の欠落ではない。足すなら、en・ja・ru・hi を `android` にも書く。Manifest の変更になるので、足すかどうかは別に決める（この版では足していない）。
+
+`Intl.PluralRules` は、iOS の Hermes にも無い（`ios/Pods/hermes-engine` の `hermesvm` に `PluralRules` の文字列が無い。Collator・NumberFormat・DateTimeFormat はある）。`lib/i18n/index.ts` に以前あった「iOS は JSC で、標準で対応している」というコメントは誤りだったので直した。ポリフィルは、実行時の判定で iOS でも読み込まれる（iOS の Release で ru の複数形が正しく出ることとも合う）。

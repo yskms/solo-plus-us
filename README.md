@@ -4116,7 +4116,9 @@ Settings > Activity Details で既定値欄の表示（Orgasm/Ejaculation はト
 （`system`/`ja`/`en`/`ru`/`hi`、既定 `system`）で切り替える。方針・却下案は D-53、
 `lib/` へ `t` を引数で渡す規約・`npm run check-i18n`・Hermes の
 `Intl.PluralRules` 欠落への対処は CLAUDE.md「多言語対応（i18n）」参照。
-Android（Pixel 11）で確認済み、iOS は未確認。
+確認の範囲: 日本語・英語は Android 実機（Pixel 11）。ロシア語・ヒンディー語は iOS Simulator
+（iPhone 18 Pro・iPhone SE 第3世代）と Android エミュレータのみで、実機・母語話者の確認は未了
+（詳細は `docs/i18n-notes.md` の確認の記録）。
 
 ### Quick Record の詳細項目の既定値（設計判断記録 D-54、2026-09-22、実装完了）
 
