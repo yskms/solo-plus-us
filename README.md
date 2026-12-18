@@ -4334,7 +4334,7 @@ Play の 1.0.1 (5) の審査通過を受け、`feat/android-r8` から `eas buil
 - AAB のサイズは 96.1MB（1.0.1）→ 91.9MB
 - `proguard.map` は `docs/_local/mapping/1.0.2-vc6/mapping.txt.gz`（gitignore 済み）へ保管。Play Console にも
   AAB から自動で渡る
-- リリースノートは [docs/store-listing.md](docs/store-listing.md)「リリースノート（v1.0.2 / versionCode 6）」
+- リリースノートは [docs/store-listing.md](docs/store-listing.md)「過去のリリースノート」の 1.0.2（versionCode 6）
 - 審査が通ったら、Console の「DEX コードの最適化」の率が上記のとおりか、Android vitals に警告が出ていないかを見る
 - 注意: `expo.version` は iOS と共通。次の iOS ビルドは 1.0.2 になる（iOS は 1.0.0 (4) のまま却下の返信待ち）
 
@@ -4356,7 +4356,7 @@ Play の 1.0.1 (5) の審査通過を受け、`feat/android-r8` から `eas buil
   `docs/_local/release/solo-plus-us-1.0.3.aab`（gitignore 済み。提出後に削除した）
 - 実機確認は、**debug ビルド**（Pixel 3・Android 12）で、ホイールの手触り、日・時を前日の23時にして記録、時計への追従、
   未来の時刻への操作を確認した。release ビルドでの実機確認は省いた（JS のみの変更で、DEX が 1.0.2 と同一のため）
-- リリースノートは [docs/store-listing.md](docs/store-listing.md)「リリースノート（v1.0.3 / versionCode 7）」
+- リリースノートは [docs/store-listing.md](docs/store-listing.md)「過去のリリースノート」の 1.0.3（versionCode 7）
 - **iOS は未確認。** この変更は次の iOS ビルドで載る（iOS は 1.0.0 (4) の審査待ちで、今回のバイナリには入っていない）。
   その前に、iPhone 18 Pro のシミュレータでホイール（スナップ、行タップ、時計への追従、App Lock のオーバーレイ）を確認する
   （2026-11-06 に、ホイールは数字＋矢印＋一覧へ置き換えた。次の iOS ビルドで確認するのは、置き換え後の部品）
@@ -4381,7 +4381,7 @@ Play の 1.0.1 (5) の審査通過を受け、`feat/android-r8` から `eas buil
   `docs/_local/release/solo-plus-us-1.0.4.aab`（gitignore 済み。提出後に削除した）
 - 実機確認は、**debug ビルド**（Pixel 3・Android 12）と、iOS Simulator で行った。**release ビルドでの実機確認は省いた**
   （JS のみの変更で、DEX が 1.0.2 と同一のため）。VoiceOver / TalkBack の実際の読み上げ、小さい端末での高さは未確認
-- リリースノートは [docs/store-listing.md](docs/store-listing.md)「リリースノート（v1.0.4 / versionCode 8）」
+- リリースノートは [docs/store-listing.md](docs/store-listing.md)「過去のリリースノート」の 1.0.4（versionCode 8）
 - 1.0.3 (7) は旧ホイール（揺れ・固まりが出うる版）。公開済みの 1.0.4 がその修正版で、現在の Play の最新はこの 1.0.4 (8)
 - **iOS には、まだ入っていない。** iOS は 1.0.0 (4) の審査待ちで、この変更は次の iOS ビルドで載る
 
@@ -4403,7 +4403,7 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
   **この AAB 自体の実機確認は未実施。** 内部テストへアップロードして確認する。結果と確認していない範囲: [docs/health-connect-release.md](docs/health-connect-release.md)
 - 審査に提出した内容（2026-11-10）: 製品版 10 (1.0.5)、詳しい説明（en/ja）、フィーチャーグラフィック（en/ja）、データセーフティ（「健康に関する情報」を共有で申告）。
   カテゴリは Lifestyle のまま。健康アプリ申告の Health Connect 欄は、Console に出ないため未記入。審査は通り、公開された（承認の日付と、Google から HC の申告を求められたかは未確認。`docs/health-connect-release.md`）
-- リリースノートの下書きは [docs/store-listing.md](docs/store-listing.md)「リリースノート（v1.0.5 / versionCode 10）」
+- リリースノートの下書きは [docs/store-listing.md](docs/store-listing.md)「過去のリリースノート」の 1.0.5（versionCode 10）
 
 ### v1.0.6 (versionCode 12) の修正版ビルド（2026-11-20 ビルドし、同日に審査へ提出。ユーザーの報告で、Console のエラーは出なかった。2026-11-23 に、問題なく公開されたとユーザーが報告。公開日時は未確認）
 
@@ -4433,7 +4433,7 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
   Manifest に `allowBackup="false"`・`fullBackupContent="false"`・`dataExtractionRules` があり、`aapt2 dump badging` が `uses-feature-not-required: name='android.hardware.screen.portrait'` を示し、`uses-implied-feature` の screen.portrait は無い
 - 事前に、R8 入りの release APK（arm64・debug 署名、`with-health-connect`）をエミュレータ（`Filto_API_36`）の新規インストールで確認した。起動直後のクラッシュは無く、グリッドの左右スワイプで月が変わりタブは変わらないこと、下の一覧のスワイプで Insights へ移ること、戻ったあとも月スワイプが効くことを確認した。**これで patch と R8 の組み合わせは確認済み**（`docs/android-build-notes.md`）
 - `mapping.txt.gz` は `docs/_local/mapping/1.0.7-vc13-hc/`（gitignore 済み）。AAB（SHA-256 `3761b375…a6fce`）は、審査に出したので 2026-12-06 に削除した
-- リリースノートの下書きは [docs/store-listing.md](docs/store-listing.md)「リリースノート（v1.0.7 / versionCode 13）」
+- リリースノートの下書きは [docs/store-listing.md](docs/store-listing.md)「過去のリリースノート」の 1.0.7（versionCode 13）
 - 内部テストは省略し、製品版で審査に提出した（ユーザーの判断）。Pixel 3 の実機での確認は、ユーザーが済ませたと報告した（どのビルドかは記録なし）。**提出した AAB 自体の内部テストでの確認は未実施**
 
 ### v1.0.8 (versionCode 14) のロシア語・ヒンディー語の追加版ビルド（2026-12-18 にビルド。審査への提出は、ユーザーの作業）
@@ -4448,7 +4448,7 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
   JS バンドル（Hermes のバイトコード、UTF-16 で保持）に、ru・hi の画面の文字列が入っている
 - 変更の範囲: 共有 JS と翻訳（`locales/ru.json`・`hi.json`）、Hermes 用の複数形ポリフィルの `locale-data`。ネイティブ・権限・plugin・Manifest は変えていないので、R8 入りの release APK のエミュレータ確認は、今回は省いた（`docs/android-build-notes.md` の「Expo・RN・ライブラリ・plugin を更新したら」に当たらない）。**この AAB 自体の実機確認は未実施**（ユーザーが「見ません」と判断。Android で、端末の言語が ru・hi のときの「システムに従う」と、hi の count=1 は未確認。iOS Simulator と Android エミュレータでの確認の記録: [docs/i18n-notes.md](docs/i18n-notes.md)）
 - `mapping.txt.gz` は `docs/_local/mapping/1.0.8-vc14-hc/`（gitignore 済み）。AAB は `docs/_local/release/solo-plus-us-1.0.8.aab`（gitignore 済み）に置いてあり、**審査に出したら削除する**
-- ru・hi の掲載（名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット各4枚）と、en・ja の詳しい説明の末尾の1文の変更は、**この版と同じ送信で Console に入れる**（2026-12-18、ユーザーの判断）。文面: [docs/store-listing-i18n.md](docs/store-listing-i18n.md)、リリースノート（4言語）: [docs/store-listing.md](docs/store-listing.md)「リリースノート（v1.0.8 / versionCode 14）」
+- ru・hi の掲載（名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット各4枚）と、en・ja の詳しい説明の末尾の1文の変更は、**この版と同じ送信で Console に入れる**（2026-12-18、ユーザーの判断）。文面: [docs/store-listing-i18n.md](docs/store-listing-i18n.md)、リリースノート（4言語）: [docs/store-listing.md](docs/store-listing.md)「1. リリースノート（1.0.8、versionCode 14）」
 - 日本語の「Health Connect」をカタカナに統一する計画は、この版に入れず、取りやめた（2026-12-18、多言語は英語を基本にする。[docs/health-connect-release.md](docs/health-connect-release.md)）
 
 ### iOS 1.0.7 (5) を App Store Connect へアップロード（2026-12-06）

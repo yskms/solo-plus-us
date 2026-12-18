@@ -93,7 +93,7 @@ ru・hi で決めたこと（コードを読んでも分からないもの）:
 
 ロシア語・ヒンディー語を出すときに直すもの:
 
-- **Android 1.0.8 の送信（2026-12-18、ru・hi の掲載と同時）:** Play の掲載文の末尾「Available in English and Japanese.」、ja は「日本語と英語に対応しています。」（`docs/store-listing.md` は変更済み。Console への反映はユーザー）。ru・hi の掲載（`store-listing-i18n.md`）を Console に入れる。リリースノートは4言語
+- **Android 1.0.8 の送信（2026-12-18、ru・hi の掲載と同時）:** Play の掲載文の末尾「Available in English and Japanese.」、ja は「日本語と英語に対応しています。」（`docs/store-listing.md` は変更済み。Console への反映はユーザー）。ru・hi の掲載（文面は `store-listing.md` の 4・5、訳の判断は `store-listing-i18n.md`）を Console に入れる。リリースノートは4言語
 - **iOS に ru・hi を載せるとき（iOS の次の更新。1.0.7 は審査中で、ru・hi は入っていない）:** `docs/app-store-listing.md` と `public/ios/index.html` の「Available in English and Japanese.」。App Store の ru・hi のローカライズを足すかは未判断
 - `docs/store-listing.md` の v1.0.0 のリリースノートにある「English and Japanese」は、当時の記録なので直さない
 

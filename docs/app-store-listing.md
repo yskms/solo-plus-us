@@ -261,7 +261,7 @@ The app name and description have been changed back to the wording approved for 
 ### What's New の根拠
 
 iOS 1.0.0 (4) から 1.0.7 までに入った共有 JS の変更のうち、iOS に意味のあるものを集めた。Play 専用の項目（v1.0.2 の R8、v1.0.5 の Health Connect、
-v1.0.6 の「Android の機種変更でアプリのデータをコピーしない」）は入れない。出典は [store-listing.md](store-listing.md) の v1.0.1〜v1.0.7 のリリースノート。
+v1.0.6 の「Android の機種変更でアプリのデータをコピーしない」）は入れない。出典は [store-listing.md](store-listing.md) の「過去のリリースノート」（v1.0.1〜v1.0.7）。
 更新内容の説明なので、性行為・自慰行為を名指しする語は要らない。
 日時セレクタ・未来の日時の確認・カレンダーの月スワイプと日を選んでの追加・ロック画面のボタンは、iOS Simulator で確認した（2026-12-06。[ios-notes.md](ios-notes.md)「iOS Simulator での確認の記録」）。
 ホームのカード（5つ目の項目の後半）は、出る条件が「180日後」なので今は出ないが、判定は単体テスト済みなので、**「出なかった」ことを理由に項目を落とさない**（確認するなら、間隔を 0 にした一時ビルドで）。
