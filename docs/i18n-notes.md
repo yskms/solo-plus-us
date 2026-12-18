@@ -63,7 +63,7 @@ D-48 のスコープ外指定を撤回）。翻訳リソースは `locales/en.js
 
 ---
 
-## ロシア語・ヒンディー語の追加（D-59、2026-12-17。ブランチ `feat/i18n-ru-hi`、未リリース）
+## ロシア語・ヒンディー語の追加（D-59、2026-12-17。2026-12-18 に main へマージ。Android 1.0.8 で出す）
 
 アプリの画面を ru・hi に対応した。Play の掲載文の ru・hi の下書き（[store-listing-i18n.md](store-listing-i18n.md)）と対になる。
 言語は、Console の言語別の数字を見ずに、2026-12-06 の方針（ru と hi を先に）のまま進めた（ユーザーが「数字は見ない」と決めた）。
@@ -91,11 +91,11 @@ ru・hi で決めたこと（コードを読んでも分からないもの）:
 - **Health Connect の許可画面の説明文（`plugins/withHealthConnectPermissionsRationale.js`）は、ru・hi に広げていない。** Play Console に登録するプライバシーポリシー（en・ja のみ）と同一でなければならず、ポリシーに無い言語の文面を足すと食い違う。端末が ru・hi のときは、既定（英語）の文面が出る。ポリシーを ru・hi にする判断を先にしないと、足せない
 - Export の JSON は、`preferences.language` に `ru`・`hi` が入りうる。**この版より前のアプリで、この JSON を読み込むと、その1項目は捨てられる**（`sanitizeImportedSettings` は不正な値を捨てるだけで、読み込み自体は失敗しない）
 
-ロシア語・ヒンディー語のアプリが公開されたら、直すもの（今の公開版は日英のままなので、先に直さない）:
+ロシア語・ヒンディー語を出すときに直すもの:
 
-- Play・App Store の掲載文の末尾「Available in English and Japanese.」（`docs/store-listing.md`、`docs/app-store-listing.md`）と、`public/ios/index.html` の注記
-- ru・hi の掲載（`store-listing-i18n.md`）を Console に入れる。スクリーンショットを ru・hi の画面で撮り直すかを決める
-- `docs/store-listing.md` のリリースノートの末尾「English and Japanese」
+- **Android 1.0.8 の送信（2026-12-18、ru・hi の掲載と同時）:** Play の掲載文の末尾「Available in English and Japanese.」、ja は「日本語と英語に対応しています。」（`docs/store-listing.md` は変更済み。Console への反映はユーザー）。ru・hi の掲載（`store-listing-i18n.md`）を Console に入れる。リリースノートは4言語
+- **iOS に ru・hi を載せるとき（iOS の次の更新。1.0.7 は審査中で、ru・hi は入っていない）:** `docs/app-store-listing.md` と `public/ios/index.html` の「Available in English and Japanese.」。App Store の ru・hi のローカライズを足すかは未判断
+- `docs/store-listing.md` の v1.0.0 のリリースノートにある「English and Japanese」は、当時の記録なので直さない
 
 確認の記録（2026-12-17）:
 
