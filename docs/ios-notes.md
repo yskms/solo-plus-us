@@ -187,7 +187,7 @@ iOS 1.0.0 (4) が 2026-11-24 に公開されていたと気づいた 2026-12-06 
 - **iOS Simulator（iPhone 18 Pro）で、共有 JS の変更を一通り確認する。** 1.0.0 (4) 以降に入った変更の範囲は、`git diff ios-1.0.0-4..HEAD --stat -- . ':!docs' ':!README.md'` で見る
 - **公開版からの更新は、iPhone 8 の実機で確認する。** 先に App Store 版を入れておき、その上に TestFlight 版を上書きすれば、データを残したまま本物の更新経路を確かめられ、TestFlight の確認と1回で済む。migration が無い更新なら、Simulator で旧版を再現しない（旧コミットの prebuild とフルビルドが、ファンレス機で二重になる）。**migration を足した更新では、この確認を省かない**
   - **iPhone 8 に実際の記録が入っているなら、上書きの前に Export（JSON）を取り、保存先にファイルがあることを確かめてから行う。** 共有シートは保存の成否を返さない。iOS の DB は OS のバックアップから除外していて（D-07）、migration に不具合があって壊れても、OS 側からは戻せない。JSON で戻せるのは記録と、記録項目・表示・言語の設定だけで、App Lock・スクリーンショットの設定は戻らない（CLAUDE.md の「DBスキーマ変更後の実機テストはmigrationを確認する」、`docs/device-testing-notes.md` と同じ扱い）
-- What's New は、Play のリリースノート（[store-listing.md](store-listing.md)）から、iOS で意味のある項目だけを集める。Play 専用の項目（Health Connect、バックアップ除外、縦向き、R8）は外す。説明文（概要）は変えない。下書きは [app-store-listing.md](app-store-listing.md)「What's New（バージョン情報）」
+- What's New は、Play のリリースノート（[store-listing.md](store-listing.md)）から、iOS で意味のある項目だけを集める。Play 専用の項目（Health Connect、バックアップ除外、縦向き、R8）は外す。説明文（概要）は変えない。下書きは [app-store-listing.md](app-store-listing.md)の 2・3 の「What's New」と「What's New の根拠」
 
 ### iOS Simulator での確認の記録（2026-12-06）
 

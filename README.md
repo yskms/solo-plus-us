@@ -4453,7 +4453,7 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
 
 ### iOS 1.0.7 (5) を App Store Connect へアップロード（2026-12-06）
 
-iOS 1.0.0 (4) の公開（2026-11-24）の後、Android の 1.0.1〜1.0.7 の変更をまとめて載せる最初の iOS の更新。方針・確認の記録・What's New の下書きは、[docs/ios-notes.md](docs/ios-notes.md)「Android 版への追従」と [docs/app-store-listing.md](docs/app-store-listing.md)「What's New（バージョン情報）」。
+iOS 1.0.0 (4) の公開（2026-11-24）の後、Android の 1.0.1〜1.0.7 の変更をまとめて載せる最初の iOS の更新。方針・確認の記録・What's New の下書きは、[docs/ios-notes.md](docs/ios-notes.md)「Android 版への追従」と [docs/app-store-listing.md](docs/app-store-listing.md)の 2・3 の「What's New」と「What's New の根拠」。
 
 - `main`（`147af5f`）から `eas build --local -p ios --profile production`（`nice -n 10`、`FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT=120`）でビルドし、`eas submit -p ios --profile production --path <ipa> --non-interactive` で App Store Connect へアップロードした。`app.json` の `ios.buildNumber` は 4→5（`autoIncrement`。`version` は 1.0.7 のまま、`android.versionCode` は 13 のまま）。tag は `ios-1.0.7-5`（ローカルのみ、未 push）
 - ipa の確認（2026-12-06）: Bundle ID `com.yskms.soloplusus`、1.0.7 (5)、最低 iOS 16.4（iPhone 8 の 16.7 に入る）、`get-task-allow` が false の配布用署名、サイズは約 23 MB。アップロード後に、この ipa は削除した
