@@ -289,6 +289,7 @@ iOS の戻るボタン（通常表示・長押しの履歴メニュー・VoiceOv
 `eas build`・`eas submit` の実行許可は、「ローカル iOS ビルドは M4 MacBook Air 移行後にブロック解除済み」の節の「EAS の実行許可」に従う。
 
 - **`versionCode` は手で上げない。** `production` の `autoIncrement: true` がビルド時に +1 する。手で上げると二重に上がる（1.0.1 で 4 → 5 の実例）。ビルド後は `app.json` の差分をコミットして AAB と揃える。iOS の `buildNumber` は別管理
+- **Android のリリースビルドは、v1.0.5 以降は `production-with-health-connect` だけ**（公開版はすべて HC 入り）。`production`（HC なし）は v1.0.4 までのもので、使わない。「HC 版」と呼んで別種のビルドのように報告しない（`production-with-health-connect` は `production` を継承し、`versionCode` も共有する）
 - `eas` は PATH に無いので `npx --yes eas-cli@25.3.0 build --local …` で実行する
 - **`expo prebuild` は、`--clean` を付けなくても既定で clean**（`android/` を作り直し、ビルドキャッシュが消えてフルリビルドになる）。残したまま plugin や `app.json` の変更だけ反映するなら `--no-clean`（詳細: `docs/android-build-notes.md`）
 - **リリース前に、AAB の Manifest に `android.permission.health.*` が無いことを毎回確認する**（手順: `docs/android-build-notes.md`）

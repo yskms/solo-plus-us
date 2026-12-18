@@ -4448,7 +4448,7 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
   JS バンドル（Hermes のバイトコード、UTF-16 で保持）に、ru・hi の画面の文字列が入っている
 - 変更の範囲: 共有 JS と翻訳（`locales/ru.json`・`hi.json`）、Hermes 用の複数形ポリフィルの `locale-data`。ネイティブ・権限・plugin・Manifest は変えていないので、R8 入りの release APK のエミュレータ確認は、今回は省いた（`docs/android-build-notes.md` の「Expo・RN・ライブラリ・plugin を更新したら」に当たらない）。**この AAB 自体の実機確認は未実施**（ユーザーが「見ません」と判断。Android で、端末の言語が ru・hi のときの「システムに従う」と、hi の count=1 は未確認。iOS Simulator と Android エミュレータでの確認の記録: [docs/i18n-notes.md](docs/i18n-notes.md)）
 - `mapping.txt.gz` は `docs/_local/mapping/1.0.8-vc14-hc/`（gitignore 済み）。AAB は `docs/_local/release/solo-plus-us-1.0.8.aab`（gitignore 済み）に置いてあり、**審査に出したら削除する**
-- ru・hi の掲載（名前・簡単な説明・詳しい説明・フィーチャーグラフィック）と、en・ja の詳しい説明の末尾の1文の変更は、**この版と同じ送信で Console に入れる**（2026-12-18、ユーザーの判断）。文面: [docs/store-listing-i18n.md](docs/store-listing-i18n.md)、リリースノート（4言語）: [docs/store-listing.md](docs/store-listing.md)「リリースノート（v1.0.8 / versionCode 14）」
+- ru・hi の掲載（名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット各4枚）と、en・ja の詳しい説明の末尾の1文の変更は、**この版と同じ送信で Console に入れる**（2026-12-18、ユーザーの判断）。文面: [docs/store-listing-i18n.md](docs/store-listing-i18n.md)、リリースノート（4言語）: [docs/store-listing.md](docs/store-listing.md)「リリースノート（v1.0.8 / versionCode 14）」
 - 日本語の「Health Connect」をカタカナに統一する計画は、この版に入れず、取りやめた（2026-12-18、多言語は英語を基本にする。[docs/health-connect-release.md](docs/health-connect-release.md)）
 
 ### iOS 1.0.7 (5) を App Store Connect へアップロード（2026-12-06）

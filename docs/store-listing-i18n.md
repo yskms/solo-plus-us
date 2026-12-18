@@ -14,7 +14,7 @@
 - **アプリの画面は、2026-12-17 に ru・hi にも対応した（2026-12-18 に main へマージ。Android 1.0.8 で出す）。** 翻訳した説明の末尾の1文は「英語、日本語、ロシア語、ヒンディー語に対応」にした。
   説明の中のボタン名・タブ名・設定の項目名は、**アプリの ru・hi の表記のまま引用する**（ru は «…»、hi は “…”。出どころは `locales/ru.json`・`hi.json` の
   `activityContext.*.label`・`navigation.tabs.*`・`settings.healthConnect.syncToggleLabel`・`settings.index.*`）。**アプリの文言を変えたら、ここも直す。**
-  ja の説明が「ソロ」「パートナーと」を鉤括弧で引用するのと同じ考え方。**ru・hi の掲載は、ru・hi の画面を入れた 1.0.8 と同じ送信で Console に入れる**（2026-12-18、ユーザーの判断。説明は ru・hi の画面を前提にしているので、画面が日英のままの 1.0.7 だけが配信されている間に、掲載だけが先に出ると食い違う。両方を同じタイミングで公開したいなら、Console の「公開の管理」を使う）
+  ja の説明が「ソロ」「パートナーと」を鉤括弧で引用するのと同じ考え方。**ru・hi の掲載は、ru・hi の画面を入れた 1.0.8 と同じ送信で Console に入れる**（2026-12-18、ユーザーの判断。説明は ru・hi の画面を前提にしているので、画面が日英のままの 1.0.7 だけが配信されている間に、掲載だけが先に出ると食い違うため。**同じ送信に入れれば、掲載とアプリは同時に審査・公開されるので、「公開の管理」までは要らない**（2026-12-18、ユーザーの指摘。段階的な公開にした場合だけ、公開の割合のあいだ、掲載が全員に出て、新しい画面は一部にしか届かない）
 - **Health Connect とプライバシーの段落は、意味を変えない**（2026-10-01 の差し戻しの教訓。Health Connect の同意の説明、データセーフティの「ヘルス情報を共有」との整合）。
   「Everything stays on your device」に当たる文は、en と同じく入れない
 - **直接的な語の置き方は、en・ja と同じ順序にする。** 名前・簡単な説明・フィーチャーグラフィックは、en の「Sex Tracker」「sex and self-pleasure」に対応する語（ru は「секс」「самоудовлетворение」、hi は「सेक्स」と、ja の「自慰行為」と同じ硬さの「हस्तमैथुन」）。
@@ -27,7 +27,7 @@
 - **英語の詳しい説明は、タブ名を「Summary」と書いているが、アプリの英語の画面は「Insights」**（`locales/en.json` の `tabs.insights`。ja は「サマリー」）。
   ru・hi の下書きは、ru・hi の画面の表記（ru「Сводка」、hi「सारांश」）で書いた。**en の説明の「Summary」を直すかは未判断**（既存の公開文面で、「1回の更新で変えるのは1つまで」の方針があるので、直すなら別の更新にする）
 - ru と hi は、1.0.8 と同じ1回の送信にまとめる（2026-12-18）。審査で指摘が出たら、指摘された言語の直接的な語から戻す
-- スクリーンショットは、言語を追加しただけでは、既定の言語（en-US）のものが使われる。**アプリの画面が ru・hi になったので、英語の画面のスクリーンショットは ru・hi の掲載と食い違う**（ja 用の画像は使わない）。**初回の送信（1.0.8）は、ru・hi 用のスクリーンショットを登録せず、既定の en-US のものを使う**（2026-12-18 の既定。撮り直しは別の更新にする。ru・hi の画面での撮り方は、iOS Simulator・Android エミュレータのどちらでも可）
+- スクリーンショットは、言語を追加しただけでは、既定の言語（en-US）のものが使われる。**アプリの画面が ru・hi になったので、英語の画面のスクリーンショットは ru・hi の掲載と食い違う**（ja 用の画像は使わない）。**ru・hi 用のスクリーンショットは、2026-12-18 に用意した**（`assets/store-screenshots/ru/`・`hi/` の各4枚。撮り方は下の「スクリーンショットの作り方」）。**1.0.8 の送信で、ru-RU・hi-IN の「携帯電話」へ登録する**（ユーザーの指示）
 - ロシア語圏の法令（性的な内容を含む情報の扱いや年齢表示）の確認はしていない。すでにロシアは配信国で、インプレッションも出ている（約 12,000）ので、掲載言語を足すことで新しく生じる要件があるかは、分かっていない
 
 ---
@@ -185,7 +185,7 @@ Health Connect सिंक (वैकल्पिक)
 3. 簡単な説明に、価格・宣伝を示す語を入れていない（en の「no ads」で警告が出た経緯: [store-listing.md](store-listing.md)「書くときに守ったこと」）
 4. 母語話者、または独立した逆翻訳での確認（特に hi の「हस्तमैथुन」、ru の「самоудовлетворение」）。**2026-12-18 時点で、この確認はできていない。確認の機会が無いまま、1.0.8 と同時に送信する方針**（ユーザーの判断。Play の審査で指摘が出たら、5 のとおり直接的な語から戻す）
 5. Console に入れたら、審査の結果をここに記録する。指摘が出たら、直接的な語から戻す（ru は「секс」「мастурбация」、hi は「सेक्स」「हस्तमैथुन」）
-7. **Console への入力（1.0.8 の送信と同時。2026-12-18）:** 「ストアの掲載情報」の「翻訳を管理」で ru-RU・hi-IN を追加し、名前・簡単な説明・詳しい説明（このファイルのコードブロック）と、フィーチャーグラフィック（`assets/images/feature-graphic-1024x500-ru.png`・`-hi.png`）を入れる。スクリーンショットは登録しない（上の「共通の注意」）。en-US・ja-JP の詳しい説明は、末尾の1文だけを変える（[store-listing.md](store-listing.md) のコードブロック）。リリースノートは4言語（同ファイル「リリースノート（v1.0.8 / versionCode 14）」）
+7. **Console への入力（1.0.8 の送信と同時。2026-12-18）:** 「ストアの掲載情報」の「翻訳を管理」で ru-RU・hi-IN を追加し、名前・簡単な説明・詳しい説明（このファイルのコードブロック）と、フィーチャーグラフィック（`assets/images/feature-graphic-1024x500-ru.png`・`-hi.png`）を入れる。スクリーンショットは、ru-RU・hi-IN それぞれの「携帯電話」へ `assets/store-screenshots/ru/`・`hi/` の4枚（01 今日、02 カレンダー、03 サマリー、04 設定の順）を入れる。en-US・ja-JP の詳しい説明は、末尾の1文だけを変える（[store-listing.md](store-listing.md) のコードブロック）。リリースノートは4言語（同ファイル「リリースノート（v1.0.8 / versionCode 14）」）
 6. ウェブサイト（`public/index.html`・`public/ja/index.html`）は英語と日本語のままにする（ページを言語ごとに足す判断は別。CLAUDE.md の「ルートは英語、`/ja/` は日本語の、別々の静的ページ」に従う）
 
 ## フィーチャーグラフィックの作り方
@@ -206,3 +206,17 @@ CoreText（Swift）で文字を描き、PIL で重ねる。
 
 en 版の再現（HelveticaNeue-Bold 29.5px）は、元の画像と、行の範囲が x 437〜821・y 264〜290（元は 437〜822・264〜289）まで合った。文字の太さは、元の画像のほうがわずかに濃い。
 ja 版（ヒラギノ角ゴ）は、この手順では作り直していない。スクリプトは、作業用の一時フォルダにあって消えるので、作り直すときは上の手順どおりに書く（CoreText の `CTLineDraw` で、`ctx.textPosition = (437, 500 - 基準線)`）。
+
+## スクリーンショットの作り方（ru・hi）
+
+`assets/store-screenshots/ru/`・`hi/` に、各 4 枚（`01-today`・`02-calendar`・`03-insights`・`04-settings`、1080×2424、ライトテーマ。2026-12-18 撮影）。
+構成は en・ja と同じ。ただし en・ja の画像（2026-09-23 撮影）は Health Connect の無い版で、設定に「Health Connect」の行が無い。ru・hi は 1.0.8（HC 版）の画面なので、設定に HEALTH の行と、バージョン 1.0.8 が写る。
+
+1. **ビルド:** `EXPO_PUBLIC_HEALTH_CONNECT_ENABLED=1 npx expo prebuild -p android --no-clean` のあと、`cd android && EXPO_PUBLIC_HEALTH_CONNECT_ENABLED=1 nice -n 10 ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a`（約 5 分）。release ビルドなので、開発用のバナーやメニューが写らない。**デバッグビルド（Metro）で撮らない**
+2. **端末:** Android エミュレータ `Filto_API_36`（`pixel_9` スキン、1080×2424）。**表示密度を 400（`adb shell wm density 400`）、文字サイズを 0.85（`adb shell settings put system font_scale 0.85`）にして撮った。** 既定（420dpi・1.0）だと、ヒンディー語の設定画面は最下行（バージョン）が途中で切れ、「今日」の最近の 5 行目が追加ボタンに重なる。共有のエミュレータなので、撮影後は `wm density reset` と `font_scale 1.0` で戻す
+3. **データ:** `node scripts/makeDemoExport.js 2026 12 > demo.json` で、ダミーの Export を作る（11 件、Solo 7・Partnered 4。**撮影日は、その月の 18 日以降**）。`adb push demo.json /sdcard/Download/` し、アプリの Settings › Export & Import › Import from a backup › Downloads で選んで「Add only new records」。**設定は反映されない**ので、アプリの設定で、週の開始日を月曜、時刻形式を 24 時間、外観を Light にする。言語は、アプリの Settings › Language で選ぶ（エミュレータのシステム言語は変えない）
+4. **ステータスバー:** デモモードで 9:41・電池満タン・Wi-Fi のみにする。`settings put global sysui_demo_allowed 1` のあと、`am broadcast -a com.android.systemui.demo` に `-e command enter`、`clock -e hhmm 0941`、`battery -e level 100 -e plugged false`、`network -e wifi show -e level 4 -e fully true`、`network -e mobile hide`、`notifications -e visible false` を順に送る。**密度や文字サイズを変えると外れる**ので、変えたあとに入れ直す
+5. **撮影:** `adb exec-out screencap -p > xx.png`。画面を切り替えたら、2〜4 秒待つ（短いと、スクロールバーが右端に写る。「今日」は 4 秒）。撮ったら、画像を目視し、右端にスクロールバーが無いことも確かめる
+6. 終わったら、エミュレータの設定（密度・文字サイズ・デモモード）と、入れたアプリ・`Download` のファイルを戻す。起動したエミュレータは、自分で止める
+
+画像の中身は、ダミーのデータだけ（詳細項目の個別名は写らない。store-listing.md の方針どおり）。Play の画像は、言語ごとに別のものを設定できる。
