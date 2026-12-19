@@ -4112,7 +4112,7 @@ Settings > Activity Details で既定値欄の表示（Orgasm/Ejaculation はト
 
 ### 多言語対応（日本語・英語・ロシア語・ヒンディー語、設計判断記録 D-53・D-59）
 
-`i18next`/`react-i18next` による日本語・英語対応（D-53、実装完了）。2026-12-17 にロシア語・ヒンディー語を足した（D-59。2026-12-18 に main へマージし、Android 1.0.8 で出す。iOS は 1.0.7 が審査中で、ru・hi は未搭載。確認の記録は `docs/i18n-notes.md`）。Settings › Language
+`i18next`/`react-i18next` による日本語・英語対応（D-53、実装完了）。2026-12-17 にロシア語・ヒンディー語を足した（D-59。2026-12-18 に main へマージし、Android 1.0.8 で出して 2026-12-19 に公開。iOS は 1.0.7 が審査中で、ru・hi は未搭載。確認の記録は `docs/i18n-notes.md`）。Settings › Language
 （`system`/`ja`/`en`/`ru`/`hi`、既定 `system`）で切り替える。方針・却下案は D-53、
 `lib/` へ `t` を引数で渡す規約・`npm run check-i18n`・Hermes の
 `Intl.PluralRules` 欠落への対処は CLAUDE.md「多言語対応（i18n）」参照。
@@ -4436,19 +4436,19 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
 - リリースノートの下書きは [docs/store-listing.md](docs/store-listing.md)「過去のリリースノート」の 1.0.7（versionCode 13）
 - 内部テストは省略し、製品版で審査に提出した（ユーザーの判断）。Pixel 3 の実機での確認は、ユーザーが済ませたと報告した（どのビルドかは記録なし）。**提出した AAB 自体の内部テストでの確認は未実施**
 
-### v1.0.8 (versionCode 14) のロシア語・ヒンディー語の追加版ビルド（2026-12-18 にビルド。2026-12-19 に、提出済みとユーザーが報告。提出日時と、審査の結果は未確認）
+### v1.0.8 (versionCode 14) のロシア語・ヒンディー語の追加版ビルド（2026-12-18 にビルド。同日 23:28 に送信、2026-12-19 02:15 に公開。Play Console の送信 ID 16）
 
 アプリの画面を ru・hi に対応した版（D-59。`feat/i18n-ru-hi` を 2026-12-18 に main へ `--ff-only` でマージ済み）。`chore/release-1.0.8` から
 `eas build --local -p android --profile production-with-health-connect`（`nice -n 10`）でビルドした（公開中の 1.0.7 が HC 版なので、`production` ではなくこちら）。
 
-- `app.json`: `version` 1.0.7→1.0.8、`android.versionCode` 13→14（`autoIncrement`）。tag は `android-1.0.8-14`（ローカルのみ、未 push）。ビルド時間は約 18 分（ログの TOTAL 1114.5 秒）
+- `app.json`: `version` 1.0.7→1.0.8、`android.versionCode` 13→14（`autoIncrement`）。tag は `android-1.0.8-14`（2026-12-19 に push 済み）。ビルド時間は約 18 分（ログの TOTAL 1114.5 秒）
 - AAB の確認（2026-12-18）: versionCode 14・versionName 1.0.8・targetSdk 36、4 つの ABI（arm64-v8a・armeabi-v7a・x86・x86_64）、DEX 1 ファイル 9,856,272 バイト（1.0.7 と同じ。Java/Kotlin 側の変更が無いため）、AAB は 91,888,949 バイト（SHA-256 `bcf896de…82f34090f`）。
   権限は 1.0.7 と同じ（**`android.permission.health.WRITE_SEXUAL_ACTIVITY` の1つだけ**）。署名の SHA-256 は 1.0.7 と同じ（`AF:5D:C2:49:…:C0:10:36`）。
   Manifest に `allowBackup="false"`・`fullBackupContent="false"`・`dataExtractionRules` があり、`aapt2 dump badging` が `uses-feature-not-required: name='android.hardware.screen.portrait'` を示し、`uses-implied-feature` の screen.portrait は無い。
   JS バンドル（Hermes のバイトコード、UTF-16 で保持）に、ru・hi の画面の文字列が入っている
 - 変更の範囲: 共有 JS と翻訳（`locales/ru.json`・`hi.json`）、Hermes 用の複数形ポリフィルの `locale-data`。ネイティブ・権限・plugin・Manifest は変えていないので、R8 入りの release APK のエミュレータ確認は、今回は省いた（`docs/android-build-notes.md` の「Expo・RN・ライブラリ・plugin を更新したら」に当たらない）。**この AAB 自体の実機確認は未実施**（ユーザーが「見ません」と判断。Android で、端末の言語が ru・hi のときの「システムに従う」と、hi の count=1 は未確認。iOS Simulator と Android エミュレータでの確認の記録: [docs/i18n-notes.md](docs/i18n-notes.md)）
 - `mapping.txt.gz` は `docs/_local/mapping/1.0.8-vc14-hc/`（gitignore 済み）。AAB は `docs/_local/release/solo-plus-us-1.0.8.aab`（gitignore 済み）に置いてあったが、提出後に削除済み（2026-12-19 に、フォルダが空であることを確認）
-- ru・hi の掲載（名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット各4枚）と、en・ja の詳しい説明の末尾の1文の変更は、**この版と同じ送信で Console に入れる**（2026-12-18、ユーザーの判断）。文面: [docs/store-listing-i18n.md](docs/store-listing-i18n.md)、リリースノート（4言語）: [docs/store-listing.md](docs/store-listing.md)「1. リリースノート（1.0.8、versionCode 14）」
+- ru・hi の掲載（名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット各4枚）、en・ja の詳しい説明の末尾の1文の変更、除外していた14か国の追加（Console の「国 / 地域」。**ユーザーが 2026-12-18 に入力**）は、**この版と同じ送信で出した**（2026-12-18、ユーザーの判断）。審査の指摘は無く、6件の変更がまとめて 2026-12-19 02:15 に公開された（ユーザーの報告）。文面: [docs/store-listing-i18n.md](docs/store-listing-i18n.md)、リリースノート（4言語）: [docs/store-listing.md](docs/store-listing.md)「1. リリースノート（1.0.8、versionCode 14）」
 - 日本語の「Health Connect」をカタカナに統一する計画は、この版に入れず、取りやめた（2026-12-18、多言語は英語を基本にする。[docs/health-connect-release.md](docs/health-connect-release.md)）
 
 ### iOS 1.0.7 (5) を App Store Connect へアップロード（2026-12-06）
