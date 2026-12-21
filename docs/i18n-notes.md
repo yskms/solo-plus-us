@@ -161,11 +161,15 @@ Android の「アプリごとの言語」（Android 13 以降の設定）に、�
 - **iOS Simulator（iPhone SE 第3世代、375 x 667 pt。iPhone 8 と同じ画面の大きさ）** に新規インストールし、端末の言語を de にして、「システムに従う」のまま確認した。初回起動から、オンボーディング・確認ダイアログ・Today がドイツ語で出た。de・es・fr の Add Activity（12時間表示）で、日時の5列と見出しに、はみ出し・欠けは無い。**es の「12 a. m.」は、時のセルに収めるために文字がわずかに縮む**（折り返しや欠けは無い）
 - iOS のビルドの `CFBundleLocalizations` に es・fr・de が入る
 - 複数形: iOS の Release ビルド（Hermes）で、es「hace 5 días」、de「vor 5 Tagen」が正しく出る（ポリフィルが es・fr・de の locale-data で動いている）
+- **Android エミュレータ（`Filto_API_36`、R8 入りの release APK、arm64、`EXPO_PUBLIC_HEALTH_CONNECT_ENABLED=1`）に新規インストール**して確認した（2026-12-22）。起動直後の logcat に `FATAL EXCEPTION`・`has been rejected` は無い
+  - Settings、Health Connect（切断状態）、Activity Details、Delete Data、About、Today、Calendar、Insights、Add Activity を、es・fr・de で見た。長い文の画面も含めて、はみ出し・欠けは無い。es の12時間表示（「12:46 a. m.」「12 a. m.」）も収まる
+  - **`count=1` の複数形が、3言語とも単数形で出る**（Today の「1 actividad」「1 activité」「1 Aktivität」。Android の Hermes + ポリフィル）
+  - **端末の言語を de にして（Settings › System › Languages）、アプリの言語が「システム」のまま、コールドスタートでドイツ語で出る。** 確認後、端末の言語は英語（US）だけに戻した。**es・fr で同じことはしていない**（解決は言語に依らない同じコード）。優先言語の先頭が en のとき、2番目に de があっても en になる（`resolveSystemLanguage` の仕様どおり）
 
 確認していないこと（出す前に判断する）:
 
 - **es・fr・de の訳は機械翻訳で、母語話者の確認をしていない**
-- **Android（エミュレータ、実機、R8 入りの release ビルド）で、何も確認していない。** 共有 JS と翻訳だけの変更だが、Android で、端末の言語が es・fr・de のとき「システムに従う」で正しく解決されるか、count=1 の複数形（「1 actividad」「1 activité」「1 Aktivität」）は、未確認
-- iOS の実機（iPhone 8）、Android の実機（Pixel 11・Pixel 3）での確認
-- count=1 の複数形の、実機（Simulator を含む）での目視（`today.activities` が 1 件のとき）。ポリフィル単体では、1 が `one` になることを確認した
-- Settings の Activity Details、Delete Data、Activity Detail（編集）、App Lock の各画面（長い文の画面）。文面は、`{{変数}}` の一致までは `check-i18n` で見ている
+- iOS の実機（iPhone 8）、Android の実機（Pixel 11・Pixel 3）での確認。**Android は、エミュレータだけ**
+- Android で、端末の言語が es・fr のときの「システムに従う」（de だけ確認した）
+- Activity Detail（編集）、App Lock の各画面、Health Connect に接続した状態の画面（エミュレータでは切断状態だけ見た）。文面は、`{{変数}}` の一致までは `check-i18n` で見ている
+- iOS Simulator の `count=1`（Android の Hermes では確認した）
