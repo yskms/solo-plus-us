@@ -1,5 +1,5 @@
 /**
- * `preferences.language` (system / ja / en / ru / hi) — same shape as
+ * `preferences.language` (system / ja / en / ru / hi / es / fr / de) — same shape as
  * `contexts/Appearance.tsx`'s `preferences.appearance`: a persisted
  * override, defaulting to `'system'` (follow the device).
  *

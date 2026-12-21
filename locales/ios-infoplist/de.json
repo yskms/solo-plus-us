@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSFaceIDUsageDescription": "Solo + Us verwendet Face ID, um die App zu entsperren, damit deine Einträge privat bleiben."
+  }
+}

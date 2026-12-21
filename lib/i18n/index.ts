@@ -57,6 +57,10 @@ if (typeof (Intl as { PluralRules?: unknown }).PluralRules === 'undefined') {
   // must be listed here or the polyfill throws for that locale on Hermes.
   require('@formatjs/intl-pluralrules/locale-data/ru.js');
   require('@formatjs/intl-pluralrules/locale-data/hi.js');
+  // es and fr also have a `many` category (whole millions: "1 million of ..."); de has one/other like en.
+  require('@formatjs/intl-pluralrules/locale-data/es.js');
+  require('@formatjs/intl-pluralrules/locale-data/fr.js');
+  require('@formatjs/intl-pluralrules/locale-data/de.js');
 }
 
 import i18n from 'i18next';
@@ -66,8 +70,11 @@ import en from '../../locales/en.json';
 import ja from '../../locales/ja.json';
 import ru from '../../locales/ru.json';
 import hi from '../../locales/hi.json';
+import es from '../../locales/es.json';
+import fr from '../../locales/fr.json';
+import de from '../../locales/de.json';
 
-export const SUPPORTED_LANGUAGES = ['ja', 'en', 'ru', 'hi'] as const;
+export const SUPPORTED_LANGUAGES = ['ja', 'en', 'ru', 'hi', 'es', 'fr', 'de'] as const;
 export type SupportedLanguageTag = (typeof SUPPORTED_LANGUAGES)[number];
 
 /**
@@ -91,6 +98,9 @@ i18n.use(initReactI18next).init({
     ja: { translation: ja },
     ru: { translation: ru },
     hi: { translation: hi },
+    es: { translation: es },
+    fr: { translation: fr },
+    de: { translation: de },
   },
   lng: resolveSystemLanguage(),
   fallbackLng: 'en',

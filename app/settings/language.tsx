@@ -1,5 +1,5 @@
 /**
- * Settings > Language — System / 日本語 / English / Русский / हिन्दी, backed by
+ * Settings > Language — System / 日本語 / English / Русский / हिन्दी / Español / Français / Deutsch, backed by
  * `preferences.language` via `contexts/Language.tsx`. Mirrors
  * `app/settings/appearance.tsx` exactly; see that file and
  * `contexts/Language.tsx`'s doc comment for the shared design.
@@ -27,6 +27,9 @@ export default function LanguageSettingsScreen() {
     { value: 'en', label: 'English' },
     { value: 'ru', label: 'Русский' },
     { value: 'hi', label: 'हिन्दी' },
+    { value: 'es', label: 'Español' },
+    { value: 'fr', label: 'Français' },
+    { value: 'de', label: 'Deutsch' },
   ];
 
   const persist = async (next: Language) => {

@@ -12,7 +12,10 @@
       "en": "./locales/ios-infoplist/en.json",
       "ja": "./locales/ios-infoplist/ja.json",
       "ru": "./locales/ios-infoplist/ru.json",
-      "hi": "./locales/ios-infoplist/hi.json"
+      "hi": "./locales/ios-infoplist/hi.json",
+      "es": "./locales/ios-infoplist/es.json",
+      "fr": "./locales/ios-infoplist/fr.json",
+      "de": "./locales/ios-infoplist/de.json"
     },
     "ios": {
       "supportsTablet": false,
@@ -81,7 +84,10 @@
               "en",
               "ja",
               "ru",
-              "hi"
+              "hi",
+              "es",
+              "fr",
+              "de"
             ]
           }
         }

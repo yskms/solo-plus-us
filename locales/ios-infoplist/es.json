@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSFaceIDUsageDescription": "Solo + Us usa Face ID para desbloquear la app y que tus registros se mantengan privados."
+  }
+}

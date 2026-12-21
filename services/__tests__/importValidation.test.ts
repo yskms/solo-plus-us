@@ -196,7 +196,7 @@ describe('sanitizeImportedSettings — §13.3 lenient (bad values dropped, never
       const raw = { 'preferences.language': language };
       expect(sanitizeImportedSettings(raw)).toStrictEqual(raw);
     }
-    expect(sanitizeImportedSettings({ 'preferences.language': 'fr' })).toStrictEqual({});
+    expect(sanitizeImportedSettings({ 'preferences.language': 'it' })).toStrictEqual({});
   });
 
   it('returns {} for a missing or malformed settings block, without throwing', () => {

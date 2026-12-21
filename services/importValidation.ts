@@ -226,7 +226,7 @@ function isSettingValueValid(key: SettingKey, value: unknown): boolean {
     case 'preferences.appearance':
       return value === 'system' || value === 'light' || value === 'dark';
     case 'preferences.language':
-      return value === 'system' || value === 'ja' || value === 'en' || value === 'ru' || value === 'hi';
+      return value === 'system' || value === 'ja' || value === 'en' || value === 'ru' || value === 'hi' || value === 'es' || value === 'fr' || value === 'de';
     default:
       return false;
   }

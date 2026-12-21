@@ -1,0 +1,553 @@
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "couldNotSave": "No se pudo guardar",
+    "pleaseTryAgain": "Inténtalo de nuevo.",
+    "done": "Listo",
+    "loading": "Cargando…",
+    "listSeparator": ", ",
+    "am": "a. m.",
+    "pm": "p. m.",
+    "months": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+    "monthsFull": ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+    "monthsFullGenitive": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    "weekdayInitials": ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"],
+    "weekdaysFull": ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"]
+  },
+  "dateFormat": {
+    "time12h": "{{hour}}:{{minute}} {{period}}",
+    "time24h": "{{hour}}:{{minute}}",
+    "monthDay": "{{day}} {{month}}",
+    "calendarDate": "{{day}} {{month}} {{year}}",
+    "calendarDateTime": "{{day}} {{month}} {{year}} · {{time}}"
+  },
+  "settings": {
+    "language": {
+      "system": "Sistema",
+      "caption": "«Sistema» usa el idioma configurado en este dispositivo."
+    },
+    "appearance": {
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "caption": "«Sistema» usa el modo claro u oscuro configurado en este dispositivo."
+    },
+    "index": {
+      "privacy": "PRIVACIDAD",
+      "appLock": "Bloqueo de la app",
+      "hideAppPreview": "Ocultar vista previa",
+      "blockScreenshots": "Bloquear capturas de pantalla",
+      "health": "SALUD",
+      "healthConnect": "Health Connect",
+      "data": "DATOS",
+      "exportImport": "Exportar e importar",
+      "exportNever": "Todavía no has exportado ningún JSON. Tus registros no se transfieren automáticamente a un teléfono nuevo, así que exporta un JSON antes de cambiar de teléfono.",
+      "deleteData": "Eliminar datos",
+      "tracking": "SEGUIMIENTO",
+      "activityDetails": "Detalles de la actividad",
+      "preferences": "PREFERENCIAS",
+      "firstDayOfWeek": "Primer día de la semana",
+      "timeFormat": "Formato de hora",
+      "appearance": "Apariencia",
+      "language": "Idioma",
+      "about": "ACERCA DE",
+      "aboutApp": "Acerca de Solo + Us",
+      "version": "Versión"
+    },
+    "appLock": {
+      "useAppLock": "Usar el bloqueo de la app",
+      "unlockWithSectionLabel": "DESBLOQUEAR CON",
+      "deviceAuthentication": "Autenticación del dispositivo",
+      "deviceAuthCaption": "Biometría o, si no está disponible, el código del dispositivo.",
+      "lockSectionLabel": "BLOQUEAR",
+      "timing": {
+        "immediately": "Inmediatamente",
+        "after1m": "Tras 1 minuto",
+        "after5m": "Tras 5 minutos"
+      },
+      "noDeviceAuthTitle": "No hay autenticación configurada en el dispositivo",
+      "noDeviceAuthMessage": "Configura un código, una huella dactilar o el desbloqueo facial en este dispositivo antes de activar el bloqueo de la app.",
+      "confirmTurnOffReason": "Confirma para desactivar el bloqueo de la app"
+    },
+    "blockScreenshots": {
+      "androidLegacyCaption": "En esta versión de Android no se pueden bloquear por separado las capturas y las grabaciones de pantalla: al ocultar la vista previa de aplicaciones recientes, también se bloquean como efecto secundario.",
+      "caption": "Impide las capturas y las grabaciones de pantalla mientras Solo + Us está abierta."
+    },
+    "firstDayOfWeek": {
+      "monday": "Lunes",
+      "sunday": "Domingo"
+    },
+    "timeFormat": {
+      "option12h": "12 horas (1:30 p. m.)",
+      "option24h": "24 horas (13:30)"
+    },
+    "about": {
+      "tagline": "Registro personal de bienestar sexual",
+      "intro": "Solo + Us es una forma privada y sin juicios de llevar el registro de tu actividad a largo plazo.",
+      "principlesSectionLabel": "PRINCIPIOS",
+      "principles": {
+        "judgmentFree": { "title": "Sin juicios", "body": "Solo + Us no valora tu actividad como alta, baja, buena o mala." },
+        "noStreakPressure": { "title": "Sin presión de rachas", "body": "No hay contador de rachas ni nada que mantener." },
+        "lowFriction": { "title": "Sin complicaciones", "body": "Registrar un momento lleva un toque: eliges un tipo y se guarda con la hora actual." },
+        "privacyFirst": { "title": "La privacidad primero", "body": "Tus datos son sensibles, por eso se quedan en este dispositivo de forma predeterminada." },
+        "longTermData": { "title": "Datos a largo plazo", "body": "Pensada para llevar un registro durante años, no solo para crear un hábito a corto plazo." }
+      },
+      "privacyFacts": {
+        "noAccount": "No se necesita cuenta",
+        "encryptedOnDevice": "Los datos de tu actividad se cifran y se guardan en este dispositivo",
+        "noServer": "No tenemos ningún servidor que reciba los datos de tu actividad",
+        "healthConnectSubset": "Si activas la sincronización con Health Connect, también se escriben allí la fecha y la hora, y si se usó protección",
+        "exportsNotEncrypted": "Los archivos que exportas no están cifrados",
+        "noAdvertising": "Tus datos nunca se usan con fines publicitarios",
+        "noAnalytics": "Esta versión no incluye SDK de analítica ni de informes de fallos"
+      }
+    },
+    "data": {
+      "exportSectionLabel": "EXPORTAR",
+      "exportCaption": "Exporta todo lo que has registrado en Solo + Us.",
+      "lastExportNever": "Todavía no has exportado ningún JSON.",
+      "lastExport": "Última exportación JSON: {{date}}",
+      "deviceChangeNotice": "Tus registros no se transfieren automáticamente a un teléfono nuevo, porque la clave de cifrado nunca sale de este dispositivo. Antes de cambiar de teléfono, exporta un JSON aquí e impórtalo en el teléfono nuevo.",
+      "exportPlaintextNotice": "Estos archivos no están cifrados. Cualquiera que tenga acceso a ellos puede leer todo su contenido: compártelos y guárdalos con cuidado.",
+      "exportJson": "Exportar JSON",
+      "exportJsonSubLabel": "Copia de seguridad completa",
+      "exportCsv": "Exportar CSV",
+      "exportCsvSubLabel": "Para hojas de cálculo y análisis",
+      "importSectionLabel": "IMPORTAR",
+      "importCaption": "Restaura desde una copia de seguridad JSON de Solo + Us.",
+      "importFromBackup": "Importar desde una copia de seguridad",
+      "foundInBackup_one": "Se encontró {{count}} actividad en esta copia de seguridad.",
+      "foundInBackup_other": "Se encontraron {{count}} actividades en esta copia de seguridad.",
+      "foundInBackup_many": "Se encontraron {{count}} actividades en esta copia de seguridad.",
+      "currentlyHave_one": "Actualmente tienes {{count}} actividad registrada en este dispositivo.",
+      "currentlyHave_other": "Actualmente tienes {{count}} actividades registradas en este dispositivo.",
+      "currentlyHave_many": "Actualmente tienes {{count}} actividades registradas en este dispositivo.",
+      "addOnlyNewRecords": "Añadir solo los registros nuevos",
+      "replaceAllData": "Reemplazar todos los datos",
+      "willBeImported_one": "Se importará {{count}} actividad.",
+      "willBeImported_other": "Se importarán {{count}} actividades.",
+      "willBeImported_many": "Se importarán {{count}} actividades.",
+      "willBeReplaced_one": "Tu actividad actual ({{count}}) se reemplazará de forma permanente.",
+      "willBeReplaced_other": "Tus {{count}} actividades actuales se reemplazarán de forma permanente.",
+      "willBeReplaced_many": "Tus {{count}} actividades actuales se reemplazarán de forma permanente.",
+      "activitiesRestored_one": "Se restauró {{count}} actividad.",
+      "activitiesRestored_other": "Se restauraron {{count}} actividades.",
+      "activitiesRestored_many": "Se restauraron {{count}} actividades.",
+      "offerResyncExplanation1": "La sincronización con Health Connect está activada en este dispositivo, pero Solo + Us no vuelve a enviar automáticamente los datos restaurados.",
+      "offerResyncExplanation2": "Si continúas, todas las actividades restauradas se volverán a enviar a Health Connect y sustituirán lo que haya ahora.",
+      "offerResyncExplanation3": "Es posible que algunos registros necesiten un reintento manual. Puedes consultar el progreso en cualquier momento en Ajustes › Health Connect.",
+      "syncToHealthConnect": "Sincronizar con Health Connect",
+      "notNow": "Ahora no",
+      "checkingBackupFile": "Comprobando el archivo de copia de seguridad…",
+      "addingNewRecords": "Añadiendo registros nuevos…",
+      "creatingSafetyBackup": "Creando una copia de seguridad previa…",
+      "replacingYourData": "Reemplazando tus datos…",
+      "queuingHealthConnectSync": "Poniendo en cola la sincronización con Health Connect…",
+      "importCompleteTitle": "Importación completada",
+      "appendImportAdded_one": "Se añadió {{count}} actividad nueva.",
+      "appendImportAdded_other": "Se añadieron {{count}} actividades nuevas.",
+      "appendImportAdded_many": "Se añadieron {{count}} actividades nuevas.",
+      "appendImportSkipped_one": " {{count}} ya existía y se omitió.",
+      "appendImportSkipped_other": " {{count}} ya existían y se omitieron.",
+      "appendImportSkipped_many": " {{count}} ya existían y se omitieron.",
+      "replaceImportResult_one": "Se restauró {{count}} actividad. {{notice}}",
+      "replaceImportResult_other": "Se restauraron {{count}} actividades. {{notice}}",
+      "replaceImportResult_many": "Se restauraron {{count}} actividades. {{notice}}",
+      "healthConnectSyncQueued": "La sincronización con Health Connect está en cola. Consulta el progreso en cualquier momento en Ajustes › Health Connect.",
+      "couldNotExport": "No se pudo exportar",
+      "couldNotOpenFilePicker": "No se pudo abrir el selector de archivos",
+      "couldNotReadFile": "No se pudo leer el archivo",
+      "notValidJson": "Este archivo no es un JSON válido.",
+      "doesntLookLikeBackup": "Este archivo no parece una copia de seguridad",
+      "notABackup": "Este archivo no parece una copia de seguridad de Solo + Us:\n{{errors}}{{more}}",
+      "andNMore": "\n…y {{count}} más",
+      "couldNotImport": "No se pudo importar",
+      "couldNotReplaceData": "No se pudieron reemplazar los datos",
+      "couldNotQueueHealthConnectSync": "No se pudo poner en cola la sincronización con Health Connect",
+      "safetyExportLocationNotice": {
+        "android": "Antes de reemplazar nada, se te pedirá que elijas una carpeta donde guardar una copia de seguridad previa de tus datos actuales.",
+        "ios": "Antes de reemplazar nada, se guardará una copia de seguridad previa de tus datos actuales en el almacenamiento privado de Solo + Us en este dispositivo. No se ve en la app Archivos, pero, a diferencia de la base de datos de la app, se incluye como archivo sin cifrar en la copia de seguridad de iCloud/iTunes de este dispositivo mientras siga en él."
+      },
+      "safetyExportLocationShortNotice": {
+        "android": "Se guardó una copia de seguridad previa de tus datos anteriores en la carpeta que elegiste.",
+        "ios": "Se guardó una copia de seguridad previa de tus datos anteriores en el almacenamiento privado de esta app (incluida en la copia de seguridad de iCloud/iTunes de este dispositivo)."
+      },
+      "safetyExportError": {
+        "generic": "No se pudo crear una copia de seguridad previa. Inténtalo de nuevo.",
+        "noLocationChosen": "Elige dónde guardarla para continuar: para reemplazar tus datos hace falta antes una copia de seguridad verificada.",
+        "writeFailed": "No se pudo guardar la copia de seguridad previa.",
+        "readBackFailed": "No se pudo volver a leer la copia de seguridad previa después de guardarla.",
+        "verificationMismatch": "No se pudo verificar la copia de seguridad previa después de guardarla (se esperaban {{expected}} filas y se encontraron {{actual}}). Inténtalo de nuevo.",
+        "noneFound": "ninguna"
+      }
+    },
+    "deleteData": {
+      "confirmTitle": "¿Eliminar todos los datos?",
+      "confirmCaption": "Todas las actividades de este dispositivo se eliminarán de inmediato.",
+      "androidCaption": "Los registros ya enviados a Health Connect también se eliminarán allí, poco a poco. Si cierras Solo + Us antes de que termine, la eliminación se pausa y se reanuda la próxima vez que abras la app. Si desinstalas Solo + Us antes de que termine, esos registros permanecerán en Health Connect.",
+      "cannotBeUndoneCaption": "Esta acción no se puede deshacer. Si quieres conservar una copia, exporta antes tus datos en Ajustes › Exportar e importar.",
+      "deleteAllData": "Eliminar todos los datos",
+      "deleting": "Eliminando…",
+      "allDataDeletedTitle": "Datos eliminados",
+      "allDataDeletedMessage": "Todas las actividades se han eliminado de forma permanente.",
+      "deletedFromDeviceTitle": "Eliminado de este dispositivo",
+      "cannotSyncMessage_one": "Todas las actividades se han eliminado de este dispositivo. Esta versión de la app no puede sincronizar {{count}} eliminación pendiente de Health Connect; se enviará automáticamente si este dispositivo recibe una actualización compatible con Health Connect.",
+      "cannotSyncMessage_other": "Todas las actividades se han eliminado de este dispositivo. Esta versión de la app no puede sincronizar {{count}} eliminaciones pendientes de Health Connect; se enviarán automáticamente si este dispositivo recibe una actualización compatible con Health Connect.",
+      "cannotSyncMessage_many": "Todas las actividades se han eliminado de este dispositivo. Esta versión de la app no puede sincronizar {{count}} eliminaciones pendientes de Health Connect; se enviarán automáticamente si este dispositivo recibe una actualización compatible con Health Connect.",
+      "stillSendingMessage_one": "Todas las actividades se han eliminado de este dispositivo. Todavía se está enviando {{count}} eliminación a Health Connect. Consulta el progreso en cualquier momento en Ajustes › Health Connect.",
+      "stillSendingMessage_other": "Todas las actividades se han eliminado de este dispositivo. Todavía se están enviando {{count}} eliminaciones a Health Connect. Consulta el progreso en cualquier momento en Ajustes › Health Connect.",
+      "stillSendingMessage_many": "Todas las actividades se han eliminado de este dispositivo. Todavía se están enviando {{count}} eliminaciones a Health Connect. Consulta el progreso en cualquier momento en Ajustes › Health Connect.",
+      "waitingMessage_one": "Todas las actividades se han eliminado de este dispositivo. Health Connect tiene {{count}} eliminación en espera. Vuelve a conectar en Ajustes › Health Connect para reanudarla.",
+      "waitingMessage_other": "Todas las actividades se han eliminado de este dispositivo. Health Connect tiene {{count}} eliminaciones en espera. Vuelve a conectar en Ajustes › Health Connect para reanudarlas.",
+      "waitingMessage_many": "Todas las actividades se han eliminado de este dispositivo. Health Connect tiene {{count}} eliminaciones en espera. Vuelve a conectar en Ajustes › Health Connect para reanudarlas.",
+      "couldNotDelete": "No se pudo eliminar"
+    },
+    "activityDetails": {
+      "intro": "Elige qué quieres registrar. Puedes cambiarlo en cualquier momento.",
+      "sectionLabel": "DETALLES DEL SEGUIMIENTO",
+      "defaultLabel": "Predeterminado",
+      "defaultLabelPartnered": "Predeterminado (en pareja)",
+      "caption": "Los valores que ya has registrado se muestran siempre, aunque estén desactivados. La protección también se muestra siempre en las actividades en pareja. Si estableces un valor predeterminado, se rellena automáticamente al usar el registro rápido (el valor predeterminado de la protección solo se aplica a las actividades en pareja). Un valor rellenado a partir de un predeterminado se trata igual que uno que hayas introducido tú, también en las estadísticas.",
+      "captionHealthConnect": "Esto también se aplica a la sincronización con Health Connect."
+    },
+    "healthConnect": {
+      "status": {
+        "connected": "Conectado",
+        "notConnected": "No conectado",
+        "unavailable": "Health Connect no está instalado",
+        "permissionRevoked": "Se necesita permiso"
+      },
+      "retryBlocked": {
+        "notConnected": "Activa Sincronizar con Health Connect para reintentarlos.",
+        "unavailable": "Health Connect no está instalado. Instálalo para reintentarlos.",
+        "permissionRevoked": "Se necesita el permiso de Health Connect para reintentarlos."
+      },
+      "job": {
+        "retryNow": "Reintentar ahora",
+        "syncing": "Sincronizando…",
+        "internalError": {
+          "status": "Error de sincronización",
+          "discardLabel": "Descartar este error"
+        },
+        "delete": {
+          "status": "Eliminación no aplicada",
+          "discardLabel": "Dejar de reintentar",
+          "discardConfirmTitle": "¿Dejar de reintentar esta eliminación?",
+          "discardConfirmMessage": "Es posible que este registro permanezca en Health Connect."
+        },
+        "notSynced": {
+          "status": "No sincronizado con Health Connect",
+          "discardLabel": "No sincronizar",
+          "discardConfirmTitle": "¿No sincronizar este registro?",
+          "discardConfirmMessage": "Solo + Us y Health Connect dejarán de coincidir."
+        }
+      },
+      "stillInProgressTitle": "Aún en curso",
+      "stillInProgressMessage": "Inténtalo de nuevo cuando termine.",
+      "couldNotRetry": "No se pudo reintentar",
+      "couldNotComplete": "No se pudo completar",
+      "notInstalledTitle": "Health Connect no está instalado",
+      "notInstalledMessage": "Instala Health Connect para sincronizar tus registros.",
+      "permissionNeededTitle": "Se necesita permiso",
+      "permissionNeededMessage": "Solo + Us necesita permiso para escribir en Health Connect.",
+      "couldNotConnect": "No se pudo conectar",
+      "couldNotDisconnect": "No se pudo desconectar",
+      "unsyncedDeletionsTitle_one": "Health Connect tiene {{count}} eliminación sin sincronizar",
+      "unsyncedDeletionsTitle_other": "Health Connect tiene {{count}} eliminaciones sin sincronizar",
+      "unsyncedDeletionsTitle_many": "Health Connect tiene {{count}} eliminaciones sin sincronizar",
+      "unsyncedDeletionsMessage": "Si te desconectas, estos registros permanecerán en Health Connect. Al volver a conectar podrás reanudar las eliminaciones pendientes.",
+      "handleFirst": "Resolver primero",
+      "disconnectAnyway": "Desconectar de todos modos",
+      "nothingToSyncTitle": "Nada que sincronizar",
+      "nothingToSyncMessage": "Todas las actividades ya se están sincronizando o se excluyeron de la sincronización a propósito.",
+      "syncQueuedTitle": "Sincronización en cola",
+      "syncQueuedMessage_one": "{{count}} actividad en cola para sincronizar. Consulta el progreso más abajo.",
+      "syncQueuedMessage_other": "{{count}} actividades en cola para sincronizar. Consulta el progreso más abajo.",
+      "syncQueuedMessage_many": "{{count}} actividades en cola para sincronizar. Consulta el progreso más abajo.",
+      "couldNotQueueSync": "No se pudo poner en cola la sincronización",
+      "couldNotCheckSyncStatus": "No se pudo comprobar el estado de la sincronización",
+      "resyncConfirmTitle_one": "¿Sincronizar {{count}} actividad con Health Connect?",
+      "resyncConfirmTitle_other": "¿Sincronizar {{count}} actividades con Health Connect?",
+      "resyncConfirmTitle_many": "¿Sincronizar {{count}} actividades con Health Connect?",
+      "resyncConfirmMessage": "Se volverá a enviar todo lo que no se esté sincronizando ya, y se reemplazará en Health Connect lo que ya exista allí.",
+      "sync": "Sincronizar",
+      "syncToggleSectionLabel": "SINCRONIZAR CON HEALTH CONNECT",
+      "syncToggleLabel": "Sincronizar con Health Connect",
+      "connecting": "Conectando…",
+      "disconnecting": "Desconectando… puede tardar un momento si hay una sincronización en curso.",
+      "aboutSectionLabel": "ACERCA DE LA SINCRONIZACIÓN",
+      "aboutWhatIsSynced": "Health Connect solo guarda la fecha y la hora que registraste, y si se usó protección.",
+      "aboutWhatStaysLocal": "A solas/En pareja, Orgasmo, Estado de ánimo y Notas se quedan solo en Solo + Us.",
+      "aboutAutomatic": "Los registros nuevos, editados y eliminados se reflejan automáticamente en Health Connect.",
+      "enableConsentTitle": "¿Activar la sincronización con Health Connect?",
+      "enableConsentMessage": "Solo + Us guardará en Health Connect la fecha, la hora y si se usó protección de cada registro, como entradas de actividad sexual. A partir de ahora, los registros nuevos, editados y eliminados se reflejarán allí automáticamente.\n\nOtras apps pueden leer estas entradas si les das permiso en Health Connect. Solo + Us nunca lee nada de Health Connect.\n\nPuedes desactivarlo en cualquier momento. Las entradas que ya estén en Health Connect permanecen allí hasta que las elimines en Health Connect.",
+      "enableConsentTurnOn": "Activar",
+      "offerExistingTitle": "¿Enviar también tus registros anteriores?",
+      "offerExistingMessage_one": "Ahora puedes enviar a Health Connect {{count}} registro que hiciste antes. Los registros nuevos se sincronizan automáticamente en cualquier caso.\n\nLos registros que ya estén en Health Connect se reemplazan. También puedes hacerlo más tarde en Ajustes › Health Connect.",
+      "offerExistingMessage_other": "Ahora puedes enviar a Health Connect {{count}} registros que hiciste antes. Los registros nuevos se sincronizan automáticamente en cualquier caso.\n\nLos registros que ya estén en Health Connect se reemplazan. También puedes hacerlo más tarde en Ajustes › Health Connect.",
+      "offerExistingMessage_many": "Ahora puedes enviar a Health Connect {{count}} registros que hiciste antes. Los registros nuevos se sincronizan automáticamente en cualquier caso.\n\nLos registros que ya estén en Health Connect se reemplazan. También puedes hacerlo más tarde en Ajustes › Health Connect.",
+      "offerExistingLater": "Ahora no",
+      "offerExistingSend": "Enviar ahora",
+      "lastSynced": "Última sincronización",
+      "never": "Nunca",
+      "resyncSectionLabel": "VOLVER A SINCRONIZAR",
+      "resyncExplanation": "Los registros hechos antes de activar la sincronización no se envían automáticamente. Puedes enviarlos ahora. También puedes reenviarlo todo si algunos registros nunca se enviaron o se eliminaron en Health Connect sin que Solo + Us lo supiera, por ejemplo tras restaurar una copia de seguridad.",
+      "resyncNeedsSyncOn": "Primero activa Sincronizar con Health Connect.",
+      "resyncButton": "Sincronizar todo con Health Connect",
+      "queuing": "Poniendo en cola…",
+      "unsyncedChangesSectionLabel": "CAMBIOS SIN SINCRONIZAR",
+      "unsyncedChangesSectionLabelWithCount": "CAMBIOS SIN SINCRONIZAR  {{count}}",
+      "everythingSynced": "Todo está sincronizado."
+    },
+    "hideAppPreview": {
+      "alwaysOn": "SIEMPRE ACTIVO",
+      "hideAppPreview": "Ocultar vista previa de la app",
+      "checking": "Comprobando",
+      "enabled": "Activado",
+      "couldNotEnable": "No se pudo activar",
+      "alwaysHidesCaption": "Solo + Us siempre oculta tus registros en el selector de apps; no se puede desactivar.",
+      "androidLegacySideEffect": " En esta versión de Android, esto también bloquea las capturas y las grabaciones de pantalla como efecto secundario.",
+      "couldNotEnableWithReason": "No se pudo activar: {{reason}}.",
+      "whatThisDoes": "QUÉ HACE",
+      "androidExplanation": "En Android 13 y posteriores, la vista previa de aplicaciones recientes se sustituye por una pantalla en blanco, y las capturas y grabaciones de pantalla están permitidas salvo que actives Bloquear capturas de pantalla. En Android 12 y anteriores, ocultar la vista previa de aplicaciones recientes exige bloquear también las capturas y grabaciones de pantalla, por lo que ahí no se puede desactivar Bloquear capturas de pantalla.",
+      "iosExplanation": "En iOS, la vista previa del selector de apps aparece difuminada. Las capturas y grabaciones de pantalla están permitidas salvo que actives Bloquear capturas de pantalla."
+    }
+  },
+  "navigation": {
+    "notFound": "No encontrado",
+    "activity": "Actividad",
+    "settings": "Ajustes",
+    "appLock": "Bloqueo de la app",
+    "hideAppPreview": "Ocultar vista previa",
+    "blockScreenshots": "Bloquear capturas de pantalla",
+    "healthConnect": "Health Connect",
+    "data": "Datos",
+    "deleteData": "Eliminar datos",
+    "activityDetails": "Detalles de la actividad",
+    "appearance": "Apariencia",
+    "language": "Idioma",
+    "firstDayOfWeek": "Primer día de la semana",
+    "timeFormat": "Formato de hora",
+    "about": "Acerca de Solo + Us",
+    "tabs": {
+      "today": "Hoy",
+      "calendar": "Calendario",
+      "insights": "Resumen"
+    }
+  },
+  "notFound": {
+    "title": "Esta pantalla no existe.",
+    "goToToday": "Ir a Hoy"
+  },
+  "relativeDate": {
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "daysAgo_one": "hace {{count}} día",
+    "daysAgo_other": "hace {{count}} días",
+    "daysAgo_many": "hace {{count}} días"
+  },
+  "calendar": {
+    "monthLabel": "{{month}} {{year}}",
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "loadError": "No se pudo cargar tu calendario. Si sales de esta pestaña y la vuelves a abrir, se intentará de nuevo.",
+    "addForDay": "Añadir una actividad a este día",
+    "addForDayA11y": "Añadir una actividad el {{date}}",
+    "dayCellA11y": {
+      "noActivities": "{{date}}, sin actividades",
+      "withActivities": "{{date}}, {{parts}}",
+      "countPart_one": "{{label}}: {{count}}",
+      "countPart_other": "{{label}}: {{count}}",
+      "countPart_many": "{{label}}: {{count}}"
+    },
+    "activityRowA11y": "Actividad ({{context}}), {{time}}"
+  },
+  "statistics": {
+    "minutes_one": "{{value}} minutos",
+    "minutes_other": "{{value}} minutos",
+    "minutes_many": "{{value}} minutos",
+    "hours_one": "{{value}} horas",
+    "hours_other": "{{value}} horas",
+    "hours_many": "{{value}} horas",
+    "days_one": "{{value}} días",
+    "days_other": "{{value}} días",
+    "days_many": "{{value}} días"
+  },
+  "activityDetailsFields": {
+    "orgasm": "Orgasmo",
+    "ejaculation": "Eyaculación",
+    "protection": "Protección",
+    "duration": "Duración",
+    "mood": "Estado de ánimo antes / después",
+    "note": "Notas"
+  },
+  "activityContext": {
+    "solo": {
+      "label": "A solas",
+      "caption": "Actividad personal"
+    },
+    "partnered": {
+      "label": "En pareja",
+      "caption": "Con alguien"
+    }
+  },
+  "lockScreen": {
+    "lockoutError": "Demasiados intentos. Inténtalo más tarde o usa el código de tu dispositivo.",
+    "genericError": "Falló la autenticación. Toca para intentarlo de nuevo.",
+    "unlockWithDevice": "Desbloquear con la\nautenticación del dispositivo",
+    "unlockA11y": "Desbloquear con la autenticación del dispositivo"
+  },
+  "errors": {
+    "screenMask": {
+      "blurFailed": "no se pudo difuminar la vista previa del selector de apps",
+      "hidePreviewFailed": "no se pudo ocultar la vista previa de aplicaciones recientes",
+      "supportCheckFailed": "no se pudo comprobar la compatibilidad en este dispositivo",
+      "notAvailable": "no disponible en este dispositivo"
+    }
+  },
+  "today": {
+    "dateHeader": "{{weekdayFull}}, {{day}} de {{month}}",
+    "thisMonth": "ESTE MES",
+    "activities_one": "actividad",
+    "activities_other": "actividades",
+    "activities_many": "actividades",
+    "lastActivity": "ÚLTIMA ACTIVIDAD",
+    "recent": "RECIENTES",
+    "backupReminder": {
+      "title": "Antes de cambiar de teléfono, exporta",
+      "body": "Tus registros no se transfieren automáticamente a un teléfono nuevo. Exporta una copia de seguridad JSON antes de cambiar e impórtala en el teléfono nuevo.",
+      "openExport": "Abrir exportación",
+      "dismiss": "Cerrar"
+    },
+    "recordActivityA11y": "Registrar actividad"
+  },
+  "components": {
+    "activityRow": {
+      "a11yLabel": "Actividad ({{context}}), {{date}}"
+    }
+  },
+  "undoSnackbar": {
+    "recorded": "✓ Actividad registrada ({{context}})",
+    "undo": "Deshacer",
+    "undoFailedTitle": "No se pudo deshacer",
+    "undoFailedMessage": "El registro no se eliminó. Intenta eliminarlo desde su página de detalles."
+  },
+  "appLock": {
+    "turnedOffTitle": "Bloqueo de la app desactivado",
+    "turnedOffMessage": "Este dispositivo ya no tiene configurado un código, una huella dactilar ni el desbloqueo facial, así que se desactivó el bloqueo de la app para que puedas seguir accediendo a tus registros.",
+    "unlockPromptReason": "Desbloquear Solo + Us"
+  },
+  "emptyState": {
+    "title": "Aún no hay actividades registradas.",
+    "subtitle": "Tu historial empieza con tu primera entrada."
+  },
+  "insights": {
+    "allTime": "Desde el principio",
+    "loadError": "No se pudo cargar tu resumen. Si sales de esta pestaña y la vuelves a abrir, se intentará de nuevo.",
+    "totalActivities": "TOTAL DE ACTIVIDADES",
+    "yourPatterns": "TUS PATRONES",
+    "averageInterval": "Intervalo medio"
+  },
+  "record": {
+    "title": "Añadir actividad",
+    "close": "Cerrar",
+    "prompt": "¿Cómo quieres registrarlo?",
+    "useNowInstead": "Usar la hora actual",
+    "useNowInsteadA11y": "Usar la hora actual en su lugar",
+    "couldNotRecord": "No se pudo registrar",
+    "futureTitle": "¿Registrar una hora futura?",
+    "futureMessage": "La hora que elegiste ({{datetime}}) todavía no ha llegado. ¿Registrarla igualmente?",
+    "futureConfirm": "Registrar"
+  },
+  "activityDetail": {
+    "notRecorded": "Sin registrar",
+    "yes": "Sí",
+    "no": "No",
+    "dateTimeLabel": "FECHA Y HORA",
+    "dateTimeHint": "Abre un selector de fecha y hora para cambiar cuándo ocurrió",
+    "durationLabel": "Duración (minutos)",
+    "durationRoundedCaption": "Registrada como {{seconds}} segundos, aquí se muestra como {{minutes}} min. Si editas este campo, se reemplazará por un número entero de minutos.",
+    "moodBefore": "Estado de ánimo antes",
+    "moodAfter": "Estado de ánimo después",
+    "notePlaceholder": "Añade una nota",
+    "addMoreDetails": "+ Añadir más detalles",
+    "deleteActivity": "Eliminar actividad",
+    "invalidDurationTitle": "Duración no válida",
+    "invalidDurationMessage": "Introduce la duración en minutos o déjala en blanco.",
+    "couldNotSaveMessage": "No se guardaron tus cambios. Inténtalo de nuevo.",
+    "deleteConfirmTitle": "¿Eliminar esta actividad?",
+    "deleteConfirmMessage": "Se quitará el registro de esta app.",
+    "deleteConfirmMessageHealthConnect": "Se quitará el registro de esta app. Si la sincronización con Health Connect está activada, también se quitará de Health Connect.",
+    "couldNotDelete": "No se pudo eliminar"
+  },
+  "addMoreDetailsSheet": {
+    "dismiss": "Cerrar",
+    "title": "Añadir más detalles"
+  },
+  "dateTimePickerSheet": {
+    "dismiss": "Cerrar el selector de fecha"
+  },
+  "dateTimeSelector": {
+    "year": "Año",
+    "month": "Mes",
+    "day": "Día",
+    "hour": "Hora",
+    "minute": "Min",
+    "hour12": "{{hour}} {{period}}",
+    "increase": "Aumentar {{field}}",
+    "decrease": "Disminuir {{field}}",
+    "listHint": "Abre una lista para elegir",
+    "closeList": "Cerrar la lista"
+  },
+  "migrationRestoredBanner": {
+    "message": "No se pudo aplicar una actualización reciente de Solo + Us. Tus registros existentes están a salvo, pero la app usa una versión anterior del formato de datos hasta que se solucione."
+  },
+  "loadErrorOverlay": {
+    "message": "Solo + Us no pudo comprobar los ajustes del bloqueo de la app.",
+    "tryAgain": "Reintentar"
+  },
+  "databaseContext": {
+    "couldNotOpenHeadline": "Solo + Us no pudo abrir su base de datos en este dispositivo.",
+    "migrationRestoreFailedHeadline": "Solo + Us no pudo actualizar su base de datos ni deshacer el intento.",
+    "schemaTooNewDetail": "Esta base de datos la creó una versión más reciente de Solo + Us (v{{current}}; esta app admite hasta v{{max}}). Actualiza la app para continuar.",
+    "migrationRestoreFailedDetail": "La migración falló y tampoco se pudo restaurar la versión anterior. Ponte en contacto con el soporte.",
+    "unknownErrorDetail": "Algo salió mal al abrir la base de datos. Inténtalo de nuevo."
+  },
+  "recoveryScreen": {
+    "headline": "Solo + Us no pudo desbloquear los registros de este dispositivo.",
+    "body": "Esto puede ocurrir al cambiar de dispositivo o restaurar una copia de seguridad: es posible que se haya perdido la clave de cifrado.",
+    "working": "Procesando…",
+    "restoreFromBackup": "Restaurar desde una copia de seguridad",
+    "deleteAndStartOver": "Eliminar y empezar de cero",
+    "confirmDeleteBody": "Esto elimina de forma permanente los registros de este dispositivo. No se puede deshacer.",
+    "restoredTitle": "Restaurado",
+    "restoredMessage_one": "Se restauró {{count}} actividad desde la copia de seguridad.",
+    "restoredMessage_other": "Se restauraron {{count}} actividades desde la copia de seguridad.",
+    "restoredMessage_many": "Se restauraron {{count}} actividades desde la copia de seguridad.",
+    "couldNotRestoreBackup": "No se pudo restaurar la copia de seguridad",
+    "couldNotDelete": "No se pudo eliminar",
+    "verificationFailed": "No se pudieron verificar los datos restaurados. Inténtalo de nuevo.",
+    "somethingWentWrong": "Algo salió mal al trabajar con este archivo. Inténtalo de nuevo."
+  },
+  "onboarding": {
+    "privacy": {
+      "tagline": "Tu vida íntima, a lo largo del tiempo.",
+      "belongsLine": "Tu vida íntima te pertenece.",
+      "points": {
+        "storedOnDevice": "Guardado en este dispositivo",
+        "noAccount": "No se necesita cuenta",
+        "noAdvertising": "Sin uso publicitario",
+        "healthOptional": "La conexión con Health Connect es opcional"
+      },
+      "continue": "Continuar",
+      "somethingWentWrong": "Algo salió mal",
+      "protectEntriesTitle": "¿Proteger tus entradas?",
+      "protectEntriesMessage": "Puedes activar el bloqueo de la app en Ajustes para exigir la autenticación del dispositivo antes de abrir la app.",
+      "notNow": "Ahora no",
+      "goToSettings": "Ir a Ajustes"
+    }
+  }
+}
