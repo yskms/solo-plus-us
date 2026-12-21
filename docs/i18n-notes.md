@@ -11,6 +11,7 @@
 日本語 + 英語対応（`i18next`/`react-i18next`）を実装済み（設計判断記録 D-53、
 D-48 のスコープ外指定を撤回）。翻訳リソースは `locales/en.json`/`locales/ja.json`。
 2026-12-17 にロシア語・ヒンディー語を足した（`locales/ru.json`/`hi.json`、設計判断記録 D-59。下の「ロシア語・ヒンディー語の追加」）。
+2026-12-22 にスペイン語・フランス語・ドイツ語を足した（`locales/es.json`/`fr.json`/`de.json`、D-60。下の「スペイン語・フランス語・ドイツ語の追加」）。
 
 - **`lib/` 配下の関数は `i18next` singleton を直接 import せず、呼び出し元
   （コンポーネントの `useTranslation()`）から `TFunction` を引数で渡す**
@@ -30,7 +31,7 @@ D-48 のスコープ外指定を撤回）。翻訳リソースは `locales/en.js
   （新しいキーを大量に追加した後は、このコマンドを一度走らせて確認する。
   CI には組み込んでいない——手動実行が前提）。
 - 複数形は i18next の `count` + `_one`/`_other` 接尾辞（CLDR plural rules）に
-  委ねている。**ru は `_one`/`_few`/`_many`/`_other` の4つ、hi は en と同じ `_one`/`_other`**
+  委ねている。**ru は `_one`/`_few`/`_many`/`_other` の4つ、hi・de は en と同じ `_one`/`_other`、es・fr は `_one`/`_many`/`_other`**
   （`npm run check-i18n` が、言語ごとに必要なカテゴリを `Intl.PluralRules` から取って検査する）。
   日本語は常に "other" カテゴリのみだが、`locales/ja.json` 側も
   **`_other` 接尾辞を省略せず付けている**（`statistics.days_other` 等。21キー
@@ -118,3 +119,53 @@ ru・hi で決めたこと（コードを読んでも分からないもの）:
 Android の「アプリごとの言語」（Android 13 以降の設定）に、このアプリは出ない（en・ja のときから）。`app.json` の `expo-localization` が `supportedLocales.ios` だけで、`supportedLocales.android`（`localeConfig` を生成する）が無いため。アプリ自身の「言語」の設定（Settings › Language）で選べるので、機能の欠落ではない。足すなら、en・ja・ru・hi を `android` にも書く。Manifest の変更になるので、足すかどうかは別に決める（この版では足していない）。
 
 `Intl.PluralRules` は、iOS の Hermes にも無い（`ios/Pods/hermes-engine` の `hermesvm` に `PluralRules` の文字列が無い。Collator・NumberFormat・DateTimeFormat はある）。`lib/i18n/index.ts` に以前あった「iOS は JSC で、標準で対応している」というコメントは誤りだったので直した。ポリフィルは、実行時の判定で iOS でも読み込まれる（iOS の Release で ru の複数形が正しく出ることとも合う）。
+
+---
+
+## スペイン語・フランス語・ドイツ語の追加（D-60、2026-12-22。`feat/i18n-es-fr-de`、main には未マージ）
+
+アプリの画面を es・fr・de に対応した。言語を足すときに触る場所は、上の ru・hi の手順（1〜6）と同じ。
+`common.monthsFullGenitive` は、es・fr では小文字の月名（Today の見出しなど、日付の中）、`monthsFull` は大文字始まり（カレンダーの見出し）。ru の属格とは理由が違い、大文字と小文字だけの違い。**2つの配列を1つにまとめない**。de は月名が常に大文字始まりで、2つは同じ中身。
+
+**翻訳は Claude が書いた機械翻訳で、母語話者の確認をしていない**（ru・hi と同じ）。
+
+決めたこと（コードを読んでも分からないもの）:
+
+- **呼びかけ:** es は「tú」、fr は「vous」、de は「du」。fr だけ丁寧形にしたのは、親密な内容を扱うアプリで、フランス語の「tu」は距離が近すぎると受け取られうるため。de は、ヘルス系アプリで一般的な「du」
+- **Solo / Partnered のラベル:** es は「A solas」「En pareja」（「Solo」は男性形になるので避けた）、fr は「Solo」「À deux」、de は「Solo」「Zu zweit」。掲載文でボタン名を引用するときは、ここの表記に合わせる
+- **タブ「Insights」:** es「Resumen」、fr「Résumé」、de「Übersicht」（ja「サマリー」、ru「Сводка」、hi「सारांश」と同じ「まとめ」の意味）
+- **「Settings」:** es「Ajustes」、fr「Paramètres」、de「Einstellungen」。「Settings › Health Connect」の道案内の文は、この語に揃えてある。**設定のスイッチ名「Health Connect」は英語表記のまま**（多言語は英語を基本にする方針。上の ru・hi と同じ）
+- **曜日の見出しは2字**（es「Do Lu Ma Mi Ju Vi Sá」、fr「Di Lu Ma Me Je Ve Sa」、de「So Mo Di Mi Do Fr Sa」）。1字だと M（es：martes と miércoles）、fr の M（mardi と mercredi）、de の S・D・M が重なる。キー名は `weekdayInitials` のまま
+- **月の略称:** es「ene … dic」、fr「janv. févr. mars … déc.」、de「Jan … Dez」（ドット無し。`calendarDate` が「17. Dez 2026」で、ドットが2つ並ばないように）
+- **日付の形:** es「17 dic 2026」・Today の見出し「Jueves, 17 de diciembre」、fr「17 déc. 2026」・「Jeudi 17 décembre」（コンマ無し）、de「17. Dez 2026」・「Donnerstag, 17. Dezember」
+- **am/pm:** es「a. m.」「p. m.」、fr・de は「AM」「PM」（fr・de は24時間表示が普通で、12時間表示を選んだ人だけに出る）
+- **`statistics.*`（平均間隔）:** 値は常に小数1桁（「1.0」）で出る。**es・de は `_one` も複数形の単位**（「1.0 días」「1.0 Tage」。小数は複数形）。**fr は、0〜1.99 を単数にする言語の規則のまま**（「1.5 jour」「0.0 minute」「2.0 jours」）。ru の `statistics.*` の判断と同じ考え方
+- **es の `statistics.*` の `_one` を複数形の単位にしたもう1つの理由:** Hermes 用のポリフィル（`@formatjs/intl-pluralrules` の es の locale-data）は、小数の 1.5 を `one` と判定する（ネイティブの `Intl.PluralRules` は `other`）。`_one` が `_other` と同じ文なら、どちらに判定されても表示は同じになる。整数の count（relativeDate など）は、ポリフィルとネイティブで一致する（Node でポリフィルを強制して、0・1・2・5・21・100万を es・fr・de で比べた）
+- **複数形の `_many`:** es・fr は CLDR で `one`/`many`/`other`。`many` は100万単位の形（`1000000`）で、通常の使い方では出ないが、`check-i18n` と、Hermes のポリフィルの locale-data が要求する。**`_many` は `_other` と同じ文を置いてある**
+- **fr の組版:** `?`・`!`・`;` の前は U+202F（幅の狭い no-break space）、`:` と « » の内側は U+00A0。**エディタや整形で普通のスペースに直さない**（折り返しで記号だけが次の行の頭に落ちる）。`lib/__tests__/i18nEsFrDe.test.ts` が、2か所を見張る
+- 文字列の中に、長い横棒（emダッシュ）は使わない（プロジェクトの文面の規則）。コロンや読点、文の分割で言い換えた
+- **Health Connect の許可画面の説明文（`plugins/withHealthConnectPermissionsRationale.js`）は、es・fr・de に広げていない**（ru・hi と同じ理由）
+- Export の JSON は `preferences.language` に `es`・`fr`・`de` が入りうる。**この版より前のアプリで読み込むと、その1項目は捨てられる**（読み込み自体は失敗しない）
+
+出すときに直すもの:
+
+- Play・App Store の掲載文の末尾「Available in English, Japanese, Russian and Hindi.」に当たる文（`docs/store-listing.md`・`docs/app-store-listing.md`・`public/ios/index.html`）。**es・fr・de の画面を入れたアプリが公開されてから**直す（公開版は、まだ en・ja・ru・hi）
+- es・fr・de の掲載（名前・簡単な説明・詳しい説明・スクリーンショット・フィーチャーグラフィック）は、まだ無い。文面の判断は `docs/store-listing-i18n.md`
+
+確認の記録（2026-12-22）:
+
+確認したこと:
+
+- `npm run check-i18n`（7言語、欠け・余り・`{{変数}}`・配列の長さ・複数形のカテゴリ）、`tsc --noEmit`、`jest` 全体（38スイート、551件）が通る
+- **iOS Simulator（iPhone 18 Pro、Release ビルド）** で、設定画面から es・fr・de に切り替え、Settings、Data、About、Today、Calendar、Insights、Add Activity を見た。3言語とも、はみ出し・欠けは無かった。es の12時間表示（「a. m.」「p. m.」）の、時の一覧も見た
+- **iOS Simulator（iPhone SE 第3世代、375 x 667 pt。iPhone 8 と同じ画面の大きさ）** に新規インストールし、端末の言語を de にして、「システムに従う」のまま確認した。初回起動から、オンボーディング・確認ダイアログ・Today がドイツ語で出た。de・es・fr の Add Activity（12時間表示）で、日時の5列と見出しに、はみ出し・欠けは無い。**es の「12 a. m.」は、時のセルに収めるために文字がわずかに縮む**（折り返しや欠けは無い）
+- iOS のビルドの `CFBundleLocalizations` に es・fr・de が入る
+- 複数形: iOS の Release ビルド（Hermes）で、es「hace 5 días」、de「vor 5 Tagen」が正しく出る（ポリフィルが es・fr・de の locale-data で動いている）
+
+確認していないこと（出す前に判断する）:
+
+- **es・fr・de の訳は機械翻訳で、母語話者の確認をしていない**
+- **Android（エミュレータ、実機、R8 入りの release ビルド）で、何も確認していない。** 共有 JS と翻訳だけの変更だが、Android で、端末の言語が es・fr・de のとき「システムに従う」で正しく解決されるか、count=1 の複数形（「1 actividad」「1 activité」「1 Aktivität」）は、未確認
+- iOS の実機（iPhone 8）、Android の実機（Pixel 11・Pixel 3）での確認
+- count=1 の複数形の、実機（Simulator を含む）での目視（`today.activities` が 1 件のとき）。ポリフィル単体では、1 が `one` になることを確認した
+- Settings の Activity Details、Delete Data、Activity Detail（編集）、App Lock の各画面（長い文の画面）。文面は、`{{変数}}` の一致までは `check-i18n` で見ている

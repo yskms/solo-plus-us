@@ -247,15 +247,15 @@ HTML コメントはそのまま配信されて誰でもソースで読めるの
 
 ### 多言語対応（i18n）——`lib/` は `t` を引数で受け取る、`t()` のキーに厳密な型は付けていない
 
-日本語・英語・ロシア語・ヒンディー語（`i18next`/`react-i18next`、D-53。ru・hi は 2026-12-17 に追加、D-59）。リソースは `locales/{en,ja,ru,hi}.json`。
+日本語・英語・ロシア語・ヒンディー語・スペイン語・フランス語・ドイツ語（`i18next`/`react-i18next`、D-53。ru・hi は 2026-12-17 に追加、D-59。es・fr・de は 2026-12-22 に追加、D-60）。リソースは `locales/{en,ja,ru,hi,es,fr,de}.json`。
 
 - **`lib/` 配下の関数は `i18next` を直接 import せず、呼び出し元の `useTranslation()` から `TFunction` を引数で渡す**（新しい関数も踏襲する）
 - **`t()` のキーに厳密な型は付けていない**（試して撤回済み）。typo はコンパイルを通るので、`npm run check-i18n`（手動実行）で確認する
-- 複数形は `count` + `_one`/`_other`。`en.json` は両方が必要。**ru は `_one`/`_few`/`_many`/`_other` の4つ、hi は `_one`/`_other`**（`check-i18n` が言語ごとに検査する）。`ja.json` は `_other` 付きが規約（接尾辞なしでも解決できるので必須ではない）
+- 複数形は `count` + `_one`/`_other`。`en.json` は両方が必要。**ru は `_one`/`_few`/`_many`/`_other` の4つ、hi・de は `_one`/`_other`、es・fr は `_one`/`_many`/`_other`**（es・fr の `_many` は100万単位の形で、文は `_other` と同じ。`check-i18n` が言語ごとに検査する）。`ja.json` は `_other` 付きが規約（接尾辞なしでも解決できるので必須ではない）
 - **Hermes には `Intl.PluralRules` が無い。** `lib/i18n/index.ts` がポリフィルを実行時ガード付き `require` で読み込んでいる（静的 `import` にしない）。**複数形キーを足したら、実機で count=1 のケースを目視確認する**（`tsc`/`jest` では検出できない）
 - **言語を足すときは、`locales/` だけでなく、Hermes 用の複数形ポリフィルの `locale-data`、`preferences.language` の型と `importValidation.ts`、言語の選択肢、`app.json` の `locales`・`supportedLocales` も要る**（欠けると、その言語だけ静かに英語へ戻る、または設定が捨てられる。一覧: `docs/i18n-notes.md`）
-- **ru・hi は機械翻訳で、母語話者の確認をしていない。** ru の月は、日付の中は属格（`common.monthsFullGenitive`）、カレンダーの見出しは主格（`monthsFull`）。**この2つの配列を1つにまとめない**
-- **Health Connect の許可画面の説明文（`plugins/withHealthConnectPermissionsRationale.js`）は en・ja のまま。ru・hi へ広げない**（Play のプライバシーポリシー、en・ja のみ、と同一でなければならない）
+- **ru・hi・es・fr・de は機械翻訳で、母語話者の確認をしていない。** **`locales/fr.json` の `?`・`!`・`;` の前は幅の狭い no-break space（U+202F）、`:` と « » の内側は no-break space（U+00A0）。通常のスペースに直さない**（折り返しで記号だけが次の行の頭に落ちるのを防ぐため）。ru の月は、日付の中は属格（`common.monthsFullGenitive`）、カレンダーの見出しは主格（`monthsFull`）。**この2つの配列を1つにまとめない**
+- **Health Connect の許可画面の説明文（`plugins/withHealthConnectPermissionsRationale.js`）は en・ja のまま。ru・hi・es・fr・de へ広げない**（Play のプライバシーポリシー、en・ja のみ、と同一でなければならない）
 - `services/importValidation.ts` の検証メッセージ（約25種類）は意図的に未翻訳
 - **多言語は英語を基本にする。日本語の「Health Connect」を、カタカナ「ヘルスコネクト」に統一する計画は、2026-12-18 にユーザーが取りやめた。** アプリの画面・権限画面の説明・プライバシーポリシーの日本語は、英語表記の「Health Connect」のまま（ru・hi も同じ）。2026-11-13 にカタカナ化した Play の日本語の掲載文は、そのままにする。**統一の提案をしない。直そうとしない。** 理由と、どこがどちらの表記か: `docs/health-connect-release.md`「日本語の Health Connect の表記」
 
