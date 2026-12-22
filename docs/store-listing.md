@@ -22,8 +22,8 @@ Play Consoleへ貼る順に並べてある。各ブロックの中身だけを�
 
 ## 1. リリースノート（1.0.9、versionCode 15）
 
-リリースの作成画面の「リリースノート」欄。言語タグ付きの形のまま1回に貼る（9タグ。**es は、掲載を入れる es-419・es-ES・es-US の3つに、同じ文を入れる**）。タグの中の字数（各言語の上限は500）: en 161字・ja 70字・ru 267字・hi 157字・es 275字・fr 327字・de 333字。リリース名は `15 (1.0.9)`。
-ru・es・fr・de の2行目は、平均間隔の小数点が「,」になったこと（`common.decimalSeparator`）。en・ja・hi は表示が変わらないので、書かない。es・fr・de の文は機械翻訳で、母語話者の確認をしていない。
+リリースの作成画面の「リリースノート」欄。言語タグ付きの形のまま1回に貼る（9タグ。**es は、掲載を入れる es-419・es-ES・es-US の3つに、同じ文を入れる**）。タグの中の字数（各言語の上限は500）: en 161字・ja 70字・ru 172字・hi 157字・es 182字・fr 225字・de 222字。リリース名は `15 (1.0.9)`。
+全言語、1行（言語の追加）だけ。ru・es・fr・de の平均間隔の小数点が「,」になった変更（`common.decimalSeparator`）は、細かい変更なので書かない（2026-12-22、ユーザーの判断）。es・fr・de の文は機械翻訳で、母語話者の確認をしていない。
 
 ```text
 <en-US>
@@ -34,30 +34,24 @@ ru・es・fr・de の2行目は、平均間隔の小数点が「,」になった
 </ja-JP>
 <ru-RU>
 - Добавлены испанский, французский и немецкий языки. Если на устройстве выбран один из них, приложение будет на нём. Язык также можно выбрать в разделе «Настройки» › «Язык»
-- Средний интервал на вкладке «Сводка» теперь пишется с десятичной запятой (например, 1,6 дня)
 </ru-RU>
 <hi-IN>
 - स्पेनिश, फ़्रेंच और जर्मन भाषा जोड़ी गई हैं। अगर आपके डिवाइस की भाषा इनमें से कोई है, तो ऐप उसी भाषा में दिखेगा। सेटिंग्स › भाषा से भी भाषा चुनी जा सकती है
 </hi-IN>
 <es-419>
 - Ahora la app está disponible en español, francés y alemán. Si tu dispositivo usa uno de estos idiomas, la app se mostrará en él. También puedes elegir el idioma en Ajustes › Idioma
-- El intervalo medio de la pestaña Resumen ahora usa la coma decimal (por ejemplo, 1,6 días)
 </es-419>
 <es-ES>
 - Ahora la app está disponible en español, francés y alemán. Si tu dispositivo usa uno de estos idiomas, la app se mostrará en él. También puedes elegir el idioma en Ajustes › Idioma
-- El intervalo medio de la pestaña Resumen ahora usa la coma decimal (por ejemplo, 1,6 días)
 </es-ES>
 <es-US>
 - Ahora la app está disponible en español, francés y alemán. Si tu dispositivo usa uno de estos idiomas, la app se mostrará en él. También puedes elegir el idioma en Ajustes › Idioma
-- El intervalo medio de la pestaña Resumen ahora usa la coma decimal (por ejemplo, 1,6 días)
 </es-US>
 <fr-FR>
 - L’app est désormais disponible en espagnol, en français et en allemand. Si votre appareil est réglé sur l’une de ces langues, l’app s’affichera dans cette langue. Vous pouvez aussi choisir la langue dans Paramètres › Langue
-- L’intervalle moyen de l’onglet Résumé utilise désormais la virgule décimale (par exemple, 1,6 jour)
 </fr-FR>
 <de-DE>
 - Die App ist jetzt auf Spanisch, Französisch und Deutsch verfügbar. Ist dein Gerät auf eine dieser Sprachen eingestellt, erscheint die App in dieser Sprache. Du kannst die Sprache auch unter Einstellungen › Sprache wählen
-- Der durchschnittliche Abstand in der Übersicht wird jetzt mit Dezimalkomma angezeigt (zum Beispiel 1,6 Tage)
 </de-DE>
 ```
 
