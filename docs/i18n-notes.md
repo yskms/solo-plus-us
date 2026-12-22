@@ -95,7 +95,7 @@ ru・hi で決めたこと（コードを読んでも分からないもの）:
 ロシア語・ヒンディー語を出すときに直すもの:
 
 - **Android 1.0.8 の送信（2026-12-18、ru・hi の掲載と同時）:** Play の掲載文の末尾「Available in English and Japanese.」、ja は「日本語と英語に対応しています。」（`docs/store-listing.md` は変更済み。Console への反映と提出は、済み。2026-12-19 のユーザーの報告）。ru・hi の掲載（文面は `store-listing.md` の 4・5、訳の判断は `store-listing-i18n.md`）を Console に入れる。リリースノートは4言語
-- **iOS に ru・hi を載せるとき（iOS の次の更新。1.0.7 は審査中で、ru・hi は入っていない）:** `docs/app-store-listing.md` と `public/ios/index.html` の「Available in English and Japanese.」。App Store の ru・hi のローカライズを足すかは未判断
+- **iOS に ru・hi を載せるとき（iOS の次の更新。1.0.7 は審査中で、ru・hi は入っていない）:** App Store の掲載文の末尾の「Available in English and Japanese.」は、2026-12-22 に削除すると決めた（`docs/app-store-listing.md` は反映済み）。`public/ios/index.html` のページ本文の同じ文は、未判断。App Store の ru・hi のローカライズを足すかも、未判断
 - `docs/store-listing.md` の v1.0.0 のリリースノートにある「English and Japanese」は、当時の記録なので直さない
 
 確認の記録（2026-12-17）:
@@ -149,7 +149,7 @@ Android の「アプリごとの言語」（Android 13 以降の設定）に、�
 
 出すときに直すもの:
 
-- Play・App Store の掲載文の末尾「Available in English, Japanese, Russian and Hindi.」に当たる文（`docs/store-listing.md`・`docs/app-store-listing.md`・`public/ios/index.html`）。**es・fr・de の画面を入れたアプリが公開されてから**直す（公開版は、まだ en・ja・ru・hi）
+- Play・App Store の掲載文の末尾の対応言語の1文（「Available in English, Japanese, Russian and Hindi.」など）は、**2026-12-22 に、全言語で削除すると決めた**（ユーザーの判断）。`docs/store-listing.md`・`docs/app-store-listing.md` の文面は削除済みで、Console と App Store Connect への反映は、次の送信で行う。`public/ios/index.html` のページ本文（「Available in English and Japanese.」「日本語と英語に対応しています。」）は、掲載文ではないので、まだ残している（消すかは未判断）
 - es・fr・de の掲載の文面（名前・簡単な説明・詳しい説明）は、下書きが `docs/store-listing.md` の 6〜8 にある（判断は `docs/store-listing-i18n.md`）。スクリーンショット（各4枚）とフィーチャーグラフィックは、2026-12-22 に作った（作り方: `docs/store-listing-i18n.md`）。掲載の追加（Console）は、まだしていない
 
 確認の記録（2026-12-22）:

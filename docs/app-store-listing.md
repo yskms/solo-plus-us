@@ -8,7 +8,7 @@ App Store Connect（ASC）へ貼る順に並べてある。各ブロックの中
 - 名前・サブタイトルは「アプリ情報」の欄で、編集できるバージョン（却下された 1.0.7 は編集できる）があるときだけ変えられる。それ以外は、バージョンのページの欄
 - **ASC の文面は、Play の文面（[store-listing.md](store-listing.md)）から独立している**（2026-10-31 に決定）。どちらを直しても、もう一方には反映しない
 - iOS では「Everything stays on your device」「端末の中に保存」を書いてよい（iOS に Health Connect は無く、端末外へ書く経路が無い）。Play の文面と、この点だけが逆。**CLAUDE.md の「紹介ページ」の節にある「Everything stays on your device」「端末の中だけに」を使わない、という禁止は、HC 同期がある Android 向けの規則。** iOS の文面を、その禁止に合わせて「直さない」
-- 概要の末尾の「Available in English and Japanese.」「日本語と英語に対応しています。」は、iOS に ru・hi を載せる更新で変える（[i18n-notes.md](i18n-notes.md)）
+- 概要の末尾の対応言語の1文（「Available in English and Japanese.」「日本語と英語に対応しています。」）は、**2026-12-22 に、ユーザーの判断で削除した**（下の概要の文面は削除済み）。App Store Connect に入っている文面には、まだ残っている可能性があるので、次に提出するときに外す。言語を足しても、この1文は書かない
 - 方針、キーワードの組み方、却下されたときの戻し方、審査の記録、配信国・申告の記録: このファイルの下の「履歴・設定の記録」
 
 ## 1. アプリ情報（ASC の「アプリ情報」ページ）
@@ -57,7 +57,7 @@ https://yskms.github.io/solo-plus-us/privacy-policy.html
 Record in a single tap. Everything stays on your device in an encrypted database. No account, no ads, no tracking.
 ```
 
-### 概要（2057/4000）
+### 概要（2021/4000）
 
 1.0 の文面に、1.0.7 の機能の文だけを足したもの（日時の選択、月のスワイプ、過去日への追加、機種変更の案内とバックアップのカード）。
 
@@ -84,8 +84,6 @@ BUILT FOR PRIVACY
 
 YOUR DATA IS YOURS
 Export a full JSON backup at any time, or a CSV for your own analysis. Import a backup to restore your records, either adding only new entries or replacing everything. Your data stays portable and under your control. Your records do not carry over to a new phone automatically, because the encryption key never leaves your device. Before you switch phones, export a JSON backup and import it on the new one. About every six months, Home also shows a card that reminds you to back up (you can close it).
-
-Available in English and Japanese.
 ```
 
 ### What's New（このバージョンの最新情報。1.0.7。880/4000）
@@ -124,7 +122,7 @@ sex,tracker,masturbation,intimacy,sexual,diary,journal,frequency,couple,calendar
 1タップで記録。データはすべて端末の中で暗号化して保存します。アカウント登録も、広告も、トラッキングもありません。
 ```
 
-### 概要（998/4000）
+### 概要（981/4000）
 
 英語と同じ考え方（1.0 の文面に、1.0.7 の機能の文だけを足したもの）。
 
@@ -151,8 +149,6 @@ Solo + Us は、ひとりの時間もふたりの時間も記録できる、自�
 
 データはあなたのもの
 いつでも JSON で完全なバックアップを書き出せます。分析用に CSV で書き出すこともできます。バックアップからの復元にも対応しており、新しい記録だけを追加するか、すべて置き換えるかを選べます。データはいつでも持ち出せ、あなたの手元で管理できます。暗号化の鍵は端末の外に出ないため、機種変更をしても記録は自動では引き継がれません。変更の前に JSON のバックアップを書き出し、新しい端末で読み込んでください。半年に一度ほど、ホームにバックアップをすすめるカードも表示します（閉じられます）。
-
-日本語と英語に対応しています。
 ```
 
 ### What's New（このバージョンの最新情報。1.0.7。394/4000）

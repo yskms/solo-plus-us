@@ -1,8 +1,8 @@
 # Google Play ストア掲載文（コピペ用）
 
-Play Consoleへ貼る順に並べてある。各ブロックの中身だけを、そのまま貼る。見出しの括弧内は字数と上限（2026-12-19時点。直したら数え直す。Playの数え方は、Consoleの文字数カウンターで最終確認する）。
+Play Consoleへ貼る順に並べてある。各ブロックの中身だけを、そのまま貼る。見出しの括弧内は字数と上限（2026-12-22時点。直したら数え直す。Playの数え方は、Consoleの文字数カウンターで最終確認する）。
 
-**直近の送信は、Android 1.0.8（versionCode 14）。2026-12-18 23:28 に送信（送信 ID 16、6件の変更）し、2026-12-19 02:15 に「公開」になった（ユーザーの報告と、Console の送信の詳細）。** アプリの画面をロシア語・ヒンディー語に対応した版で、ru・hi の掲載の追加、en・ja の詳しい説明の末尾の1文の変更、除外していた14か国の追加を、同じ送信で出した（2026-12-18、ユーザーの判断）。下の文面は、その送信に入れたもので、いまの公開中の文面。公開ページの本文との照合（「公開後の確認」の手順）は、まだしていない。審査で指摘が出たときは、「書くときに守ったこと」のとおり、まず旧文面へ戻す。
+**直近の送信は、Android 1.0.8（versionCode 14）。2026-12-18 23:28 に送信（送信 ID 16、6件の変更）し、2026-12-19 02:15 に「公開」になった（ユーザーの報告と、Console の送信の詳細）。** アプリの画面をロシア語・ヒンディー語に対応した版で、ru・hi の掲載の追加、en・ja の詳しい説明の末尾の1文の変更、除外していた14か国の追加を、同じ送信で出した（2026-12-18、ユーザーの判断）。下の 2〜5 の文面は、その送信に入れたものから、末尾の対応言語の1文だけを除いてある（2026-12-22 に、ユーザーが全言語で削除すると決めた）。**Console に出ている 2〜5 には、まだこの1文がある**（次の送信で貼り直す）。公開ページの本文との照合（「公開後の確認」の手順）は、まだしていない。審査で指摘が出たときは、「書くときに守ったこと」のとおり、まず旧文面へ戻す。
 
 | 貼る場所 | 1.0.8 の送信 |
 |---|---|
@@ -12,7 +12,7 @@ Play Consoleへ貼る順に並べてある。各ブロックの中身だけを�
 | 4. ru-RU | 新規（「翻訳を管理」で言語を追加）。名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット |
 | 5. hi-IN | 同上 |
 | 配信国 | 除外していた14か国を追加（2026-12-18 に Console で入力。1.0.8 と同じ送信で、2026-12-19 に公開） |
-| 6. es（es-419 ほか）、7. fr-FR、8. de-DE | **下書き（2026-12-22）。** es・fr・de の画面を入れたアプリ（`feat/i18n-es-fr-de`、未リリース）と同じ送信で出す。画像（フィーチャーグラフィック・スクリーンショット）は作成済み（2026-12-22）。この版を出すときは、2〜5 の詳しい説明の末尾の1文（対応言語）も7言語へ変える（下の 2〜5 は、1.0.8 の公開中の文面のまま） |
+| 6. es（es-419 ほか）、7. fr-FR、8. de-DE | **下書き（2026-12-22）。** es・fr・de の画面を入れたアプリ（`feat/i18n-es-fr-de`、未リリース）と同じ送信で出す。画像（フィーチャーグラフィック・スクリーンショット）は作成済み（2026-12-22）。この版を出すときは、2〜5 の詳しい説明も、末尾の1文（対応言語）を削除した文面に貼り直す（下の 2〜5 は削除済み。Console に出ているものには、まだこの1文がある）。言語を足しても、この1文は書かない |
 
 - 簡単な説明に、価格・宣伝を示す語（「no ads」「無料」など）を入れない（Console の警告になる）
 - 性的な語の置き方、書かないこと、医療効果を主張しないこと: 下の「書くときに守ったこと」
@@ -55,7 +55,7 @@ Solo + Us: Sex Tracker
 Private sex and self-pleasure log. Optional Health Connect sync, no account.
 ```
 
-### 詳しい説明（2627/4000）末尾の1文だけ変更
+### 詳しい説明（2575/4000）末尾の1文（対応言語）を削除
 
 ```text
 Solo + Us is a private log for sex and masturbation (self-pleasure), whether you are on your own or with a partner.
@@ -89,8 +89,6 @@ BUILT FOR PRIVACY
 
 YOUR DATA IS YOURS
 Export a full JSON backup at any time, or a CSV for your own analysis. Import a backup to restore your records, either adding only new entries or replacing everything. Your data stays portable and under your control. Your records do not carry over to a new phone automatically, because the encryption key never leaves your device. Before you switch phones, export a JSON backup and import it on the new one.
-
-Available in English, Japanese, Russian and Hindi.
 ```
 
 ### グラフィック
@@ -115,7 +113,7 @@ Solo + Us: 性行為・自慰行為の記録
 性行為・自慰行為の記録アプリ。ヘルスコネクト対応、アカウント登録は不要。
 ```
 
-### 詳しい説明（1289/4000）末尾の1文だけ変更
+### 詳しい説明（1260/4000）末尾の1文（対応言語）を削除
 
 ```text
 Solo + Us は、性行為（セックス）とオナニー（自慰行為）を記録するトラッカーアプリです。パートナーとの時間も、ひとりの時間も、自分だけのライフログとして残せます。
@@ -149,8 +147,6 @@ Solo + Us は、性行為（セックス）とオナニー（自慰行為）を�
 
 データはあなたのもの
 いつでも JSON で完全なバックアップを書き出せます。分析用に CSV で書き出すこともできます。バックアップからの復元にも対応しており、新しい記録だけを追加するか、すべて置き換えるかを選べます。データはいつでも持ち出せ、あなたの手元で管理できます。暗号化の鍵は端末の外に出ないため、機種変更をしても記録は自動では引き継がれません。変更の前に JSON のバックアップを書き出し、新しい端末で読み込んでください。
-
-日本語、英語、ロシア語、ヒンディー語に対応しています。
 ```
 
 ### グラフィック
@@ -174,7 +170,7 @@ Solo + Us: Трекер секса
 Приватный журнал секса и самоудовлетворения. Health Connect по желанию.
 ```
 
-### 詳しい説明（2936/4000）
+### 詳しい説明（2863/4000）末尾の1文（対応言語）を削除
 
 ```text
 Solo + Us: приватный журнал секса и мастурбации (самоудовлетворения), в одиночку или с партнёром.
@@ -208,8 +204,6 @@ Solo + Us: приватный журнал секса и мастурбации 
 
 ВАШИ ДАННЫЕ ПРИНАДЛЕЖАТ ВАМ
 В любой момент можно экспортировать полную резервную копию в формате JSON или файл CSV для собственного анализа. Резервную копию можно импортировать, чтобы восстановить записи: добавить только новые или заменить всё. Ваши данные остаются переносимыми и под вашим контролем. Записи не переносятся на новый телефон автоматически, потому что ключ шифрования никогда не покидает устройство. Перед сменой телефона экспортируйте резервную копию в JSON и импортируйте её на новом устройстве.
-
-Приложение доступно на английском, японском, русском языках и на хинди.
 ```
 
 ### グラフィック
@@ -233,7 +227,7 @@ Solo + Us: सेक्स ट्रैकर
 सेक्स और हस्तमैथुन का निजी रिकॉर्ड। वैकल्पिक Health Connect सिंक, बिना अकाउंट।
 ```
 
-### 詳しい説明（2837/4000）
+### 詳しい説明（2780/4000）末尾の1文（対応言語）を削除
 
 ```text
 Solo + Us सेक्स और हस्तमैथुन का निजी रिकॉर्ड रखने वाला ऐप है, चाहे आप अकेले हों या अपने पार्टनर के साथ।
@@ -267,8 +261,6 @@ Health Connect सिंक (वैकल्पिक)
 
 आपका डेटा आपका है
 किसी भी समय पूरा JSON बैकअप या विश्लेषण के लिए CSV एक्सपोर्ट करें। बैकअप इम्पोर्ट करके अपने रिकॉर्ड वापस ला सकते हैं: सिर्फ़ नई एंट्री जोड़ें या सब कुछ बदल दें। आपका डेटा हमेशा पोर्टेबल रहता है और आपके नियंत्रण में रहता है। आपके रिकॉर्ड नए फ़ोन में अपने-आप नहीं जाते, क्योंकि एन्क्रिप्शन की कुंजी आपके डिवाइस से बाहर नहीं जाती। फ़ोन बदलने से पहले JSON बैकअप एक्सपोर्ट करें और नए फ़ोन में इम्पोर्ट करें।
-
-ऐप अंग्रेज़ी, जापानी, रूसी और हिंदी भाषा में उपलब्ध है।
 ```
 
 ### グラフィック
@@ -292,7 +284,7 @@ Solo + Us: Registro sexual
 Registro privado de sexo y autoplacer. Health Connect opcional, sin cuenta.
 ```
 
-### 詳しい説明（3059/4000）
+### 詳しい説明（2987/4000）
 
 ```text
 Solo + Us es un registro privado de sexo y masturbación (autoplacer), tanto si estás a solas como en pareja.
@@ -326,8 +318,6 @@ PENSADA PARA LA PRIVACIDAD
 
 TUS DATOS SON TUYOS
 Exporta una copia de seguridad completa en JSON en cualquier momento, o un CSV para tu propio análisis. Importa una copia de seguridad para restaurar tus registros, añadiendo solo las entradas nuevas o reemplazándolo todo. Tus datos siguen siendo portables y bajo tu control. Tus registros no se transfieren automáticamente a un teléfono nuevo, porque la clave de cifrado nunca sale de tu dispositivo. Antes de cambiar de teléfono, exporta una copia de seguridad en JSON e impórtala en el nuevo.
-
-Disponible en inglés, japonés, ruso, hindi, español, francés y alemán.
 ```
 
 ### グラフィック
@@ -351,7 +341,7 @@ Solo + Us : Journal sexuel
 Journal privé du sexe et du plaisir solo. Health Connect en option, sans compte.
 ```
 
-### 詳しい説明（3328/4000）
+### 詳しい説明（3248/4000）
 
 ```text
 Solo + Us est un journal privé du sexe et de la masturbation (plaisir solo), que vous soyez en solo ou à deux.
@@ -385,8 +375,6 @@ CONÇUE POUR LA CONFIDENTIALITÉ
 
 VOS DONNÉES VOUS APPARTIENNENT
 Exportez à tout moment une sauvegarde complète au format JSON, ou un CSV pour votre propre analyse. Importez une sauvegarde pour restaurer vos enregistrements, en ajoutant seulement les nouveaux ou en remplaçant tout. Vos données restent portables et sous votre contrôle. Vos enregistrements ne sont pas transférés automatiquement vers un nouveau téléphone, car la clé de chiffrement ne quitte jamais votre appareil. Avant de changer de téléphone, exportez une sauvegarde JSON et importez-la sur le nouveau.
-
-Disponible en anglais, japonais, russe, hindi, espagnol, français et allemand.
 ```
 
 ### グラフィック
@@ -410,7 +398,7 @@ Solo + Us: Sex-Tracker
 Privates Protokoll für Sex und Selbstbefriedigung. Health Connect optional.
 ```
 
-### 詳しい説明（3266/4000）
+### 詳しい説明（3178/4000）
 
 ```text
 Solo + Us ist ein privates Protokoll für Sex und Masturbation (Selbstbefriedigung), ob solo oder zu zweit.
@@ -444,8 +432,6 @@ FÜR DEN DATENSCHUTZ GEBAUT
 
 DEINE DATEN GEHÖREN DIR
 Exportiere jederzeit eine vollständige JSON-Sicherung oder eine CSV-Datei für deine eigene Auswertung. Importiere eine Sicherung, um deine Einträge wiederherzustellen, entweder nur mit den neuen Einträgen oder durch Ersetzen von allem. Deine Daten bleiben übertragbar und unter deiner Kontrolle. Deine Einträge werden nicht automatisch auf ein neues Handy übertragen, weil der Verschlüsselungsschlüssel dein Gerät nie verlässt. Exportiere vor dem Handywechsel eine JSON-Sicherung und importiere sie auf dem neuen Gerät.
-
-Verfügbar auf Englisch, Japanisch, Russisch, Hindi, Spanisch, Französisch und Deutsch.
 ```
 
 ### グラフィック
@@ -716,6 +702,7 @@ First release.
 | 2026-11-23 | 詳しい説明の冒頭の1文に「masturbation」「オナニー」「セックス」「トラッカー」を追加（簡単な説明は変えない） | 審査がすぐ済んで公開 |
 | 2026-11-23 その2 | 詳しい説明の冒頭に、歩数・睡眠の段落（ライフログの文脈）を追加。ja の1段落目の末尾を「自分だけのライフログとして」に | 指摘なしで、すぐ公開 |
 | 2026-12-18 | 詳しい説明の末尾の1文を、4言語対応に。ru・hi の掲載を追加（1.0.8 の送信と同時） | 指摘なしで公開（2026-12-18 23:28 に送信、2026-12-19 02:15 に公開。送信 ID 16。ユーザーの報告） |
+| 2026-12-22 | 詳しい説明の末尾の対応言語の1文を、全言語で削除（ユーザーの判断）。es・fr・de の掲載の追加と同じ送信で出す予定 | 未送信（docs の文面だけ変更済み） |
 
 **簡単な説明の旧文面**（2026-11-13 より前。2026-10-31 から公開）:
 
@@ -747,3 +734,5 @@ Solo + Us は、性行為と自慰行為を記録するアプリです。パー�
 ```
 
 **末尾の1文の旧文面**（2026-12-18 より前）: en「Available in English and Japanese.」、ja「日本語と英語に対応しています。」
+
+**末尾の1文（1.0.8、2026-12-18 から Console に出ている文面。2026-12-22 に削除を決めた）:** en「Available in English, Japanese, Russian and Hindi.」、ja「日本語、英語、ロシア語、ヒンディー語に対応しています。」、ru「Приложение доступно на английском, японском, русском языках и на хинди.」、hi「ऐप अंग्रेज़ी, जापानी, रूसी और हिंदी भाषा में उपलब्ध है।」。本文の最後の段落の後に、空行を1つ挟んで置いていた。削除を戻すときは、この文を戻し、見出しの字数に（空行を含めて）足す
