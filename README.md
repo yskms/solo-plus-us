@@ -4112,7 +4112,7 @@ Settings > Activity Details で既定値欄の表示（Orgasm/Ejaculation はト
 
 ### 多言語対応（日本語・英語・ロシア語・ヒンディー語・スペイン語・フランス語・ドイツ語、設計判断記録 D-53・D-59・D-60）
 
-`i18next`/`react-i18next` による日本語・英語対応（D-53、実装完了）。2026-12-17 にロシア語・ヒンディー語を足した（D-59。2026-12-18 に main へマージし、Android 1.0.8 で出して 2026-12-19 に公開。iOS は 1.0.7 が審査中で、ru・hi は未搭載。確認の記録は `docs/i18n-notes.md`）。2026-12-22 にスペイン語・フランス語・ドイツ語を足した（D-60。2026-12-22 に main へマージ済み。Android・iOS ともリリースは未）。Settings › Language
+`i18next`/`react-i18next` による日本語・英語対応（D-53、実装完了）。2026-12-17 にロシア語・ヒンディー語を足した（D-59。2026-12-18 に main へマージし、Android 1.0.8 で出して 2026-12-19 に公開。iOS は 1.0.7 が審査中で、ru・hi は未搭載。確認の記録は `docs/i18n-notes.md`）。2026-12-22 にスペイン語・フランス語・ドイツ語を足した（D-60。2026-12-22 に main へマージし、Android 1.0.9 で同日に公開（送信 ID 17）。iOS は未搭載で、1.0.7 が却下の対応中）。Settings › Language
 （`system`/`ja`/`en`/`ru`/`hi`/`es`/`fr`/`de`、既定 `system`）で切り替える。方針・却下案は D-53、
 `lib/` へ `t` を引数で渡す規約・`npm run check-i18n`・Hermes の
 `Intl.PluralRules` 欠落への対処は CLAUDE.md「多言語対応（i18n）」参照。
@@ -4451,7 +4451,7 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
 - ru・hi の掲載（名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット各4枚）、en・ja の詳しい説明の末尾の1文の変更、除外していた14か国の追加（Console の「国 / 地域」。**ユーザーが 2026-12-18 に入力**）は、**この版と同じ送信で出した**（2026-12-18、ユーザーの判断）。審査の指摘は無く、6件の変更がまとめて 2026-12-19 02:15 に公開された（ユーザーの報告）。文面: [docs/store-listing-i18n.md](docs/store-listing-i18n.md)、リリースノート（4言語）: [docs/store-listing.md](docs/store-listing.md)「過去のリリースノート」の 1.0.8（versionCode 14）
 - 日本語の「Health Connect」をカタカナに統一する計画は、この版に入れず、取りやめた（2026-12-18、多言語は英語を基本にする。[docs/health-connect-release.md](docs/health-connect-release.md)）
 
-### v1.0.9 (versionCode 15) のスペイン語・フランス語・ドイツ語の追加版ビルド（2026-12-22 にビルド。同日に提出済み、ユーザーの報告。提出日時と送信 ID は未確認）
+### v1.0.9 (versionCode 15) のスペイン語・フランス語・ドイツ語の追加版ビルド（2026-12-22 にビルド。同日 16:24 に送信（送信 ID 17）、16:33 に公開。ユーザーの報告と、Console の送信の詳細）
 
 アプリの画面を es・fr・de に対応した版（D-60）に、平均間隔の小数点（`common.decimalSeparator`、ru・es・fr・de は「,」）の修正を加えたもの。いずれも 2026-12-22 に main へ `--ff-only` でマージ済み（main `4a46ae8`）。`chore/release-1.0.9` から
 `eas build --local -p android --profile production-with-health-connect`（`nice -n 10`、`--non-interactive`）でビルドした（公開中の 1.0.8 が HC 版なので、`production` ではなくこちら）。

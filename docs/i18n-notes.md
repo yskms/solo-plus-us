@@ -122,7 +122,7 @@ Android の「アプリごとの言語」（Android 13 以降の設定）に、�
 
 ---
 
-## スペイン語・フランス語・ドイツ語の追加（D-60、2026-12-22。同日に main へマージ済み、リリースは未）
+## スペイン語・フランス語・ドイツ語の追加（D-60、2026-12-22。同日に main へマージし、Android 1.0.9 で同日に公開。iOS は未搭載）
 
 アプリの画面を es・fr・de に対応した。言語を足すときに触る場所は、上の ru・hi の手順（1〜6）と同じ。
 `common.monthsFullGenitive` は、es・fr では小文字の月名（Today の見出しなど、日付の中）、`monthsFull` は大文字始まり（カレンダーの見出し）。ru の属格とは理由が違い、大文字と小文字だけの違い。**2つの配列を1つにまとめない**。de は月名が常に大文字始まりで、2つは同じ中身。
@@ -152,7 +152,7 @@ Android の「アプリごとの言語」（Android 13 以降の設定）に、�
 出すときに直すもの:
 
 - Play・App Store の掲載文の末尾の対応言語の1文（「Available in English, Japanese, Russian and Hindi.」など）は、**2026-12-22 に、全言語で削除すると決めた**（ユーザーの判断）。`docs/store-listing.md`・`docs/app-store-listing.md` の文面は削除済みで、Console と App Store Connect への反映は、次の送信で行う。`public/ios/index.html` のページ本文の同じ文（「Available in English and Japanese.」「日本語と英語に対応しています。」）も、同日に削除した（18歳以上の注記は残している。ページは、main へのマージと公開で反映される）
-- es・fr・de の掲載の文面（名前・簡単な説明・詳しい説明）は、`docs/store-listing.md` の 3（es）・6（fr）・4（de）にある（判断は `docs/store-listing-i18n.md`）。スクリーンショット（各4枚）とフィーチャーグラフィックは、2026-12-22 に作った（作り方: `docs/store-listing-i18n.md`）。掲載の追加（Console）は、Android 1.0.9 の送信でした（2026-12-22 のユーザーの報告。公開は未確認）
+- es・fr・de の掲載の文面（名前・簡単な説明・詳しい説明）は、`docs/store-listing.md` の 3（es）・6（fr）・4（de）にある（判断は `docs/store-listing-i18n.md`）。スクリーンショット（各4枚）とフィーチャーグラフィックは、2026-12-22 に作った（作り方: `docs/store-listing-i18n.md`）。掲載の追加（Console）は、Android 1.0.9 の送信でした（2026-12-22 のユーザーの報告。同日 16:33 に公開、送信 ID 17）
 
 確認の記録（2026-12-22）:
 
