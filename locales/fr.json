@@ -6,6 +6,7 @@
     "delete": "Supprimer",
     "couldNotSave": "Enregistrement impossible",
     "pleaseTryAgain": "Veuillez réessayer.",
+    "decimalSeparator": ",",
     "done": "Terminé",
     "loading": "Chargement…",
     "listSeparator": ", ",

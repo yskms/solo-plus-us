@@ -44,9 +44,9 @@ describe('es plurals (one / many / other)', () => {
   });
 
   it('uses the plural unit for every average interval, which always shows one decimal', () => {
-    expect(formatAverageIntervalDays(es, 1)).toBe('1.0 días');
-    expect(formatAverageIntervalDays(es, 2.5)).toBe('2.5 días');
-    expect(formatAverageIntervalDays(es, 0.5)).toBe('12.0 horas');
+    expect(formatAverageIntervalDays(es, 1)).toBe('1,0 días');
+    expect(formatAverageIntervalDays(es, 2.5)).toBe('2,5 días');
+    expect(formatAverageIntervalDays(es, 0.5)).toBe('12,0 horas');
   });
 
   it('formats relative days', () => {
@@ -67,10 +67,10 @@ describe('fr plurals (one covers 0 and 1, plus many / other)', () => {
   });
 
   it('formats the average interval with the singular unit below 2', () => {
-    expect(formatAverageIntervalDays(fr, 1)).toBe('1.0 jour');
-    expect(formatAverageIntervalDays(fr, 1.5)).toBe('1.5 jour');
-    expect(formatAverageIntervalDays(fr, 2)).toBe('2.0 jours');
-    expect(formatAverageIntervalDays(fr, 0)).toBe('0.0 minute');
+    expect(formatAverageIntervalDays(fr, 1)).toBe('1,0 jour');
+    expect(formatAverageIntervalDays(fr, 1.5)).toBe('1,5 jour');
+    expect(formatAverageIntervalDays(fr, 2)).toBe('2,0 jours');
+    expect(formatAverageIntervalDays(fr, 0)).toBe('0,0 minute');
   });
 
   it('formats relative days', () => {
@@ -86,8 +86,8 @@ describe('de plurals (one / other)', () => {
   });
 
   it('uses the plural unit for every average interval, which always shows one decimal', () => {
-    expect(formatAverageIntervalDays(de, 1)).toBe('1.0 Tage');
-    expect(formatAverageIntervalDays(de, 2.5)).toBe('2.5 Tage');
+    expect(formatAverageIntervalDays(de, 1)).toBe('1,0 Tage');
+    expect(formatAverageIntervalDays(de, 2.5)).toBe('2,5 Tage');
   });
 
   it('formats relative days', () => {

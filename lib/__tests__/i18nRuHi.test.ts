@@ -50,12 +50,12 @@ describe('ru plurals (one / few / many / other)', () => {
   it('formats the average interval with the genitive singular for every value', () => {
     // The value is always shown with one decimal ("5.0"), and a decimal number takes the genitive
     // singular in Russian ("5,0 дня"), whatever the integer part is. All four categories carry that form.
-    expect(formatAverageIntervalDays(ru, 1)).toBe('1.0 дня');
-    expect(formatAverageIntervalDays(ru, 2)).toBe('2.0 дня');
-    expect(formatAverageIntervalDays(ru, 5)).toBe('5.0 дня');
-    expect(formatAverageIntervalDays(ru, 2.5)).toBe('2.5 дня');
-    expect(formatAverageIntervalDays(ru, 0.5)).toBe('12.0 часа');
-    expect(formatAverageIntervalDays(ru, 0)).toBe('0.0 минуты');
+    expect(formatAverageIntervalDays(ru, 1)).toBe('1,0 дня');
+    expect(formatAverageIntervalDays(ru, 2)).toBe('2,0 дня');
+    expect(formatAverageIntervalDays(ru, 5)).toBe('5,0 дня');
+    expect(formatAverageIntervalDays(ru, 2.5)).toBe('2,5 дня');
+    expect(formatAverageIntervalDays(ru, 0.5)).toBe('12,0 часа');
+    expect(formatAverageIntervalDays(ru, 0)).toBe('0,0 минуты');
   });
 
   it('keeps the {{count}} number in a message that reads with each form', () => {

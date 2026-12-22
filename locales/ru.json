@@ -6,6 +6,7 @@
     "delete": "Удалить",
     "couldNotSave": "Не удалось сохранить",
     "pleaseTryAgain": "Попробуйте ещё раз.",
+    "decimalSeparator": ",",
     "done": "Готово",
     "loading": "Загрузка…",
     "listSeparator": ", ",

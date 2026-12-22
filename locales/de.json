@@ -6,6 +6,7 @@
     "delete": "Löschen",
     "couldNotSave": "Speichern nicht möglich",
     "pleaseTryAgain": "Bitte versuche es erneut.",
+    "decimalSeparator": ",",
     "done": "Fertig",
     "loading": "Wird geladen…",
     "listSeparator": ", ",

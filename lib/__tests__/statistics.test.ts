@@ -79,4 +79,21 @@ describe('formatAverageIntervalDays', () => {
     expect(formatAverageIntervalDays(ja, 1 / 24)).toBe('1.0時間');
     expect(formatAverageIntervalDays(ja, 1 / 24 / 60)).toBe('1.0分');
   });
+
+  // `common.decimalSeparator`: "," in ru/es/fr/de, "." in en/ja/hi. Only the written separator changes; the
+  // plural form is still chosen from the plain number (so "1,5 jour" stays singular in French).
+  it.each([
+    ['en', 2.5, '2.5 days'],
+    ['ja', 2.5, '2.5日'],
+    ['hi', 2.5, '2.5 दिन'],
+    ['ru', 2.5, '2,5 дня'],
+    ['es', 2.5, '2,5 días'],
+    ['fr', 2.5, '2,5 jours'],
+    ['de', 2.5, '2,5 Tage'],
+    ['fr', 1.5, '1,5 jour'],
+    ['ru', 0.5, '12,0 часа'],
+    ['de', 1 / 24 / 60, '1,0 Minuten'],
+  ])('%s writes %s as "%s"', (language, days, expected) => {
+    expect(formatAverageIntervalDays(i18n.getFixedT(language), days)).toBe(expected);
+  });
 });

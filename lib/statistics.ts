@@ -40,14 +40,19 @@ export function formatAverageIntervalDays(t: TFunction, days: number | null): st
   if (days === null) return '—';
 
   const hours = days * 24;
-  if (hours < 1) {
-    const value = (hours * 60).toFixed(1);
-    return t('statistics.minutes', { count: Number(value), value });
-  }
-  if (days < 1) {
-    const value = hours.toFixed(1);
-    return t('statistics.hours', { count: Number(value), value });
-  }
-  const value = days.toFixed(1);
-  return t('statistics.days', { count: Number(value), value });
+  if (hours < 1) return t('statistics.minutes', oneDecimal(t, hours * 60));
+  if (days < 1) return t('statistics.hours', oneDecimal(t, hours));
+  return t('statistics.days', oneDecimal(t, days));
+}
+
+/**
+ * One decimal place, written with the language's own decimal separator (`common.decimalSeparator`: "," in ru,
+ * es, fr and de; "." in en, ja and hi). `toFixed(1)` always produces ".", so the separator is swapped after
+ * rounding. It lives in the language file, like the date formats, so `lib/` still needs only `t` and not a
+ * locale code or `Intl.NumberFormat`. `count` stays the plain number: plural selection (`_one`/`_other`/...)
+ * must see "1.0", never the localized string "1,0".
+ */
+function oneDecimal(t: TFunction, n: number): { count: number; value: string } {
+  const fixed = n.toFixed(1);
+  return { count: Number(fixed), value: fixed.replace('.', t('common.decimalSeparator')) };
 }
