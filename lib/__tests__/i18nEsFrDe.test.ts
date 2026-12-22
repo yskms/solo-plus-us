@@ -11,8 +11,12 @@ const de = i18n.getFixedT('de');
 /**
  * es, fr and de were added after en/ja/ru/hi (see `docs/i18n-notes.md`). What these tests guard is what
  * `npm run check-i18n` cannot see: that the plural categories resolve to the right word at runtime (es and
- * fr have a `many` category, and all three need their Hermes polyfill locale data), and the date wording
- * whose order and punctuation differ from en.
+ * fr have a `many` category), and the date wording whose order and punctuation differ from en.
+ *
+ * What they do NOT guard is the Hermes polyfill locale data: Node has `Intl.PluralRules` natively, so the
+ * guarded `require`s in `lib/i18n/index.ts` never run under Jest, and deleting one leaves these tests green
+ * (it only breaks that language's plurals on a device). `i18nPolyfillLocaleData.test.ts` checks that every
+ * supported language is listed there.
  */
 describe('supported languages', () => {
   it('lists es, fr and de and has a resource bundle for each', () => {
