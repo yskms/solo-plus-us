@@ -221,7 +221,7 @@
         "permissionRevoked": "Autorisation requise"
       },
       "retryBlocked": {
-        "notConnected": "Activez Synchroniser avec Health Connect pour les renvoyer.",
+        "notConnected": "Activez « Synchroniser avec Health Connect » pour les renvoyer.",
         "unavailable": "Health Connect n’est pas installé. Installez-le pour les renvoyer.",
         "permissionRevoked": "L’autorisation Health Connect est nécessaire pour les renvoyer."
       },
@@ -295,7 +295,7 @@
       "never": "Jamais",
       "resyncSectionLabel": "RESYNCHRONISATION",
       "resyncExplanation": "Les enregistrements effectués avant l’activation de la synchronisation ne sont pas envoyés automatiquement. Vous pouvez les envoyer maintenant. Vous pouvez aussi tout renvoyer si certains enregistrements n’ont jamais été envoyés, ou ont été supprimés dans Health Connect à l’insu de Solo + Us, par exemple après la restauration d’une sauvegarde.",
-      "resyncNeedsSyncOn": "Activez d’abord Synchroniser avec Health Connect.",
+      "resyncNeedsSyncOn": "Activez d’abord « Synchroniser avec Health Connect ».",
       "resyncButton": "Tout synchroniser avec Health Connect",
       "queuing": "Mise en file d’attente…",
       "unsyncedChangesSectionLabel": "MODIFICATIONS NON SYNCHRONISÉES",
@@ -312,8 +312,8 @@
       "androidLegacySideEffect": " Sur cette version d’Android, cela bloque aussi les captures et les enregistrements d’écran, par effet secondaire.",
       "couldNotEnableWithReason": "Activation impossible : {{reason}}.",
       "whatThisDoes": "FONCTIONNEMENT",
-      "androidExplanation": "Sur Android 13 et versions ultérieures, l’aperçu des applications récentes est remplacé par un écran vide, et les captures et enregistrements d’écran restent autorisés, sauf si vous activez Bloquer les captures d’écran. Sur Android 12 et versions antérieures, masquer l’aperçu des applications récentes impose de bloquer aussi les captures et enregistrements d’écran : Bloquer les captures d’écran ne peut donc pas y être désactivé.",
-      "iosExplanation": "Sous iOS, l’aperçu du sélecteur d’apps est flouté. Les captures et enregistrements d’écran restent autorisés, sauf si vous activez Bloquer les captures d’écran."
+      "androidExplanation": "Sur Android 13 et versions ultérieures, l’aperçu des applications récentes est remplacé par un écran vide, et les captures et enregistrements d’écran restent autorisés, sauf si vous activez « Bloquer les captures d’écran ». Sur Android 12 et versions antérieures, masquer l’aperçu des applications récentes impose de bloquer aussi les captures et enregistrements d’écran : « Bloquer les captures d’écran » ne peut donc pas y être désactivé.",
+      "iosExplanation": "Sous iOS, l’aperçu du sélecteur d’apps est flouté. Les captures et enregistrements d’écran restent autorisés, sauf si vous activez « Bloquer les captures d’écran »."
     }
   },
   "navigation": {

@@ -221,7 +221,7 @@
         "permissionRevoked": "Se necesita permiso"
       },
       "retryBlocked": {
-        "notConnected": "Activa Sincronizar con Health Connect para reintentarlos.",
+        "notConnected": "Activa «Sincronizar con Health Connect» para reintentarlos.",
         "unavailable": "Health Connect no está instalado. Instálalo para reintentarlos.",
         "permissionRevoked": "Se necesita el permiso de Health Connect para reintentarlos."
       },
@@ -295,7 +295,7 @@
       "never": "Nunca",
       "resyncSectionLabel": "VOLVER A SINCRONIZAR",
       "resyncExplanation": "Los registros hechos antes de activar la sincronización no se envían automáticamente. Puedes enviarlos ahora. También puedes reenviarlo todo si algunos registros nunca se enviaron o se eliminaron en Health Connect sin que Solo + Us lo supiera, por ejemplo tras restaurar una copia de seguridad.",
-      "resyncNeedsSyncOn": "Primero activa Sincronizar con Health Connect.",
+      "resyncNeedsSyncOn": "Primero activa «Sincronizar con Health Connect».",
       "resyncButton": "Sincronizar todo con Health Connect",
       "queuing": "Poniendo en cola…",
       "unsyncedChangesSectionLabel": "CAMBIOS SIN SINCRONIZAR",
@@ -312,8 +312,8 @@
       "androidLegacySideEffect": " En esta versión de Android, esto también bloquea las capturas y las grabaciones de pantalla como efecto secundario.",
       "couldNotEnableWithReason": "No se pudo activar: {{reason}}.",
       "whatThisDoes": "QUÉ HACE",
-      "androidExplanation": "En Android 13 y posteriores, la vista previa de aplicaciones recientes se sustituye por una pantalla en blanco, y las capturas y grabaciones de pantalla están permitidas salvo que actives Bloquear capturas de pantalla. En Android 12 y anteriores, ocultar la vista previa de aplicaciones recientes exige bloquear también las capturas y grabaciones de pantalla, por lo que ahí no se puede desactivar Bloquear capturas de pantalla.",
-      "iosExplanation": "En iOS, la vista previa del selector de apps aparece difuminada. Las capturas y grabaciones de pantalla están permitidas salvo que actives Bloquear capturas de pantalla."
+      "androidExplanation": "En Android 13 y posteriores, la vista previa de aplicaciones recientes se sustituye por una pantalla en blanco, y las capturas y grabaciones de pantalla están permitidas salvo que actives «Bloquear capturas de pantalla». En Android 12 y anteriores, ocultar la vista previa de aplicaciones recientes exige bloquear también las capturas y grabaciones de pantalla, por lo que ahí no se puede desactivar «Bloquear capturas de pantalla».",
+      "iosExplanation": "En iOS, la vista previa del selector de apps aparece difuminada. Las capturas y grabaciones de pantalla están permitidas salvo que actives «Bloquear capturas de pantalla»."
     }
   },
   "navigation": {
