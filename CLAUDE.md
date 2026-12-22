@@ -253,7 +253,7 @@ HTML コメントはそのまま配信されて誰でもソースで読めるの
 - **`t()` のキーに厳密な型は付けていない**（試して撤回済み）。typo はコンパイルを通るので、`npm run check-i18n`（手動実行）で確認する
 - 複数形は `count` + `_one`/`_other`。`en.json` は両方が必要。**ru は `_one`/`_few`/`_many`/`_other` の4つ、hi・de は `_one`/`_other`、es・fr は `_one`/`_many`/`_other`**（es・fr の `_many` は100万単位の形で、文は `_other` と同じ。`check-i18n` が言語ごとに検査する）。`ja.json` は `_other` 付きが規約（接尾辞なしでも解決できるので必須ではない）
 - **Hermes には `Intl.PluralRules` が無い。** `lib/i18n/index.ts` がポリフィルを実行時ガード付き `require` で読み込んでいる（静的 `import` にしない）。**複数形キーを足したら、実機で count=1 のケースを目視確認する**（`tsc`/`jest` では検出できない）
-- **言語を足すときは、`locales/` だけでなく、Hermes 用の複数形ポリフィルの `locale-data`、`preferences.language` の型と `importValidation.ts`、言語の選択肢、`app.json` の `locales`・`supportedLocales` も要る**（欠けると、その言語だけ静かに英語へ戻る、または設定が捨てられる。一覧: `docs/i18n-notes.md`）
+- **言語を足すときは、`locales/` だけでなく、Hermes 用の複数形ポリフィルの `locale-data`（`lib/__tests__/i18nPolyfillLocaleData.test.ts` が、全言語の `require` の有無を見張る）、`preferences.language` の型と `importValidation.ts`、言語の選択肢、`app.json` の `locales`・`supportedLocales` も要る**（欠けると、その言語だけ静かに英語へ戻る、または設定が捨てられる。一覧: `docs/i18n-notes.md`）
 - **ru・hi・es・fr・de は機械翻訳で、母語話者の確認をしていない。** **`locales/fr.json` の `?`・`!`・`;` の前は幅の狭い no-break space（U+202F）、`:` と « » の内側は no-break space（U+00A0）。通常のスペースに直さない**（折り返しで記号だけが次の行の頭に落ちるのを防ぐため）。ru の月は、日付の中は属格（`common.monthsFullGenitive`）、カレンダーの見出しは主格（`monthsFull`）。**この2つの配列を1つにまとめない**
 - **Health Connect の許可画面の説明文（`plugins/withHealthConnectPermissionsRationale.js`）は en・ja のまま。ru・hi・es・fr・de へ広げない**（Play のプライバシーポリシー、en・ja のみ、と同一でなければならない）
 - `services/importValidation.ts` の検証メッセージ（約25種類）は意図的に未翻訳

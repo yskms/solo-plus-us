@@ -44,7 +44,9 @@ function weekdayHeader(t: TFunction): string {
   const weekdaysFull = t('common.weekdaysFull', { returnObjects: true }) as unknown as string[];
   const weekdayInitials = t('common.weekdayInitials', { returnObjects: true }) as unknown as string[];
   // Genitive ("17 декабря"), not the standalone month name `calendar.monthLabel` uses ("Декабрь 2026"):
-  // Russian inflects the month when it follows a day number. en/ja/hi carry the same words in both arrays.
+  // Russian inflects the month when it follows a day number. es/fr keep the same words but write the month in
+  // lowercase after a day ("22 de diciembre", "22 décembre") and capitalized as a heading ("Diciembre 2026").
+  // en/ja/hi/de carry the same words in both arrays. Do not merge the two arrays: ru, es and fr differ.
   const monthsFull = t('common.monthsFullGenitive', { returnObjects: true }) as unknown as string[];
   return t('today.dateHeader', {
     weekdayFull: weekdaysFull[now.getDay()],

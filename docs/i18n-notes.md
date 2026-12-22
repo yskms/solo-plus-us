@@ -75,7 +75,7 @@ D-48 のスコープ外指定を撤回）。翻訳リソースは `locales/en.js
 言語を足すときに触る場所（ru・hi で触った全部。**どれか1つ欠けると、その言語だけ静かに英語に戻る、または落ちる**）:
 
 1. `locales/<言語>.json`（キーは `en.json` と同じ。`check-i18n` が欠け・余り・`{{変数}}`・配列の長さ・複数形のカテゴリを見る）
-2. `lib/i18n/index.ts`: `SUPPORTED_LANGUAGES`、`resources`、**Hermes 用の複数形ポリフィルの `locale-data/<言語>.js`**（足さないと、その言語の端末で `Intl.PluralRules` のポリフィルが失敗する。`tsc`/`jest` では出ない）
+2. `lib/i18n/index.ts`: `SUPPORTED_LANGUAGES`、`resources`、**Hermes 用の複数形ポリフィルの `locale-data/<言語>.js`**（足さないと、その言語の端末で `Intl.PluralRules` のポリフィルが失敗する。`tsc`/`jest` では出ないが、`lib/__tests__/i18nPolyfillLocaleData.test.ts` が、`SUPPORTED_LANGUAGES` の全言語の `require` がソースにあることを見張る。2026-12-22 に足した。それまでは、`i18nRuHi`・`i18nEsFrDe` のテストが見張っているように読めるコメントがあったが、Jest（Node）には `Intl.PluralRules` が最初からあり、ガードの中の `require` は走らないので、消してもテストは通っていた）
 3. `types/Settings.ts` の `Language`、`services/importValidation.ts` の `preferences.language`（足さないと、その言語を選んだ人の設定が、JSON の読み込みで黙って捨てられる。`importValidation.test.ts` が `SUPPORTED_LANGUAGES` から見張る）
 4. `app/settings/language.tsx` の選択肢（言語名はその言語の文字で書き、`t()` に通さない）
 5. `app.json` の `locales`（iOS の Face ID の説明、`locales/ios-infoplist/<言語>.json`）と `expo-localization` の `supportedLocales.ios`（`CFBundleLocalizations` を書く。iOS は、この宣言に合わせて端末の言語の並びを解決するので、宣言に無い言語のままだと、端末が ru でもアプリが en と解釈するおそれがある。宣言したうえで、端末の言語が ru・hi の iOS Simulator に新規インストールして、初回起動から ru・hi で出ることを確認した（2026-12-17）。**Android には、同じ宣言（`localeConfig`）が無い**（下の確認の記録）。言語を選ぶ画面は、どちらでも動く）。変えたら `expo prebuild --platform ios --no-clean --no-install` で `ios/` に反映する
@@ -139,6 +139,7 @@ Android の「アプリごとの言語」（Android 13 以降の設定）に、�
 - **月の略称:** es「ene … dic」、fr「janv. févr. mars … déc.」、de「Jan … Dez」（ドット無し。`calendarDate` が「17. Dez 2026」で、ドットが2つ並ばないように）
 - **日付の形:** es「17 dic 2026」・Today の見出し「Jueves, 17 de diciembre」、fr「17 déc. 2026」・「Jeudi 17 décembre」（コンマ無し）、de「17. Dez 2026」・「Donnerstag, 17. Dezember」
 - **am/pm:** es「a. m.」「p. m.」、fr・de は「AM」「PM」（fr・de は24時間表示が普通で、12時間表示を選んだ人だけに出る）
+- **文中で設定のスイッチ名やボタン名を引用するときは、es は «…»、fr は « … »（内側は no-break space）、de は „…“ で囲む**（2026-12-22 のレビューで、es・fr だけ囲んでいなかったのを直した。対象: `settings.healthConnect.retryBlocked.notConnected`・`resyncNeedsSyncOn`・`settings.hideAppPreview.androidExplanation`・`iosExplanation`。en・hi は囲まない。ru は、名前でなく「ブロック」「同期」と言い換えている）。新しい文で画面のラベルを引用するときも揃える
 - **`statistics.*`（平均間隔）:** 値は常に小数1桁（「1.0」）で出る。**es・de は `_one` も複数形の単位**（「1.0 días」「1.0 Tage」。小数は複数形）。**fr は、0〜1.99 を単数にする言語の規則のまま**（「1.5 jour」「0.0 minute」「2.0 jours」）。ru の `statistics.*` の判断と同じ考え方
 - **es の `statistics.*` の `_one` を複数形の単位にしたもう1つの理由:** Hermes 用のポリフィル（`@formatjs/intl-pluralrules` の es の locale-data）は、小数の 1.5 を `one` と判定する（ネイティブの `Intl.PluralRules` は `other`）。`_one` が `_other` と同じ文なら、どちらに判定されても表示は同じになる。整数の count（relativeDate など）は、ポリフィルとネイティブで一致する（Node でポリフィルを強制して、0・1・2・5・21・100万を es・fr・de で比べた）
 - **複数形の `_many`:** es・fr は CLDR で `one`/`many`/`other`。`many` は100万単位の形（`1000000`）で、通常の使い方では出ないが、`check-i18n` と、Hermes のポリフィルの locale-data が要求する。**`_many` は `_other` と同じ文を置いてある**
@@ -169,6 +170,7 @@ Android の「アプリごとの言語」（Android 13 以降の設定）に、�
 確認していないこと（出す前に判断する）:
 
 - **es・fr・de の訳は機械翻訳で、母語話者の確認をしていない**
+- **小数点が、全言語で「.」のまま**（「1.6 jour」「2.5 días」「2.5 Tage」。ru も「1.6 дня」）。es・fr・de・ru の慣習は「,」。`formatAverageIntervalDays`（`lib/statistics.ts`）が `toFixed(1)` で作っていて、es・fr・de の追加が持ち込んだものではない。**直すなら別ブランチで、ru・es・fr・de をまとめて**（公開済みの ru の表示も変わる。`i18nRuHi`・`i18nEsFrDe`・`statistics` のテストの期待値と、03-insights のスクリーンショット（ru・es・fr・de）の撮り直しが付く）。2026-12-22 のレビューで指摘され、今回は直さないと判断した
 - iOS の実機（iPhone 8）、Android の実機（Pixel 11・Pixel 3）での確認。**Android は、エミュレータだけ**
 - Android で、端末の言語が es・fr のときの「システムに従う」（de だけ確認した）
 - Activity Detail（編集）、App Lock の各画面、Health Connect に接続した状態の画面（エミュレータでは切断状態だけ見た）。文面は、`{{変数}}` の一致までは `check-i18n` で見ている
