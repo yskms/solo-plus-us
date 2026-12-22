@@ -6,7 +6,7 @@ Play Consoleへ貼る順に並べてある。各ブロックの中身だけを�
 
 | 貼る場所 | 1.0.8 の送信 |
 |---|---|
-| 1. リリースノート（4言語） | 新規 |
+| 1. リリースノート | 新規（上の見出しは 1.0.9 の分。1.0.8 の4言語分は、下の「過去のリリースノート」へ移した） |
 | 2. en-US | **詳しい説明の末尾の1文だけ変更。** 名前・簡単な説明は公開中のまま（貼り直し不要） |
 | 3. ja-JP | 同上 |
 | 4. ru-RU | 新規（「翻訳を管理」で言語を追加）。名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット |
@@ -20,23 +20,45 @@ Play Consoleへ貼る順に並べてある。各ブロックの中身だけを�
 - ru・hi の訳の判断、逆翻訳、画像の作り方: [store-listing-i18n.md](store-listing-i18n.md)
 - 申告の記録、配信国、ウェブサイト、過去のリリースノート・過去の文面: このファイルの下の「履歴・設定の記録」
 
-## 1. リリースノート（1.0.8、versionCode 14）
+## 1. リリースノート（1.0.9、versionCode 15）
 
-リリースの作成画面の「リリースノート」欄。4言語を、この形（言語タグ付き）のまま1回に貼る。タグの中は、en 152字・ja 65字・ru 161字・hi 145字（各言語の上限は500）。リリース名は `14 (1.0.8)`。
+リリースの作成画面の「リリースノート」欄。言語タグ付きの形のまま1回に貼る（9タグ。**es は、掲載を入れる es-419・es-ES・es-US の3つに、同じ文を入れる**）。タグの中の字数（各言語の上限は500）: en 161字・ja 70字・ru 267字・hi 157字・es 275字・fr 327字・de 333字。リリース名は `15 (1.0.9)`。
+ru・es・fr・de の2行目は、平均間隔の小数点が「,」になったこと（`common.decimalSeparator`）。en・ja・hi は表示が変わらないので、書かない。es・fr・de の文は機械翻訳で、母語話者の確認をしていない。
 
 ```text
 <en-US>
-- Added Russian and Hindi. If your device is set to one of them, the app now shows in that language. You can also pick a language in Settings > Language
+- Added Spanish, French and German. If your device is set to one of them, the app now shows in that language. You can also pick a language in Settings > Language
 </en-US>
 <ja-JP>
-・ロシア語とヒンディー語に対応しました。端末の言語がどちらかのときは、その言語で表示されます。設定の「言語」から選ぶこともできます
+・スペイン語、フランス語、ドイツ語に対応しました。端末の言語がいずれかのときは、その言語で表示されます。設定の「言語」から選ぶこともできます
 </ja-JP>
 <ru-RU>
-- Добавлены русский язык и хинди. Если на устройстве выбран один из этих языков, приложение будет на нём. Язык также можно выбрать в разделе «Настройки» › «Язык»
+- Добавлены испанский, французский и немецкий языки. Если на устройстве выбран один из них, приложение будет на нём. Язык также можно выбрать в разделе «Настройки» › «Язык»
+- Средний интервал на вкладке «Сводка» теперь пишется с десятичной запятой (например, 1,6 дня)
 </ru-RU>
 <hi-IN>
-- रूसी और हिंदी भाषा जोड़ी गई हैं। अगर आपके डिवाइस की भाषा इनमें से कोई है, तो ऐप उसी भाषा में दिखेगा। सेटिंग्स › भाषा से भी भाषा चुनी जा सकती है
+- स्पेनिश, फ़्रेंच और जर्मन भाषा जोड़ी गई हैं। अगर आपके डिवाइस की भाषा इनमें से कोई है, तो ऐप उसी भाषा में दिखेगा। सेटिंग्स › भाषा से भी भाषा चुनी जा सकती है
 </hi-IN>
+<es-419>
+- Ahora la app está disponible en español, francés y alemán. Si tu dispositivo usa uno de estos idiomas, la app se mostrará en él. También puedes elegir el idioma en Ajustes › Idioma
+- El intervalo medio de la pestaña Resumen ahora usa la coma decimal (por ejemplo, 1,6 días)
+</es-419>
+<es-ES>
+- Ahora la app está disponible en español, francés y alemán. Si tu dispositivo usa uno de estos idiomas, la app se mostrará en él. También puedes elegir el idioma en Ajustes › Idioma
+- El intervalo medio de la pestaña Resumen ahora usa la coma decimal (por ejemplo, 1,6 días)
+</es-ES>
+<es-US>
+- Ahora la app está disponible en español, francés y alemán. Si tu dispositivo usa uno de estos idiomas, la app se mostrará en él. También puedes elegir el idioma en Ajustes › Idioma
+- El intervalo medio de la pestaña Resumen ahora usa la coma decimal (por ejemplo, 1,6 días)
+</es-US>
+<fr-FR>
+- L’app est désormais disponible en espagnol, en français et en allemand. Si votre appareil est réglé sur l’une de ces langues, l’app s’affichera dans cette langue. Vous pouvez aussi choisir la langue dans Paramètres › Langue
+- L’intervalle moyen de l’onglet Résumé utilise désormais la virgule décimale (par exemple, 1,6 jour)
+</fr-FR>
+<de-DE>
+- Die App ist jetzt auf Spanisch, Französisch und Deutsch verfügbar. Ist dein Gerät auf eine dieser Sprachen eingestellt, erscheint die App in dieser Sprache. Du kannst die Sprache auch unter Einstellungen › Sprache wählen
+- Der durchschnittliche Abstand in der Übersicht wird jetzt mit Dezimalkomma angezeigt (zum Beispiel 1,6 Tage)
+</de-DE>
 ```
 
 ## 2. デフォルト言語（英語 en-US）
@@ -563,6 +585,25 @@ done; done
 - 内部処理だけの版は、「アプリのサイズを小さくし、内部処理を最適化しました」のように、控えめに書く
 - Health Connect に触れるのは、HC の機能や権限を変える版だけ。書いた機能と送るデータが、申告・プライバシーポリシーと一致していること
 - 端末間移行の除外は、「新しい端末へコピーされない」とだけ書く（実際の端末間移行は未確認で、「起動できなくなっていた」とまでは言えない）
+
+#### 1.0.8（versionCode 14）
+
+ru・hi の画面と、ru・hi の掲載の追加、14か国の追加。2026-12-18 にビルドし、同日 23:28 に審査へ提出。2026-12-19 02:15 に公開（ユーザーの報告）。リリース名は `14 (1.0.8)`。
+
+```text
+<en-US>
+- Added Russian and Hindi. If your device is set to one of them, the app now shows in that language. You can also pick a language in Settings > Language
+</en-US>
+<ja-JP>
+・ロシア語とヒンディー語に対応しました。端末の言語がどちらかのときは、その言語で表示されます。設定の「言語」から選ぶこともできます
+</ja-JP>
+<ru-RU>
+- Добавлены русский язык и хинди. Если на устройстве выбран один из этих языков, приложение будет на нём. Язык также можно выбрать в разделе «Настройки» › «Язык»
+</ru-RU>
+<hi-IN>
+- रूसी और हिंदी भाषा जोड़ी गई हैं। अगर आपके डिवाइस की भाषा इनमें से कोई है, तो ऐप उसी भाषा में दिखेगा। सेटिंग्स › भाषा से भी भाषा चुनी जा सकती है
+</hi-IN>
+```
 
 #### 1.0.7（versionCode 13）
 
