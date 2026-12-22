@@ -4112,7 +4112,7 @@ Settings > Activity Details で既定値欄の表示（Orgasm/Ejaculation はト
 
 ### 多言語対応（日本語・英語・ロシア語・ヒンディー語・スペイン語・フランス語・ドイツ語、設計判断記録 D-53・D-59・D-60）
 
-`i18next`/`react-i18next` による日本語・英語対応（D-53、実装完了）。2026-12-17 にロシア語・ヒンディー語を足した（D-59。2026-12-18 に main へマージし、Android 1.0.8 で出して 2026-12-19 に公開。iOS は 1.0.7 が審査中で、ru・hi は未搭載。確認の記録は `docs/i18n-notes.md`）。2026-12-22 にスペイン語・フランス語・ドイツ語を足した（D-60。`feat/i18n-es-fr-de`、まだ main に入れていない）。Settings › Language
+`i18next`/`react-i18next` による日本語・英語対応（D-53、実装完了）。2026-12-17 にロシア語・ヒンディー語を足した（D-59。2026-12-18 に main へマージし、Android 1.0.8 で出して 2026-12-19 に公開。iOS は 1.0.7 が審査中で、ru・hi は未搭載。確認の記録は `docs/i18n-notes.md`）。2026-12-22 にスペイン語・フランス語・ドイツ語を足した（D-60。2026-12-22 に main へマージ済み。Android・iOS ともリリースは未）。Settings › Language
 （`system`/`ja`/`en`/`ru`/`hi`/`es`/`fr`/`de`、既定 `system`）で切り替える。方針・却下案は D-53、
 `lib/` へ `t` を引数で渡す規約・`npm run check-i18n`・Hermes の
 `Intl.PluralRules` 欠落への対処は CLAUDE.md「多言語対応（i18n）」参照。

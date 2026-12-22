@@ -51,7 +51,7 @@
 
 ### es / fr / de（下書き、2026-12-22）
 
-文面は [store-listing.md](store-listing.md) の 6（es）・7（fr）・8（de）。**下書きで、Console へはまだ入れない。** es・fr・de の画面を入れたアプリ（`feat/i18n-es-fr-de`）と同じ送信で出す（ru・hi と同じ考え方。説明が引用する画面の名前を、アプリの es・fr・de の表記に合わせてあるため）。
+文面は [store-listing.md](store-listing.md) の 6（es）・7（fr）・8（de）。**下書きで、Console へはまだ入れない。** es・fr・de の画面を入れたアプリ（2026-12-22 に main へマージ済み、リリースは未）と同じ送信で出す（ru・hi と同じ考え方。説明が引用する画面の名前を、アプリの es・fr・de の表記に合わせてあるため）。
 
 - **直接的な語の置き方は、ru・hi と同じ順序。** 名前・簡単な説明に「sex」に当たる語（es「sexual」、fr「sexuel」「sexe」、de「Sex」）と、en の「self-pleasure」に当たる語（es「autoplacer」、fr「plaisir solo」、de「Selbstbefriedigung」）。「masturbation」に当たる語（es「masturbación」、fr「masturbation」、de「Masturbation」）は、詳しい説明の冒頭1段落目だけ。申告したレーティングを超える描写は書かない
 - **アプリ名:** es「Solo + Us: Registro sexual」（26/30）、fr「Solo + Us : Journal sexuel」（26/30、コロンの前に半角スペース）、de「Solo + Us: Sex-Tracker」（22/30）。en の「Sex Tracker」に対応する語は、es は「registro」（アプリ内の語）、fr は「journal」、de は借用語の「Tracker」
