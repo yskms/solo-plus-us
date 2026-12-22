@@ -150,7 +150,7 @@ Android の「アプリごとの言語」（Android 13 以降の設定）に、�
 出すときに直すもの:
 
 - Play・App Store の掲載文の末尾「Available in English, Japanese, Russian and Hindi.」に当たる文（`docs/store-listing.md`・`docs/app-store-listing.md`・`public/ios/index.html`）。**es・fr・de の画面を入れたアプリが公開されてから**直す（公開版は、まだ en・ja・ru・hi）
-- es・fr・de の掲載の文面（名前・簡単な説明・詳しい説明）は、下書きが `docs/store-listing.md` の 6〜8 にある（判断は `docs/store-listing-i18n.md`）。**スクリーンショットとフィーチャーグラフィックは、まだ無い。** 掲載の追加（Console）は、まだしていない
+- es・fr・de の掲載の文面（名前・簡単な説明・詳しい説明）は、下書きが `docs/store-listing.md` の 6〜8 にある（判断は `docs/store-listing-i18n.md`）。スクリーンショット（各4枚）とフィーチャーグラフィックは、2026-12-22 に作った（作り方: `docs/store-listing-i18n.md`）。掲載の追加（Console）は、まだしていない
 
 確認の記録（2026-12-22）:
 
