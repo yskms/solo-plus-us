@@ -88,7 +88,7 @@ ru・hi で決めたこと（コードを読んでも分からないもの）:
 - **ru の `common.weekdaysFull` は、先頭を大文字にした**（Today の見出し「Четверг, 17 декабря」の文頭）
 - am/pm は、ru・hi とも「AM」「PM」（ru・hi は24時間表示が普通で、12時間表示を選んだ人だけに出る）
 - 文字列の中に、長い横棒（emダッシュ）は使わない（プロジェクトの文面の規則）。ru・hi は、コロンや読点、文の分割で言い換えた
-- **`statistics.*`（平均間隔）は、ru では4つのカテゴリすべて属格の単数形（「5.0 дня」「12.0 часа」「0.0 минуты」）。** 値は常に小数1桁で表示され、ロシア語では小数は整数部に関わらず属格の単数になる。`_many` を「дней」にすると「5.0 дней」「0.0 минут」と出て不自然。小数点は ru でも `.`（コードが `toFixed(1)` で作る。慣習は `,` だが、en・ja と同じ形のまま）。**整数を数える複数形（`today.activities`、`settings.data.*` など）は、4つの形を使い分ける**
+- **`statistics.*`（平均間隔）は、ru では4つのカテゴリすべて属格の単数形（「5,0 дня」「12,0 часа」「0,0 минуты」）。** 値は常に小数1桁で表示され、ロシア語では小数は整数部に関わらず属格の単数になる。`_many` を「дней」にすると「5,0 дней」「0,0 минут」と出て不自然。**小数点は「,」**（2026-12-22 に、`common.decimalSeparator` で直した。下の「小数点」の項）。**整数を数える複数形（`today.activities`、`settings.data.*` など）は、4つの形を使い分ける**
 - **Health Connect の許可画面の説明文（`plugins/withHealthConnectPermissionsRationale.js`）は、ru・hi に広げていない。** Play Console に登録するプライバシーポリシー（en・ja のみ）と同一でなければならず、ポリシーに無い言語の文面を足すと食い違う。端末が ru・hi のときは、既定（英語）の文面が出る。ポリシーを ru・hi にする判断を先にしないと、足せない
 - Export の JSON は、`preferences.language` に `ru`・`hi` が入りうる。**この版より前のアプリで、この JSON を読み込むと、その1項目は捨てられる**（`sanitizeImportedSettings` は不正な値を捨てるだけで、読み込み自体は失敗しない）
 
@@ -140,8 +140,9 @@ Android の「アプリごとの言語」（Android 13 以降の設定）に、�
 - **日付の形:** es「17 dic 2026」・Today の見出し「Jueves, 17 de diciembre」、fr「17 déc. 2026」・「Jeudi 17 décembre」（コンマ無し）、de「17. Dez 2026」・「Donnerstag, 17. Dezember」
 - **am/pm:** es「a. m.」「p. m.」、fr・de は「AM」「PM」（fr・de は24時間表示が普通で、12時間表示を選んだ人だけに出る）
 - **文中で設定のスイッチ名やボタン名を引用するときは、es は «…»、fr は « … »（内側は no-break space）、de は „…“ で囲む**（2026-12-22 のレビューで、es・fr だけ囲んでいなかったのを直した。対象: `settings.healthConnect.retryBlocked.notConnected`・`resyncNeedsSyncOn`・`settings.hideAppPreview.androidExplanation`・`iosExplanation`。en・hi は囲まない。ru は、名前でなく「ブロック」「同期」と言い換えている）。新しい文で画面のラベルを引用するときも揃える
-- **`statistics.*`（平均間隔）:** 値は常に小数1桁（「1.0」）で出る。**es・de は `_one` も複数形の単位**（「1.0 días」「1.0 Tage」。小数は複数形）。**fr は、0〜1.99 を単数にする言語の規則のまま**（「1.5 jour」「0.0 minute」「2.0 jours」）。ru の `statistics.*` の判断と同じ考え方
+- **`statistics.*`（平均間隔）:** 値は常に小数1桁（「1,0」。小数点は下の項）で出る。**es・de は `_one` も複数形の単位**（「1,0 días」「1,0 Tage」。小数は複数形）。**fr は、0〜1.99 を単数にする言語の規則のまま**（「1,5 jour」「0,0 minute」「2,0 jours」）。ru の `statistics.*` の判断と同じ考え方
 - **es の `statistics.*` の `_one` を複数形の単位にしたもう1つの理由:** Hermes 用のポリフィル（`@formatjs/intl-pluralrules` の es の locale-data）は、小数の 1.5 を `one` と判定する（ネイティブの `Intl.PluralRules` は `other`）。`_one` が `_other` と同じ文なら、どちらに判定されても表示は同じになる。整数の count（relativeDate など）は、ポリフィルとネイティブで一致する（Node でポリフィルを強制して、0・1・2・5・21・100万を es・fr・de で比べた）
+- **小数点（`common.decimalSeparator`、2026-12-22、`fix/decimal-separator`）:** 平均間隔の小数点は、ru・es・fr・de で「,」、en・ja・hi で「.」。`formatAverageIntervalDays`（`lib/statistics.ts`）は、`toFixed(1)` の結果の「.」を、言語ファイルの `common.decimalSeparator` に置き換える。**`toFixed` の結果をそのまま表示しない。** 日付の形と同じく、区切り文字は言語ファイルに置く（`lib/` は `t` だけを受け取り、言語コードも `Intl.NumberFormat` も使わない）。**複数形の選択に使う `count` は、「.」の素の数値のまま**（「1,5 jour」が単数のまま）。レビュー（2026-12-22）で、全言語が「.」のままだと指摘され、ru も含めて直した（公開済みの ru の表示も変わる。ru の 03-insights のスクリーンショットも撮り直した。Play Console の ru-RU には 12-18 の画像が入っているので、次の送信で差し替える）。**es は CLDR の `es`（スペインの慣習）に合わせて「,」。メキシコなど中南米の一部は「.」が普通で、es-419 の掲載は中南米向けでもある**が、アプリは `es` の1つだけなので、分けていない
 - **複数形の `_many`:** es・fr は CLDR で `one`/`many`/`other`。`many` は100万単位の形（`1000000`）で、通常の使い方では出ないが、`check-i18n` と、Hermes のポリフィルの locale-data が要求する。**`_many` は `_other` と同じ文を置いてある**
 - **fr の組版:** `?`・`!`・`;` の前は U+202F（幅の狭い no-break space）、`:` と « » の内側は U+00A0。**エディタや整形で普通のスペースに直さない**（折り返しで記号だけが次の行の頭に落ちる）。`lib/__tests__/i18nEsFrDe.test.ts` が、2か所を見張る
 - 文字列の中に、長い横棒（emダッシュ）は使わない（プロジェクトの文面の規則）。コロンや読点、文の分割で言い換えた
@@ -161,6 +162,7 @@ Android の「アプリごとの言語」（Android 13 以降の設定）に、�
 - **iOS Simulator（iPhone 18 Pro、Release ビルド）** で、設定画面から es・fr・de に切り替え、Settings、Data、About、Today、Calendar、Insights、Add Activity を見た。3言語とも、はみ出し・欠けは無かった。es の12時間表示（「a. m.」「p. m.」）の、時の一覧も見た
 - **iOS Simulator（iPhone SE 第3世代、375 x 667 pt。iPhone 8 と同じ画面の大きさ）** に新規インストールし、端末の言語を de にして、「システムに従う」のまま確認した。初回起動から、オンボーディング・確認ダイアログ・Today がドイツ語で出た。de・es・fr の Add Activity（12時間表示）で、日時の5列と見出しに、はみ出し・欠けは無い。**es の「12 a. m.」は、時のセルに収めるために文字がわずかに縮む**（折り返しや欠けは無い）
 - iOS のビルドの `CFBundleLocalizations` に es・fr・de が入る
+- 小数点（2026-12-22、`fix/decimal-separator`）: R8 入りの release APK（Android エミュレータ）で、Insights の平均間隔が ru「1,6 дня」、es「1,6 días」、fr「1,6 jour」、de「1,6 Tage」と出る。iOS は未確認（コードは言語共通の `t()` だけで、プラットフォーム差は無い）
 - 複数形: iOS の Release ビルド（Hermes）で、es「hace 5 días」、de「vor 5 Tagen」が正しく出る（ポリフィルが es・fr・de の locale-data で動いている）
 - **Android エミュレータ（`Filto_API_36`、R8 入りの release APK、arm64、`EXPO_PUBLIC_HEALTH_CONNECT_ENABLED=1`）に新規インストール**して確認した（2026-12-22）。起動直後の logcat に `FATAL EXCEPTION`・`has been rejected` は無い
   - Settings、Health Connect（切断状態）、Activity Details、Delete Data、About、Today、Calendar、Insights、Add Activity を、es・fr・de で見た。長い文の画面も含めて、はみ出し・欠けは無い。es の12時間表示（「12:46 a. m.」「12 a. m.」）も収まる
@@ -170,7 +172,6 @@ Android の「アプリごとの言語」（Android 13 以降の設定）に、�
 確認していないこと（出す前に判断する）:
 
 - **es・fr・de の訳は機械翻訳で、母語話者の確認をしていない**
-- **小数点が、全言語で「.」のまま**（「1.6 jour」「2.5 días」「2.5 Tage」。ru も「1.6 дня」）。es・fr・de・ru の慣習は「,」。`formatAverageIntervalDays`（`lib/statistics.ts`）が `toFixed(1)` で作っていて、es・fr・de の追加が持ち込んだものではない。**直すなら別ブランチで、ru・es・fr・de をまとめて**（公開済みの ru の表示も変わる。`i18nRuHi`・`i18nEsFrDe`・`statistics` のテストの期待値と、03-insights のスクリーンショット（ru・es・fr・de）の撮り直しが付く）。2026-12-22 のレビューで指摘され、今回は直さないと判断した
 - iOS の実機（iPhone 8）、Android の実機（Pixel 11・Pixel 3）での確認。**Android は、エミュレータだけ**
 - Android で、端末の言語が es・fr のときの「システムに従う」（de だけ確認した）
 - Activity Detail（編集）、App Lock の各画面、Health Connect に接続した状態の画面（エミュレータでは切断状態だけ見た）。文面は、`{{変数}}` の一致までは `check-i18n` で見ている

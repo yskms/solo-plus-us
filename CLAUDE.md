@@ -250,6 +250,7 @@ HTML コメントはそのまま配信されて誰でもソースで読めるの
 日本語・英語・ロシア語・ヒンディー語・スペイン語・フランス語・ドイツ語（`i18next`/`react-i18next`、D-53。ru・hi は 2026-12-17 に追加、D-59。es・fr・de は 2026-12-22 に追加、D-60）。リソースは `locales/{en,ja,ru,hi,es,fr,de}.json`。
 
 - **`lib/` 配下の関数は `i18next` を直接 import せず、呼び出し元の `useTranslation()` から `TFunction` を引数で渡す**（新しい関数も踏襲する）
+- **小数の表示は `common.decimalSeparator`（ru・es・fr・de は「,」、en・ja・hi は「.」）。`toFixed` の結果をそのまま出さない**（`lib/statistics.ts`。複数形の `count` は「.」の素の数値のまま）
 - **`t()` のキーに厳密な型は付けていない**（試して撤回済み）。typo はコンパイルを通るので、`npm run check-i18n`（手動実行）で確認する
 - 複数形は `count` + `_one`/`_other`。`en.json` は両方が必要。**ru は `_one`/`_few`/`_many`/`_other` の4つ、hi・de は `_one`/`_other`、es・fr は `_one`/`_many`/`_other`**（es・fr の `_many` は100万単位の形で、文は `_other` と同じ。`check-i18n` が言語ごとに検査する）。`ja.json` は `_other` 付きが規約（接尾辞なしでも解決できるので必須ではない）
 - **Hermes には `Intl.PluralRules` が無い。** `lib/i18n/index.ts` がポリフィルを実行時ガード付き `require` で読み込んでいる（静的 `import` にしない）。**複数形キーを足したら、実機で count=1 のケースを目視確認する**（`tsc`/`jest` では検出できない）
