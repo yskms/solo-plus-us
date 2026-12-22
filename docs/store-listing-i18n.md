@@ -61,7 +61,7 @@
 - fr の文面は、通常のスペースで書いてある（アプリ内の文字列は、`?`・`!`・`;`・`:` の前を no-break space にしている。掲載文は、Console に貼るので、通常のスペースのまま）
 - Health Connect とプライバシーの段落は、意味を変えていない（ru・hi と同じ。「Everything stays on your device」に当たる文は入れない）
 - 末尾の対応言語の1文は、7言語（en・ja・ru・hi・es・fr・de）。**この版を出すときは、2〜5 の末尾の1文も7言語へ変える**
-- 画像（フィーチャーグラフィック、スクリーンショット）は、**まだ作っていない**。フィーチャーグラフィックは Latin 文字なので PIL で描ける（ヒンディー語のような CoreText は要らない）。スクリーンショットは、上の「スクリーンショットの作り方」のとおり、es・fr・de の画面で撮る
+- 画像（フィーチャーグラフィック、スクリーンショット）は、**2026-12-22 に作った**（`assets/images/feature-graphic-1024x500-{es,fr,de}.png`、`assets/store-screenshots/{es,fr,de}/` の各4枚）。作り方は、下の「フィーチャーグラフィックの作り方」「スクリーンショットの作り方」
 - 母語話者の確認、逆翻訳は、できていない（下の「逆翻訳の確認」の表にも、es・fr・de は載せていない）
 
 ---
@@ -108,11 +108,14 @@ CoreText（Swift）で文字を描き、PIL で重ねる。
 |---|---|---|---|
 | ru | HelveticaNeue-Bold 29.5px（キリル文字に対応） | HelveticaNeue 24px | 1行目 285、2行目 327 |
 | hi | KohinoorDevanagari-Semibold 29px | KohinoorDevanagari-Regular 24px | 1行目 285、2行目 327 |
+| es・fr・de | ru と同じ（HelveticaNeue-Bold 29.5px、HelveticaNeue 24px） | | 1行目 285、2行目 327 |
+
+**es・fr・de は Latin 文字なので、PIL で描いた**（上の「ヒンディー語は PIL で描かない」の対象外）。`ImageFont.truetype('/System/Library/Fonts/HelveticaNeue.ttc', 大きさ×8, index=1)`（Bold。細めは `index=0`）で、8倍の大きさの透明レイヤーに `anchor='ls'`（左端・基準線）で描き、LANCZOS で縮小して重ねる。文面（2026-12-22）：es「Registro de sexo y autoplacer」/「Health Connect opcional」、fr「Journal du sexe et du plaisir solo」/「Health Connect en option」、de「Sex und Selbstbefriedigung erfassen」/「Optionale Health-Connect-Synchronisierung」。1行目の右端は、いちばん長い de でも x=953（画像の幅 1024 の内側）。
 
 en 版の再現（HelveticaNeue-Bold 29.5px）は、元の画像と、行の範囲が x 437〜821・y 264〜290（元は 437〜822・264〜289）まで合った。文字の太さは、元の画像のほうがわずかに濃い。
 ja 版（ヒラギノ角ゴ）は、この手順では作り直していない。スクリプトは、作業用の一時フォルダにあって消えるので、作り直すときは上の手順どおりに書く（CoreText の `CTLineDraw` で、`ctx.textPosition = (437, 500 - 基準線)`）。
 
-## スクリーンショットの作り方（ru・hi）
+## スクリーンショットの作り方（ru・hi・es・fr・de）
 
 `assets/store-screenshots/ru/`・`hi/` に、各 4 枚（`01-today`・`02-calendar`・`03-insights`・`04-settings`、1080×2424、ライトテーマ。2026-12-18 撮影）。
 構成は en・ja と同じ。ただし en・ja の画像（2026-09-23 撮影）は Health Connect の無い版で、設定に「Health Connect」の行が無い。ru・hi は 1.0.8（HC 版）の画面なので、設定に HEALTH の行と、バージョン 1.0.8 が写る。
@@ -124,4 +127,14 @@ ja 版（ヒラギノ角ゴ）は、この手順では作り直していない�
 5. **撮影:** `adb exec-out screencap -p > xx.png`。画面を切り替えたら、2〜4 秒待つ（短いと、スクロールバーが右端に写る。「今日」は 4 秒）。撮ったら、画像を目視し、右端にスクロールバーが無いことも確かめる
 6. 終わったら、エミュレータの設定（密度・文字サイズ・デモモード）と、入れたアプリ・`Download` のファイルを戻す。起動したエミュレータは、自分で止める
 
-画像の中身は、ダミーのデータだけ（詳細項目の個別名は写らない。store-listing.md の方針どおり）。Play の画像は、言語ごとに別のものを設定できる。
+画像の中身は、ダミーのデータだけ（詳細項目の個別名は写らない。store-listing.md の方針どおり）。
+
+**es・fr・de（2026-12-22 撮影）も、同じ手順。** ru・hi との違いと、つまずいた点：
+
+- 設定の「バージョン」は 1.0.8 が写る（撮ったビルドの版。次のリリースは 1.0.9 の見込みで、写る版と食い違う。気になるなら、リリースするビルドで撮り直す）
+- 撮影日がデモデータの最終日（18 日）の4日後なので、「今日」の「最近の記録」は「Today」でなく相対表記（es「hace 4 días」、fr「il y a 4 jours」、de「vor 4 Tagen」）になる。カレンダーは今日（22）が強調色で、18 日を選んで一覧に1件出した。**ru・hi の「今日」「18 日」の構図とは、この点だけ違う**（未来の日にデータを置いて合わせない。「今日」の画面に未来の記録が並ぶのは不自然）
+- 「平均の間隔」は「1.6」と小数点がピリオドのまま（fr「1.6 jour」、de「1.6 Tage」）。アプリが言語によらず `.` で出す既存の挙動（ru「1.6 дня」も同じ）で、この追加の対象外
+- 日の選び方は、カレンダーの日付のセルの `contentDescription`（es「18 dic, En pareja: 1」、fr「18 déc., À deux : 1」、de「18. Dez, Zu zweit: 1」）を `uiautomator dump` で探してタップした。座標の固定は、言語で行の位置が変わるので使わない
+- Wi-Fi のアイコンが出ないときは、デモモードを `exit` してから `enter` し直し、`clock`・`battery`・`network -e mobile hide`・`network -e wifi show ...`・`notifications` を **1つずつ別の broadcast で、wifi を最後に** 送る（まとめて送ると、wifi が出なかった）
+- インポートのファイルピッカーでは、`Download` へ送った `demo.json` が最初の「最近」に出る（`Downloads` を開く必要が無かった）
+- 撮影後は、エミュレータの設定を戻し（`wm density reset`、`font_scale 1.0`、デモモード off）、アプリと `Download` のファイルを消して、自分が起動したエミュレータを止めたPlay の画像は、言語ごとに別のものを設定できる。

@@ -12,7 +12,7 @@ Play Consoleへ貼る順に並べてある。各ブロックの中身だけを�
 | 4. ru-RU | 新規（「翻訳を管理」で言語を追加）。名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット |
 | 5. hi-IN | 同上 |
 | 配信国 | 除外していた14か国を追加（2026-12-18 に Console で入力。1.0.8 と同じ送信で、2026-12-19 に公開） |
-| 6. es（es-419 ほか）、7. fr-FR、8. de-DE | **下書き（2026-12-22）。** es・fr・de の画面を入れたアプリ（`feat/i18n-es-fr-de`、未リリース）と同じ送信で出す。画像は未作成。この版を出すときは、2〜5 の詳しい説明の末尾の1文（対応言語）も7言語へ変える（下の 2〜5 は、1.0.8 の公開中の文面のまま） |
+| 6. es（es-419 ほか）、7. fr-FR、8. de-DE | **下書き（2026-12-22）。** es・fr・de の画面を入れたアプリ（`feat/i18n-es-fr-de`、未リリース）と同じ送信で出す。画像（フィーチャーグラフィック・スクリーンショット）は作成済み（2026-12-22）。この版を出すときは、2〜5 の詳しい説明の末尾の1文（対応言語）も7言語へ変える（下の 2〜5 は、1.0.8 の公開中の文面のまま） |
 
 - 簡単な説明に、価格・宣伝を示す語（「no ads」「無料」など）を入れない（Console の警告になる）
 - 性的な語の置き方、書かないこと、医療効果を主張しないこと: 下の「書くときに守ったこと」
@@ -332,8 +332,8 @@ Disponible en inglés, japonés, ruso, hindi, español, francés y alemán.
 
 ### グラフィック
 
-- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-es.png`（**未作成**。文面の案: 「Registro de sexo y autoplacer / Health Connect opcional」）
-- スクリーンショット（携帯電話）: `assets/store-screenshots/es/` の4枚（**未作成**。順は en と同じ）
+- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-es.png`（作成済み、2026-12-22。文面: 「Registro de sexo y autoplacer / Health Connect opcional」）
+- スクリーンショット（携帯電話）: `assets/store-screenshots/es/` の4枚（作成済み、2026-12-22。順は en と同じ。撮り方と注意: [store-listing-i18n.md](store-listing-i18n.md)「スクリーンショットの作り方」）
 
 ## 7. サブ言語（フランス語 fr-FR）新規（下書き）
 
@@ -391,8 +391,8 @@ Disponible en anglais, japonais, russe, hindi, espagnol, français et allemand.
 
 ### グラフィック
 
-- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-fr.png`（**未作成**。文面の案: 「Journal du sexe et du plaisir solo / Health Connect en option」）
-- スクリーンショット（携帯電話）: `assets/store-screenshots/fr/` の4枚（**未作成**。順は en と同じ）
+- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-fr.png`（作成済み、2026-12-22。文面: 「Journal du sexe et du plaisir solo / Health Connect en option」）
+- スクリーンショット（携帯電話）: `assets/store-screenshots/fr/` の4枚（作成済み、2026-12-22。順は en と同じ。撮り方と注意: [store-listing-i18n.md](store-listing-i18n.md)「スクリーンショットの作り方」）
 
 ## 8. サブ言語（ドイツ語 de-DE）新規（下書き）
 
@@ -450,8 +450,8 @@ Verfügbar auf Englisch, Japanisch, Russisch, Hindi, Spanisch, Französisch und 
 
 ### グラフィック
 
-- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-de.png`（**未作成**。文面の案: 「Sex und Selbstbefriedigung erfassen / Optionale Health-Connect-Sync」）
-- スクリーンショット（携帯電話）: `assets/store-screenshots/de/` の4枚（**未作成**。順は en と同じ）
+- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-de.png`（作成済み、2026-12-22。文面: 「Sex und Selbstbefriedigung erfassen / Optionale Health-Connect-Synchronisierung」）
+- スクリーンショット（携帯電話）: `assets/store-screenshots/de/` の4枚（作成済み、2026-12-22。順は en と同じ。撮り方と注意: [store-listing-i18n.md](store-listing-i18n.md)「スクリーンショットの作り方」）
 
 ## 9. 全言語共通の欄（変更なし）
 
