@@ -1,18 +1,21 @@
 # Google Play ストア掲載文（コピペ用）
 
-Play Consoleへ貼る順に並べてある。各ブロックの中身だけを、そのまま貼る。見出しの括弧内は字数と上限（2026-12-22時点。直したら数え直す。Playの数え方は、Consoleの文字数カウンターで最終確認する）。
+Play Consoleへ貼る順（英語、スペイン語、ドイツ語、ヒンディー語、フランス語、ロシア語、日本語）に並べてある。各ブロックの中身だけを、そのまま貼る。見出しの括弧内は字数と上限（2026-12-22時点。直したら数え直す。Playの数え方は、Consoleの文字数カウンターで最終確認する）。
 
-**直近の送信は、Android 1.0.8（versionCode 14）。2026-12-18 23:28 に送信（送信 ID 16、6件の変更）し、2026-12-19 02:15 に「公開」になった（ユーザーの報告と、Console の送信の詳細）。** アプリの画面をロシア語・ヒンディー語に対応した版で、ru・hi の掲載の追加、en・ja の詳しい説明の末尾の1文の変更、除外していた14か国の追加を、同じ送信で出した（2026-12-18、ユーザーの判断）。下の 2〜5 の文面は、その送信に入れたものから、末尾の対応言語の1文だけを除いてある（2026-12-22 に、ユーザーが全言語で削除すると決めた）。**Console に出ている 2〜5 には、まだこの1文がある**（次の送信で貼り直す）。公開ページの本文との照合（「公開後の確認」の手順）は、まだしていない。審査で指摘が出たときは、「書くときに守ったこと」のとおり、まず旧文面へ戻す。
+**直近の送信は、Android 1.0.9（versionCode 15）。2026-12-22 に、ユーザーが提出したと報告した**（提出日時・送信 ID・Console に入れた内容は、未確認）。アプリの画面をスペイン語・フランス語・ドイツ語に対応した版で、es・fr・de の掲載の追加、en・ja・ru・hi の詳しい説明の末尾の1文（対応言語）の削除、ru-RU の 03-insights の差し替えを、同じ送信で出す計画だった（2026-12-22）。その前の 1.0.8（versionCode 14）は、2026-12-18 23:28 に送信（送信 ID 16、6件の変更）し、2026-12-19 02:15 に「公開」になった（ユーザーの報告と、Console の送信の詳細。ru・hi の掲載の追加、en・ja の末尾の1文の変更、除外していた14か国の追加を、同じ送信で出した）。下の en・hi・ru・ja の文面は、1.0.8 の公開中の文面から、末尾の対応言語の1文だけを除いてある（2026-12-22 に、ユーザーが全言語で削除すると決めた）。公開ページの本文との照合（「公開後の確認」の手順）は、まだしていない。審査で指摘が出たときは、「書くときに守ったこと」のとおり、まず旧文面へ戻す。
 
-| 貼る場所 | 1.0.8 の送信 |
+| 貼る場所 | 1.0.9 の送信で入れる計画のもの（Console に入れた内容は未確認） |
 |---|---|
-| 1. リリースノート | 新規（上の見出しは 1.0.9 の分。1.0.8 の4言語分は、下の「過去のリリースノート」へ移した） |
-| 2. en-US | **詳しい説明の末尾の1文だけ変更。** 名前・簡単な説明は公開中のまま（貼り直し不要） |
-| 3. ja-JP | 同上 |
-| 4. ru-RU | 新規（「翻訳を管理」で言語を追加）。名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット |
-| 5. hi-IN | 同上 |
-| 配信国 | 除外していた14か国を追加（2026-12-18 に Console で入力。1.0.8 と同じ送信で、2026-12-19 に公開） |
-| 6. es（es-419 ほか）、7. fr-FR、8. de-DE | **下書き（2026-12-22）。** es・fr・de の画面を入れたアプリ（2026-12-22 に main へマージ済み、未リリース）と同じ送信で出す。画像（フィーチャーグラフィック・スクリーンショット）は作成済み（2026-12-22）。この版を出すときは、2〜5 の詳しい説明も、末尾の1文（対応言語）を削除した文面に貼り直す（下の 2〜5 は削除済み。Console に出ているものには、まだこの1文がある）。言語を足しても、この1文は書かない |
+| 1. リリースノート | 新規（9タグ。1.0.8 の4言語分は、下の「過去のリリースノート」へ移した） |
+| 2. en-US | 詳しい説明の末尾の1文（対応言語）を削除。名前・簡単な説明は公開中のまま（貼り直し不要） |
+| 3. es（es-419・es-ES・es-US） | **新規・下書き**（「翻訳を管理」で言語を追加）。名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット。es・fr・de の画面を入れたアプリ（2026-12-22 に main へマージ済み）と同じ送信で出す。画像は作成済み（2026-12-22） |
+| 4. de-DE | 同上 |
+| 5. hi-IN | 詳しい説明の末尾の1文（対応言語）を削除。ほかは公開中のまま |
+| 6. fr-FR | 3 と同じ（新規・下書き） |
+| 7. ru-RU | 詳しい説明の末尾の1文（対応言語）を削除。03-insights のスクリーンショットを差し替え。ほかは公開中のまま |
+| 8. ja-JP | 詳しい説明の末尾の1文（対応言語）を削除。ほかは公開中のまま |
+
+言語を足しても、末尾の対応言語の1文は書かない。1.0.8 で出した除外14か国の追加は、「配信国の方針」にある。
 
 - 簡単な説明に、価格・宣伝を示す語（「no ads」「無料」など）を入れない（Console の警告になる）
 - 性的な語の置き方、書かないこと、医療効果を主張しないこと: 下の「書くときに守ったこと」
@@ -22,22 +25,13 @@ Play Consoleへ貼る順に並べてある。各ブロックの中身だけを�
 
 ## 1. リリースノート（1.0.9、versionCode 15）
 
-リリースの作成画面の「リリースノート」欄。言語タグ付きの形のまま1回に貼る（9タグ。**es は、掲載を入れる es-419・es-ES・es-US の3つに、同じ文を入れる**）。タグの中の字数（各言語の上限は500）: en 161字・ja 70字・ru 172字・hi 157字・es 182字・fr 225字・de 222字。リリース名は `15 (1.0.9)`。
+リリースの作成画面の「リリースノート」欄。言語タグ付きの形のまま1回に貼る（9タグ。**es は、掲載を入れる es-419・es-ES・es-US の3つに、同じ文を入れる**）。タグの中の字数（各言語の上限は500）: en 161字・es 182字・de 222字・hi 157字・fr 225字・ru 172字・ja 70字。リリース名は `15 (1.0.9)`。
 全言語、1行（言語の追加）だけ。ru・es・fr・de の平均間隔の小数点が「,」になった変更（`common.decimalSeparator`）は、細かい変更なので書かない（2026-12-22、ユーザーの判断）。es・fr・de の文は機械翻訳で、母語話者の確認をしていない。
 
 ```text
 <en-US>
 - Added Spanish, French and German. If your device is set to one of them, the app now shows in that language. You can also pick a language in Settings > Language
 </en-US>
-<ja-JP>
-・スペイン語、フランス語、ドイツ語に対応しました。端末の言語がいずれかのときは、その言語で表示されます。設定の「言語」から選ぶこともできます
-</ja-JP>
-<ru-RU>
-- Добавлены испанский, французский и немецкий языки. Если на устройстве выбран один из них, приложение будет на нём. Язык также можно выбрать в разделе «Настройки» › «Язык»
-</ru-RU>
-<hi-IN>
-- स्पेनिश, फ़्रेंच और जर्मन भाषा जोड़ी गई हैं। अगर आपके डिवाइस की भाषा इनमें से कोई है, तो ऐप उसी भाषा में दिखेगा। सेटिंग्स › भाषा से भी भाषा चुनी जा सकती है
-</hi-IN>
 <es-419>
 - Ahora la app está disponible en español, francés y alemán. Si tu dispositivo usa uno de estos idiomas, la app se mostrará en él. También puedes elegir el idioma en Ajustes › Idioma
 </es-419>
@@ -47,12 +41,21 @@ Play Consoleへ貼る順に並べてある。各ブロックの中身だけを�
 <es-US>
 - Ahora la app está disponible en español, francés y alemán. Si tu dispositivo usa uno de estos idiomas, la app se mostrará en él. También puedes elegir el idioma en Ajustes › Idioma
 </es-US>
-<fr-FR>
-- L’app est désormais disponible en espagnol, en français et en allemand. Si votre appareil est réglé sur l’une de ces langues, l’app s’affichera dans cette langue. Vous pouvez aussi choisir la langue dans Paramètres › Langue
-</fr-FR>
 <de-DE>
 - Die App ist jetzt auf Spanisch, Französisch und Deutsch verfügbar. Ist dein Gerät auf eine dieser Sprachen eingestellt, erscheint die App in dieser Sprache. Du kannst die Sprache auch unter Einstellungen › Sprache wählen
 </de-DE>
+<hi-IN>
+- स्पेनिश, फ़्रेंच और जर्मन भाषा जोड़ी गई हैं। अगर आपके डिवाइस की भाषा इनमें से कोई है, तो ऐप उसी भाषा में दिखेगा। सेटिंग्स › भाषा से भी भाषा चुनी जा सकती है
+</hi-IN>
+<fr-FR>
+- L’app est désormais disponible en espagnol, en français et en allemand. Si votre appareil est réglé sur l’une de ces langues, l’app s’affichera dans cette langue. Vous pouvez aussi choisir la langue dans Paramètres › Langue
+</fr-FR>
+<ru-RU>
+- Добавлены испанский, французский и немецкий языки. Если на устройстве выбран один из них, приложение будет на нём. Язык также можно выбрать в разделе «Настройки» › «Язык»
+</ru-RU>
+<ja-JP>
+・スペイン語、フランス語、ドイツ語に対応しました。端末の言語がいずれかのときは、その言語で表示されます。設定の「言語」から選ぶこともできます
+</ja-JP>
 ```
 
 ## 2. デフォルト言語（英語 en-US）
@@ -113,119 +116,119 @@ Export a full JSON backup at any time, or a CSV for your own analysis. Import a 
 - スクリーンショット（携帯電話）: `assets/store-screenshots/en/` の4枚（01-today、02-calendar、03-insights、04-settings の順。変更なし）
 - アプリのアイコン（512×512）: `assets/images/play-store-icon-512.png`（全言語共通。変更なし）
 
-## 3. サブ言語（日本語 ja-JP）
+## 3. サブ言語（スペイン語 es-419・es-ES・es-US）新規（下書き）
 
-同じ「ストアの掲載情報」で、日本語（ja-JP）の掲載情報へ切り替えて貼る。
+「ストアの掲載情報」の「翻訳を管理」で、es-419 を追加して貼る。es-ES・es-US も、Console の候補にあれば、同じ文面を入れる（候補は Console で確認する。Console の統計では、スペイン語の閲覧が es-US から来ていた）。**下書き。es・fr・de の画面を入れたアプリと同じ送信に入れる（まだ送信しない）。** 訳の判断・母語話者の確認ができていないこと: [store-listing-i18n.md](store-listing-i18n.md)。
 
-### アプリ名（22/30）変更なし
+### アプリ名（26/30）
 
 ```text
-Solo + Us: 性行為・自慰行為の記録
+Solo + Us: Registro sexual
 ```
 
-### 簡単な説明（36/80）変更なし
+### 簡単な説明（75/80）
 
 ```text
-性行為・自慰行為の記録アプリ。ヘルスコネクト対応、アカウント登録は不要。
+Registro privado de sexo y autoplacer. Health Connect opcional, sin cuenta.
 ```
 
-### 詳しい説明（1260/4000）末尾の1文（対応言語）を削除
+### 詳しい説明（2987/4000）
 
 ```text
-Solo + Us は、性行為（セックス）とオナニー（自慰行為）を記録するトラッカーアプリです。パートナーとの時間も、ひとりの時間も、自分だけのライフログとして残せます。
+Solo + Us es un registro privado de sexo y masturbación (autoplacer), tanto si estás a solas como en pareja.
 
-歩数や睡眠を記録するように、性生活も記録してみませんか？なんとなく感じていた変化も、記録を続けることで数字として見えてきます。
+Del mismo modo que llevas el control de tus pasos o de tu sueño, también puedes llevar el de tu vida sexual. Con el tiempo, verás cambios en la frecuencia que, de otro modo, quizá no habrías notado.
 
-記録は端末内の暗号化されたデータベースに保存されます。アカウント登録は不要で、サーバーとの同期もなく、広告もありません。
+Tus registros se guardan en tu dispositivo, en una base de datos cifrada. No hay que crear una cuenta, no hay ningún servidor con el que sincronizar y no hay publicidad.
 
-数秒で記録できる
-アプリを開いて、「ソロ」か「パートナーと」を選ぶだけ。間違えて押しても、その場で取り消せます。日時を間違えたときは、あとから変更できます。
+REGISTRA EN SEGUNDOS
+Abre la app y toca una vez «A solas» o «En pareja». Si lo tocas sin querer, puedes deshacerlo al instante. ¿Registraste el día o la hora equivocados? Puedes cambiarlos después.
 
-記録する項目は自分で選ぶ
-詳細項目の入力は常に任意で、記録のときに尋ねられることはありません。避妊、オーガズム、所要時間、前後の気分、自由記入のメモなどから、気になるものだけをオンにして、記録したい日にだけ書き足せます。既定値を設定して、自動で入力させることもできます。
+REGISTRA SOLO LO QUE QUIERAS
+Los detalles son siempre opcionales y nunca se piden al registrar. Activa solo los que te interesen (protección, orgasmo, duración, estado de ánimo antes y después, y una nota de texto libre) y añádelos más tarde, los días que quieras. También puedes definir un valor predeterminado para que un detalle se rellene solo.
 
-記録を振り返る
-「今日」では今月の件数と、ソロ / パートナーとの内訳、直近の記録をひと目で確認できます。「カレンダー」では月表示と、その日の記録の一覧が見られます。「サマリー」では合計、内訳、記録と記録の平均間隔が分かります。
+DESCUBRE TUS PATRONES
+«Hoy» muestra el mes de un vistazo, con el desglose entre «A solas» y «En pareja» y tus registros más recientes. «Calendario» ofrece una vista mensual y los registros de cualquier día. «Resumen» muestra tus totales, la proporción entre «A solas» y «En pareja» y tu intervalo medio entre registros.
 
-ヘルスコネクト（Health Connect）と同期（任意）
-性行為の記録を、ほかの健康データと一緒にヘルスコネクトに保存できます。初期設定ではオフで、設定の「Health Connect と同期」から有効にできます。
+SINCRONIZACIÓN CON HEALTH CONNECT (OPCIONAL)
+Guarda tu registro en Health Connect como entradas de actividad sexual, junto con tus demás datos de salud. La sincronización está desactivada de forma predeterminada. Para usarla, activa «Sincronizar con Health Connect» en «Ajustes».
 
-有効にすると、記録の追加・編集・削除がヘルスコネクトにも自動で反映されます。保存されるのは日時と避妊具等の使用有無だけで、ソロとパートナーの区別は保存されません。有効にする前の記録も、送るかどうかを選べます。
+Una vez activada, los registros nuevos, editados y eliminados se reflejan automáticamente en Health Connect. Solo se guardan la fecha, la hora y si se usó protección. No se distingue entre los registros «A solas» y «En pareja». También puedes elegir enviar los registros que hiciste antes de activarla.
 
-ヘルスコネクトでこのデータの読み取りを許可した他のアプリは、これらの記録を読み取れます。Solo + Us がヘルスコネクトから情報を読み取ることはありません。同期をオフにしたり、アンインストールしたりしても、ヘルスコネクトに保存済みの記録は残ります。削除する場合は、ヘルスコネクト側で操作してください。
+Otras apps pueden leer estas entradas si les das permiso en Health Connect. Solo + Us nunca lee nada de Health Connect. Desactivar la sincronización o desinstalar Solo + Us no elimina las entradas que ya están en Health Connect. Puedes eliminarlas allí.
 
-プライバシーのための設計
-・暗号化されたローカルデータベース
-・端末の指紋 / 顔 / パスコードによるアプリロック
-・アプリ履歴でのプレビューを隠す機能
-・スクリーンショットのブロック（任意）
-・アカウント登録なし、広告なし、トラッキングなし
+PENSADA PARA LA PRIVACIDAD
+- Base de datos local cifrada
+- Bloqueo de la app con la huella, el rostro o el código de tu dispositivo
+- Oculta la vista previa de la app en las aplicaciones recientes
+- Bloqueo de capturas de pantalla opcional
+- Sin cuenta, sin anuncios, sin rastreo
 
-データはあなたのもの
-いつでも JSON で完全なバックアップを書き出せます。分析用に CSV で書き出すこともできます。バックアップからの復元にも対応しており、新しい記録だけを追加するか、すべて置き換えるかを選べます。データはいつでも持ち出せ、あなたの手元で管理できます。暗号化の鍵は端末の外に出ないため、機種変更をしても記録は自動では引き継がれません。変更の前に JSON のバックアップを書き出し、新しい端末で読み込んでください。
-```
-
-### グラフィック
-
-- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-ja.png`（変更なし。「性行為・自慰行為を記録する / ヘルスコネクトとの同期にも対応」）
-- スクリーンショット（携帯電話）: `assets/store-screenshots/ja/` の4枚（順は en と同じ。変更なし）
-
-## 4. サブ言語（ロシア語 ru-RU）新規
-
-「ストアの掲載情報」の「翻訳を管理」で ru-RU を追加してから貼る。訳の判断・逆翻訳・母語話者の確認ができていないこと: [store-listing-i18n.md](store-listing-i18n.md)。
-
-### アプリ名（23/30）
-
-```text
-Solo + Us: Трекер секса
-```
-
-### 簡単な説明（71/80）
-
-```text
-Приватный журнал секса и самоудовлетворения. Health Connect по желанию.
-```
-
-### 詳しい説明（2863/4000）末尾の1文（対応言語）を削除
-
-```text
-Solo + Us: приватный журнал секса и мастурбации (самоудовлетворения), в одиночку или с партнёром.
-
-Так же, как вы отслеживаете шаги или сон, можно отслеживать и свою сексуальную жизнь. Со временем вы увидите изменения в частоте, которые иначе могли бы остаться незамеченными.
-
-Ваши записи хранятся на вашем устройстве в зашифрованной базе данных. Не нужно создавать аккаунт, нет сервера для синхронизации и нет рекламы.
-
-ЗАПИСЬ ЗА СЕКУНДЫ
-Откройте приложение и один раз нажмите «Соло» или «С партнёром». Если нажали по ошибке, это можно сразу отменить. Записали не тот день или время? Позже их можно изменить.
-
-ОТМЕЧАЙТЕ ТОЛЬКО НУЖНОЕ
-Подробности всегда необязательны, и при записи о них не спрашивают. Включите только те, которые важны для вас (защита, оргазм, продолжительность, настроение до и после, текстовая заметка), и добавляйте их позже, в те дни, когда захотите. Можно также задать значение по умолчанию, чтобы подробность заполнялась автоматически.
-
-ЗАМЕЧАЙТЕ ЗАКОНОМЕРНОСТИ
-«Сегодня» показывает текущий месяц: разбивку на «Соло» и «С партнёром» и последние записи. «Календарь» показывает месяц целиком и записи за любой день. «Сводка» показывает общее число записей, соотношение «Соло» и «С партнёром» и средний интервал между записями.
-
-СИНХРОНИЗАЦИЯ С HEALTH CONNECT (НЕОБЯЗАТЕЛЬНО)
-Сохраняйте журнал в Health Connect в виде записей о сексуальной активности, рядом с другими данными о здоровье. По умолчанию синхронизация выключена. Чтобы использовать её, включите «Синхронизация с Health Connect» в разделе «Настройки».
-
-После включения новые, изменённые и удалённые записи автоматически отражаются в Health Connect. Сохраняются только дата, время и отметка о том, использовалась ли защита. Записи «Соло» и «С партнёром» не различаются. Можно также отправить записи, сделанные до включения синхронизации.
-
-Другие приложения могут читать эти записи, если вы разрешите им это в Health Connect. Solo + Us никогда ничего не читает из Health Connect. Выключение синхронизации или удаление Solo + Us не удаляет записи, уже сохранённые в Health Connect. Их можно удалить там.
-
-СОЗДАНО ДЛЯ ПРИВАТНОСТИ
-- Зашифрованная локальная база данных
-- Блокировка приложения отпечатком пальца, лицом или кодом устройства
-- Скрытие превью приложения в списке недавних приложений
-- Блокировка скриншотов (по желанию)
-- Без аккаунта, рекламы и отслеживания
-
-ВАШИ ДАННЫЕ ПРИНАДЛЕЖАТ ВАМ
-В любой момент можно экспортировать полную резервную копию в формате JSON или файл CSV для собственного анализа. Резервную копию можно импортировать, чтобы восстановить записи: добавить только новые или заменить всё. Ваши данные остаются переносимыми и под вашим контролем. Записи не переносятся на новый телефон автоматически, потому что ключ шифрования никогда не покидает устройство. Перед сменой телефона экспортируйте резервную копию в JSON и импортируйте её на новом устройстве.
+TUS DATOS SON TUYOS
+Exporta una copia de seguridad completa en JSON en cualquier momento, o un CSV para tu propio análisis. Importa una copia de seguridad para restaurar tus registros, añadiendo solo las entradas nuevas o reemplazándolo todo. Tus datos siguen siendo portables y bajo tu control. Tus registros no se transfieren automáticamente a un teléfono nuevo, porque la clave de cifrado nunca sale de tu dispositivo. Antes de cambiar de teléfono, exporta una copia de seguridad en JSON e impórtala en el nuevo.
 ```
 
 ### グラフィック
 
-- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-ru.png`（「Учёт секса и самоудовлетворения / Health Connect по желанию」）
-- スクリーンショット（携帯電話）: `assets/store-screenshots/ru/` の4枚（順は en と同じ。1.0.8 の画面で撮影、2026-12-18）
+- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-es.png`（作成済み、2026-12-22。文面: 「Registro de sexo y autoplacer / Health Connect opcional」）
+- スクリーンショット（携帯電話）: `assets/store-screenshots/es/` の4枚（作成済み、2026-12-22。順は en と同じ。撮り方と注意: [store-listing-i18n.md](store-listing-i18n.md)「スクリーンショットの作り方」）
+
+## 4. サブ言語（ドイツ語 de-DE）新規（下書き）
+
+「ストアの掲載情報」の「翻訳を管理」で de-DE を追加してから貼る。**下書き。es・fr・de の画面を入れたアプリと同じ送信に入れる（まだ送信しない）。** 訳の判断・母語話者の確認ができていないこと: [store-listing-i18n.md](store-listing-i18n.md)。
+
+### アプリ名（22/30）
+
+```text
+Solo + Us: Sex-Tracker
+```
+
+### 簡単な説明（75/80）
+
+```text
+Privates Protokoll für Sex und Selbstbefriedigung. Health Connect optional.
+```
+
+### 詳しい説明（3178/4000）
+
+```text
+Solo + Us ist ein privates Protokoll für Sex und Masturbation (Selbstbefriedigung), ob solo oder zu zweit.
+
+So wie du deine Schritte oder deinen Schlaf festhältst, kannst du auch dein Sexleben festhalten. Mit der Zeit erkennst du Veränderungen in der Häufigkeit, die dir sonst vielleicht nicht aufgefallen wären.
+
+Deine Einträge werden in einer verschlüsselten Datenbank auf deinem Gerät gespeichert. Du musst kein Konto anlegen, es gibt keinen Server zum Synchronisieren und keine Werbung.
+
+IN SEKUNDEN ERFASST
+Öffne die App und tippe einmal auf „Solo“ oder „Zu zweit“. Wenn du aus Versehen getippt hast, kannst du es sofort rückgängig machen. Falschen Tag oder falsche Uhrzeit erfasst? Du kannst beides nachträglich ändern.
+
+NUR ERFASSEN, WAS DU WILLST
+Details sind immer optional und werden beim Erfassen nie abgefragt. Aktiviere nur die, die dir wichtig sind (Schutz, Orgasmus, Dauer, Stimmung davor und danach sowie eine freie Notiz) und ergänze sie später, an den Tagen, an denen du möchtest. Du kannst auch einen Standardwert festlegen, damit ein Detail automatisch ausgefüllt wird.
+
+DEINE MUSTER ERKENNEN
+„Heute“ zeigt den Monat auf einen Blick, mit der Aufteilung in „Solo“ und „Zu zweit“ und deinen letzten Einträgen. „Kalender“ bietet eine Monatsansicht und die Einträge jedes Tages. „Übersicht“ zeigt deine Summen, die Aufteilung in „Solo“ und „Zu zweit“ und den durchschnittlichen Abstand zwischen den Einträgen.
+
+SYNCHRONISIERUNG MIT HEALTH CONNECT (OPTIONAL)
+Speichere dein Protokoll als Einträge zu sexueller Aktivität in Health Connect, neben deinen anderen Gesundheitsdaten. Die Synchronisierung ist standardmäßig ausgeschaltet. Um sie zu nutzen, aktiviere in den „Einstellungen“ die Option „Mit Health Connect synchronisieren“.
+
+Sobald sie aktiviert ist, werden neue, bearbeitete und gelöschte Einträge automatisch in Health Connect übernommen. Gespeichert werden nur Datum, Uhrzeit und die Angabe, ob Schutz verwendet wurde. „Solo“ und „Zu zweit“ werden nicht unterschieden. Du kannst auch die Einträge senden, die du vor dem Aktivieren gemacht hast.
+
+Andere Apps können diese Einträge lesen, wenn du es ihnen in Health Connect erlaubst. Solo + Us liest nie etwas aus Health Connect zurück. Wenn du die Synchronisierung ausschaltest oder Solo + Us deinstallierst, werden Einträge, die bereits in Health Connect sind, nicht gelöscht. Du kannst sie dort löschen.
+
+FÜR DEN DATENSCHUTZ GEBAUT
+- Verschlüsselte lokale Datenbank
+- App-Sperre mit Fingerabdruck, Gesicht oder Gerätecode
+- Vorschau der App in den zuletzt verwendeten Apps ausblenden
+- Optionale Screenshot-Sperre
+- Kein Konto, keine Werbung, kein Tracking
+
+DEINE DATEN GEHÖREN DIR
+Exportiere jederzeit eine vollständige JSON-Sicherung oder eine CSV-Datei für deine eigene Auswertung. Importiere eine Sicherung, um deine Einträge wiederherzustellen, entweder nur mit den neuen Einträgen oder durch Ersetzen von allem. Deine Daten bleiben übertragbar und unter deiner Kontrolle. Deine Einträge werden nicht automatisch auf ein neues Handy übertragen, weil der Verschlüsselungsschlüssel dein Gerät nie verlässt. Exportiere vor dem Handywechsel eine JSON-Sicherung und importiere sie auf dem neuen Gerät.
+```
+
+### グラフィック
+
+- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-de.png`（作成済み、2026-12-22。文面: 「Sex und Selbstbefriedigung erfassen / Optionale Health-Connect-Synchronisierung」）
+- スクリーンショット（携帯電話）: `assets/store-screenshots/de/` の4枚（作成済み、2026-12-22。順は en と同じ。撮り方と注意: [store-listing-i18n.md](store-listing-i18n.md)「スクリーンショットの作り方」）
 
 ## 5. サブ言語（ヒンディー語 hi-IN）新規
 
@@ -284,64 +287,7 @@ Health Connect सिंक (वैकल्पिक)
 - フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-hi.png`（「सेक्स और हस्तमैथुन का रिकॉर्ड / वैकल्पिक Health Connect सिंक」）
 - スクリーンショット（携帯電話）: `assets/store-screenshots/hi/` の4枚（順は en と同じ。1.0.8 の画面で撮影、2026-12-18）
 
-## 6. サブ言語（スペイン語 es-419・es-ES・es-US）新規（下書き）
-
-「ストアの掲載情報」の「翻訳を管理」で、es-419 を追加して貼る。es-ES・es-US も、Console の候補にあれば、同じ文面を入れる（候補は Console で確認する。Console の統計では、スペイン語の閲覧が es-US から来ていた）。**下書き。es・fr・de の画面を入れたアプリと同じ送信に入れる（まだ送信しない）。** 訳の判断・母語話者の確認ができていないこと: [store-listing-i18n.md](store-listing-i18n.md)。
-
-### アプリ名（26/30）
-
-```text
-Solo + Us: Registro sexual
-```
-
-### 簡単な説明（75/80）
-
-```text
-Registro privado de sexo y autoplacer. Health Connect opcional, sin cuenta.
-```
-
-### 詳しい説明（2987/4000）
-
-```text
-Solo + Us es un registro privado de sexo y masturbación (autoplacer), tanto si estás a solas como en pareja.
-
-Del mismo modo que llevas el control de tus pasos o de tu sueño, también puedes llevar el de tu vida sexual. Con el tiempo, verás cambios en la frecuencia que, de otro modo, quizá no habrías notado.
-
-Tus registros se guardan en tu dispositivo, en una base de datos cifrada. No hay que crear una cuenta, no hay ningún servidor con el que sincronizar y no hay publicidad.
-
-REGISTRA EN SEGUNDOS
-Abre la app y toca una vez «A solas» o «En pareja». Si lo tocas sin querer, puedes deshacerlo al instante. ¿Registraste el día o la hora equivocados? Puedes cambiarlos después.
-
-REGISTRA SOLO LO QUE QUIERAS
-Los detalles son siempre opcionales y nunca se piden al registrar. Activa solo los que te interesen (protección, orgasmo, duración, estado de ánimo antes y después, y una nota de texto libre) y añádelos más tarde, los días que quieras. También puedes definir un valor predeterminado para que un detalle se rellene solo.
-
-DESCUBRE TUS PATRONES
-«Hoy» muestra el mes de un vistazo, con el desglose entre «A solas» y «En pareja» y tus registros más recientes. «Calendario» ofrece una vista mensual y los registros de cualquier día. «Resumen» muestra tus totales, la proporción entre «A solas» y «En pareja» y tu intervalo medio entre registros.
-
-SINCRONIZACIÓN CON HEALTH CONNECT (OPCIONAL)
-Guarda tu registro en Health Connect como entradas de actividad sexual, junto con tus demás datos de salud. La sincronización está desactivada de forma predeterminada. Para usarla, activa «Sincronizar con Health Connect» en «Ajustes».
-
-Una vez activada, los registros nuevos, editados y eliminados se reflejan automáticamente en Health Connect. Solo se guardan la fecha, la hora y si se usó protección. No se distingue entre los registros «A solas» y «En pareja». También puedes elegir enviar los registros que hiciste antes de activarla.
-
-Otras apps pueden leer estas entradas si les das permiso en Health Connect. Solo + Us nunca lee nada de Health Connect. Desactivar la sincronización o desinstalar Solo + Us no elimina las entradas que ya están en Health Connect. Puedes eliminarlas allí.
-
-PENSADA PARA LA PRIVACIDAD
-- Base de datos local cifrada
-- Bloqueo de la app con la huella, el rostro o el código de tu dispositivo
-- Oculta la vista previa de la app en las aplicaciones recientes
-- Bloqueo de capturas de pantalla opcional
-- Sin cuenta, sin anuncios, sin rastreo
-
-TUS DATOS SON TUYOS
-Exporta una copia de seguridad completa en JSON en cualquier momento, o un CSV para tu propio análisis. Importa una copia de seguridad para restaurar tus registros, añadiendo solo las entradas nuevas o reemplazándolo todo. Tus datos siguen siendo portables y bajo tu control. Tus registros no se transfieren automáticamente a un teléfono nuevo, porque la clave de cifrado nunca sale de tu dispositivo. Antes de cambiar de teléfono, exporta una copia de seguridad en JSON e impórtala en el nuevo.
-```
-
-### グラフィック
-
-- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-es.png`（作成済み、2026-12-22。文面: 「Registro de sexo y autoplacer / Health Connect opcional」）
-- スクリーンショット（携帯電話）: `assets/store-screenshots/es/` の4枚（作成済み、2026-12-22。順は en と同じ。撮り方と注意: [store-listing-i18n.md](store-listing-i18n.md)「スクリーンショットの作り方」）
-
-## 7. サブ言語（フランス語 fr-FR）新規（下書き）
+## 6. サブ言語（フランス語 fr-FR）新規（下書き）
 
 「ストアの掲載情報」の「翻訳を管理」で fr-FR を追加してから貼る。**下書き。es・fr・de の画面を入れたアプリと同じ送信に入れる（まだ送信しない）。** 訳の判断・母語話者の確認ができていないこと: [store-listing-i18n.md](store-listing-i18n.md)。
 
@@ -398,62 +344,119 @@ Exportez à tout moment une sauvegarde complète au format JSON, ou un CSV pour 
 - フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-fr.png`（作成済み、2026-12-22。文面: 「Journal du sexe et du plaisir solo / Health Connect en option」）
 - スクリーンショット（携帯電話）: `assets/store-screenshots/fr/` の4枚（作成済み、2026-12-22。順は en と同じ。撮り方と注意: [store-listing-i18n.md](store-listing-i18n.md)「スクリーンショットの作り方」）
 
-## 8. サブ言語（ドイツ語 de-DE）新規（下書き）
+## 7. サブ言語（ロシア語 ru-RU）新規
 
-「ストアの掲載情報」の「翻訳を管理」で de-DE を追加してから貼る。**下書き。es・fr・de の画面を入れたアプリと同じ送信に入れる（まだ送信しない）。** 訳の判断・母語話者の確認ができていないこと: [store-listing-i18n.md](store-listing-i18n.md)。
+「ストアの掲載情報」の「翻訳を管理」で ru-RU を追加してから貼る。訳の判断・逆翻訳・母語話者の確認ができていないこと: [store-listing-i18n.md](store-listing-i18n.md)。
 
-### アプリ名（22/30）
+### アプリ名（23/30）
 
 ```text
-Solo + Us: Sex-Tracker
+Solo + Us: Трекер секса
 ```
 
-### 簡単な説明（75/80）
+### 簡単な説明（71/80）
 
 ```text
-Privates Protokoll für Sex und Selbstbefriedigung. Health Connect optional.
+Приватный журнал секса и самоудовлетворения. Health Connect по желанию.
 ```
 
-### 詳しい説明（3178/4000）
+### 詳しい説明（2863/4000）末尾の1文（対応言語）を削除
 
 ```text
-Solo + Us ist ein privates Protokoll für Sex und Masturbation (Selbstbefriedigung), ob solo oder zu zweit.
+Solo + Us: приватный журнал секса и мастурбации (самоудовлетворения), в одиночку или с партнёром.
 
-So wie du deine Schritte oder deinen Schlaf festhältst, kannst du auch dein Sexleben festhalten. Mit der Zeit erkennst du Veränderungen in der Häufigkeit, die dir sonst vielleicht nicht aufgefallen wären.
+Так же, как вы отслеживаете шаги или сон, можно отслеживать и свою сексуальную жизнь. Со временем вы увидите изменения в частоте, которые иначе могли бы остаться незамеченными.
 
-Deine Einträge werden in einer verschlüsselten Datenbank auf deinem Gerät gespeichert. Du musst kein Konto anlegen, es gibt keinen Server zum Synchronisieren und keine Werbung.
+Ваши записи хранятся на вашем устройстве в зашифрованной базе данных. Не нужно создавать аккаунт, нет сервера для синхронизации и нет рекламы.
 
-IN SEKUNDEN ERFASST
-Öffne die App und tippe einmal auf „Solo“ oder „Zu zweit“. Wenn du aus Versehen getippt hast, kannst du es sofort rückgängig machen. Falschen Tag oder falsche Uhrzeit erfasst? Du kannst beides nachträglich ändern.
+ЗАПИСЬ ЗА СЕКУНДЫ
+Откройте приложение и один раз нажмите «Соло» или «С партнёром». Если нажали по ошибке, это можно сразу отменить. Записали не тот день или время? Позже их можно изменить.
 
-NUR ERFASSEN, WAS DU WILLST
-Details sind immer optional und werden beim Erfassen nie abgefragt. Aktiviere nur die, die dir wichtig sind (Schutz, Orgasmus, Dauer, Stimmung davor und danach sowie eine freie Notiz) und ergänze sie später, an den Tagen, an denen du möchtest. Du kannst auch einen Standardwert festlegen, damit ein Detail automatisch ausgefüllt wird.
+ОТМЕЧАЙТЕ ТОЛЬКО НУЖНОЕ
+Подробности всегда необязательны, и при записи о них не спрашивают. Включите только те, которые важны для вас (защита, оргазм, продолжительность, настроение до и после, текстовая заметка), и добавляйте их позже, в те дни, когда захотите. Можно также задать значение по умолчанию, чтобы подробность заполнялась автоматически.
 
-DEINE MUSTER ERKENNEN
-„Heute“ zeigt den Monat auf einen Blick, mit der Aufteilung in „Solo“ und „Zu zweit“ und deinen letzten Einträgen. „Kalender“ bietet eine Monatsansicht und die Einträge jedes Tages. „Übersicht“ zeigt deine Summen, die Aufteilung in „Solo“ und „Zu zweit“ und den durchschnittlichen Abstand zwischen den Einträgen.
+ЗАМЕЧАЙТЕ ЗАКОНОМЕРНОСТИ
+«Сегодня» показывает текущий месяц: разбивку на «Соло» и «С партнёром» и последние записи. «Календарь» показывает месяц целиком и записи за любой день. «Сводка» показывает общее число записей, соотношение «Соло» и «С партнёром» и средний интервал между записями.
 
-SYNCHRONISIERUNG MIT HEALTH CONNECT (OPTIONAL)
-Speichere dein Protokoll als Einträge zu sexueller Aktivität in Health Connect, neben deinen anderen Gesundheitsdaten. Die Synchronisierung ist standardmäßig ausgeschaltet. Um sie zu nutzen, aktiviere in den „Einstellungen“ die Option „Mit Health Connect synchronisieren“.
+СИНХРОНИЗАЦИЯ С HEALTH CONNECT (НЕОБЯЗАТЕЛЬНО)
+Сохраняйте журнал в Health Connect в виде записей о сексуальной активности, рядом с другими данными о здоровье. По умолчанию синхронизация выключена. Чтобы использовать её, включите «Синхронизация с Health Connect» в разделе «Настройки».
 
-Sobald sie aktiviert ist, werden neue, bearbeitete und gelöschte Einträge automatisch in Health Connect übernommen. Gespeichert werden nur Datum, Uhrzeit und die Angabe, ob Schutz verwendet wurde. „Solo“ und „Zu zweit“ werden nicht unterschieden. Du kannst auch die Einträge senden, die du vor dem Aktivieren gemacht hast.
+После включения новые, изменённые и удалённые записи автоматически отражаются в Health Connect. Сохраняются только дата, время и отметка о том, использовалась ли защита. Записи «Соло» и «С партнёром» не различаются. Можно также отправить записи, сделанные до включения синхронизации.
 
-Andere Apps können diese Einträge lesen, wenn du es ihnen in Health Connect erlaubst. Solo + Us liest nie etwas aus Health Connect zurück. Wenn du die Synchronisierung ausschaltest oder Solo + Us deinstallierst, werden Einträge, die bereits in Health Connect sind, nicht gelöscht. Du kannst sie dort löschen.
+Другие приложения могут читать эти записи, если вы разрешите им это в Health Connect. Solo + Us никогда ничего не читает из Health Connect. Выключение синхронизации или удаление Solo + Us не удаляет записи, уже сохранённые в Health Connect. Их можно удалить там.
 
-FÜR DEN DATENSCHUTZ GEBAUT
-- Verschlüsselte lokale Datenbank
-- App-Sperre mit Fingerabdruck, Gesicht oder Gerätecode
-- Vorschau der App in den zuletzt verwendeten Apps ausblenden
-- Optionale Screenshot-Sperre
-- Kein Konto, keine Werbung, kein Tracking
+СОЗДАНО ДЛЯ ПРИВАТНОСТИ
+- Зашифрованная локальная база данных
+- Блокировка приложения отпечатком пальца, лицом или кодом устройства
+- Скрытие превью приложения в списке недавних приложений
+- Блокировка скриншотов (по желанию)
+- Без аккаунта, рекламы и отслеживания
 
-DEINE DATEN GEHÖREN DIR
-Exportiere jederzeit eine vollständige JSON-Sicherung oder eine CSV-Datei für deine eigene Auswertung. Importiere eine Sicherung, um deine Einträge wiederherzustellen, entweder nur mit den neuen Einträgen oder durch Ersetzen von allem. Deine Daten bleiben übertragbar und unter deiner Kontrolle. Deine Einträge werden nicht automatisch auf ein neues Handy übertragen, weil der Verschlüsselungsschlüssel dein Gerät nie verlässt. Exportiere vor dem Handywechsel eine JSON-Sicherung und importiere sie auf dem neuen Gerät.
+ВАШИ ДАННЫЕ ПРИНАДЛЕЖАТ ВАМ
+В любой момент можно экспортировать полную резервную копию в формате JSON или файл CSV для собственного анализа. Резервную копию можно импортировать, чтобы восстановить записи: добавить только новые или заменить всё. Ваши данные остаются переносимыми и под вашим контролем. Записи не переносятся на новый телефон автоматически, потому что ключ шифрования никогда не покидает устройство. Перед сменой телефона экспортируйте резервную копию в JSON и импортируйте её на новом устройстве.
 ```
 
 ### グラフィック
 
-- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-de.png`（作成済み、2026-12-22。文面: 「Sex und Selbstbefriedigung erfassen / Optionale Health-Connect-Synchronisierung」）
-- スクリーンショット（携帯電話）: `assets/store-screenshots/de/` の4枚（作成済み、2026-12-22。順は en と同じ。撮り方と注意: [store-listing-i18n.md](store-listing-i18n.md)「スクリーンショットの作り方」）
+- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-ru.png`（「Учёт секса и самоудовлетворения / Health Connect по желанию」）
+- スクリーンショット（携帯電話）: `assets/store-screenshots/ru/` の4枚（順は en と同じ。1.0.8 の画面で撮影、2026-12-18）
+
+## 8. サブ言語（日本語 ja-JP）
+
+同じ「ストアの掲載情報」で、日本語（ja-JP）の掲載情報へ切り替えて貼る。
+
+### アプリ名（22/30）変更なし
+
+```text
+Solo + Us: 性行為・自慰行為の記録
+```
+
+### 簡単な説明（36/80）変更なし
+
+```text
+性行為・自慰行為の記録アプリ。ヘルスコネクト対応、アカウント登録は不要。
+```
+
+### 詳しい説明（1260/4000）末尾の1文（対応言語）を削除
+
+```text
+Solo + Us は、性行為（セックス）とオナニー（自慰行為）を記録するトラッカーアプリです。パートナーとの時間も、ひとりの時間も、自分だけのライフログとして残せます。
+
+歩数や睡眠を記録するように、性生活も記録してみませんか？なんとなく感じていた変化も、記録を続けることで数字として見えてきます。
+
+記録は端末内の暗号化されたデータベースに保存されます。アカウント登録は不要で、サーバーとの同期もなく、広告もありません。
+
+数秒で記録できる
+アプリを開いて、「ソロ」か「パートナーと」を選ぶだけ。間違えて押しても、その場で取り消せます。日時を間違えたときは、あとから変更できます。
+
+記録する項目は自分で選ぶ
+詳細項目の入力は常に任意で、記録のときに尋ねられることはありません。避妊、オーガズム、所要時間、前後の気分、自由記入のメモなどから、気になるものだけをオンにして、記録したい日にだけ書き足せます。既定値を設定して、自動で入力させることもできます。
+
+記録を振り返る
+「今日」では今月の件数と、ソロ / パートナーとの内訳、直近の記録をひと目で確認できます。「カレンダー」では月表示と、その日の記録の一覧が見られます。「サマリー」では合計、内訳、記録と記録の平均間隔が分かります。
+
+ヘルスコネクト（Health Connect）と同期（任意）
+性行為の記録を、ほかの健康データと一緒にヘルスコネクトに保存できます。初期設定ではオフで、設定の「Health Connect と同期」から有効にできます。
+
+有効にすると、記録の追加・編集・削除がヘルスコネクトにも自動で反映されます。保存されるのは日時と避妊具等の使用有無だけで、ソロとパートナーの区別は保存されません。有効にする前の記録も、送るかどうかを選べます。
+
+ヘルスコネクトでこのデータの読み取りを許可した他のアプリは、これらの記録を読み取れます。Solo + Us がヘルスコネクトから情報を読み取ることはありません。同期をオフにしたり、アンインストールしたりしても、ヘルスコネクトに保存済みの記録は残ります。削除する場合は、ヘルスコネクト側で操作してください。
+
+プライバシーのための設計
+・暗号化されたローカルデータベース
+・端末の指紋 / 顔 / パスコードによるアプリロック
+・アプリ履歴でのプレビューを隠す機能
+・スクリーンショットのブロック（任意）
+・アカウント登録なし、広告なし、トラッキングなし
+
+データはあなたのもの
+いつでも JSON で完全なバックアップを書き出せます。分析用に CSV で書き出すこともできます。バックアップからの復元にも対応しており、新しい記録だけを追加するか、すべて置き換えるかを選べます。データはいつでも持ち出せ、あなたの手元で管理できます。暗号化の鍵は端末の外に出ないため、機種変更をしても記録は自動では引き継がれません。変更の前に JSON のバックアップを書き出し、新しい端末で読み込んでください。
+```
+
+### グラフィック
+
+- フィーチャーグラフィック（1024×500）: `assets/images/feature-graphic-1024x500-ja.png`（変更なし。「性行為・自慰行為を記録する / ヘルスコネクトとの同期にも対応」）
+- スクリーンショット（携帯電話）: `assets/store-screenshots/ja/` の4枚（順は en と同じ。変更なし）
 
 ## 9. 全言語共通の欄（変更なし）
 

@@ -4451,7 +4451,7 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
 - ru・hi の掲載（名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット各4枚）、en・ja の詳しい説明の末尾の1文の変更、除外していた14か国の追加（Console の「国 / 地域」。**ユーザーが 2026-12-18 に入力**）は、**この版と同じ送信で出した**（2026-12-18、ユーザーの判断）。審査の指摘は無く、6件の変更がまとめて 2026-12-19 02:15 に公開された（ユーザーの報告）。文面: [docs/store-listing-i18n.md](docs/store-listing-i18n.md)、リリースノート（4言語）: [docs/store-listing.md](docs/store-listing.md)「過去のリリースノート」の 1.0.8（versionCode 14）
 - 日本語の「Health Connect」をカタカナに統一する計画は、この版に入れず、取りやめた（2026-12-18、多言語は英語を基本にする。[docs/health-connect-release.md](docs/health-connect-release.md)）
 
-### v1.0.9 (versionCode 15) のスペイン語・フランス語・ドイツ語の追加版ビルド（2026-12-22 にビルド。審査への提出は未）
+### v1.0.9 (versionCode 15) のスペイン語・フランス語・ドイツ語の追加版ビルド（2026-12-22 にビルド。同日に提出済み、ユーザーの報告。提出日時と Console に入れた内容は未確認）
 
 アプリの画面を es・fr・de に対応した版（D-60）に、平均間隔の小数点（`common.decimalSeparator`、ru・es・fr・de は「,」）の修正を加えたもの。いずれも 2026-12-22 に main へ `--ff-only` でマージ済み（main `4a46ae8`）。`chore/release-1.0.9` から
 `eas build --local -p android --profile production-with-health-connect`（`nice -n 10`、`--non-interactive`）でビルドした（公開中の 1.0.8 が HC 版なので、`production` ではなくこちら）。
@@ -4462,8 +4462,8 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
   Manifest に `allowBackup="false"`・`fullBackupContent="false"`・`dataExtractionRules` があり、`aapt2 dump badging` が `uses-feature-not-required: name='android.hardware.screen.portrait'` を示し、`uses-implied-feature` の screen.portrait は無い。
   JS バンドル（Hermes のバイトコード）に、`decimalSeparator` のキーと、es・fr（no-break space の « »）・de の画面の文字列が入っている
 - 変更の範囲: 共有 JS と翻訳（`locales/es.json`・`fr.json`・`de.json` と `common.decimalSeparator`）、Hermes 用の複数形ポリフィルの `locale-data`（es・fr・de）、`app.json` の `locales`（iOS の `CFBundleLocalizations` 用で、Android には影響しない）。ネイティブ・権限・plugin・Manifest は変えていない。R8 入りの release APK（エミュレータ）では、同じソースから作ったもので、es・fr・de の画面・複数形と、ru・es・fr・de の小数点を確認した（[docs/i18n-notes.md](docs/i18n-notes.md)）。**この AAB 自体の実機確認は未実施**
-- `mapping.txt.gz` は `docs/_local/mapping/1.0.9-vc15-hc/`（gitignore 済み。AAB の `BUNDLE-METADATA` から取り出した）。AAB は `docs/_local/release/solo-plus-us-1.0.9.aab`（gitignore 済み）に置いてあり、**審査に出したら削除する**
-- **この版と同じ送信で、Console に入れるもの**（未実施）: es・fr・de の掲載（名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット各4枚。文面: [docs/store-listing.md](docs/store-listing.md) の 6〜8）、en・ja・ru・hi の詳しい説明の末尾の1文（対応言語）の削除、ru-RU の 03-insights の差し替え。**リリースノート（1.0.9、9タグ）は、[docs/store-listing.md](docs/store-listing.md)「1. リリースノート（1.0.9、versionCode 15）」に書いた**（es・fr・de は機械翻訳）。提出は未
+- `mapping.txt.gz` は `docs/_local/mapping/1.0.9-vc15-hc/`（gitignore 済み。AAB の `BUNDLE-METADATA` から取り出した）。AAB は `docs/_local/release/solo-plus-us-1.0.9.aab`（gitignore 済み）に置いてあったが、提出後に削除済み（2026-12-22 に、フォルダが空であることを確認）
+- **この版と同じ送信で、Console に入れる予定だったもの**（ユーザーが提出したと報告したが、実際に入れた内容は未確認）: es・fr・de の掲載（名前・簡単な説明・詳しい説明・フィーチャーグラフィック・スクリーンショット各4枚。文面: [docs/store-listing.md](docs/store-listing.md) の 3（es）・4（de）・6（fr））、en・ja・ru・hi の詳しい説明の末尾の1文（対応言語）の削除、ru-RU の 03-insights の差し替え。**リリースノート（1.0.9、9タグ）は、[docs/store-listing.md](docs/store-listing.md)「1. リリースノート（1.0.9、versionCode 15）」に書いた**（es・fr・de は機械翻訳）
 
 ### iOS 1.0.7 (5) を App Store Connect へアップロード（2026-12-06）
 
