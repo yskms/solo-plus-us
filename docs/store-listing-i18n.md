@@ -34,7 +34,7 @@
 
 ## 訳の判断
 
-文面そのものは、[store-listing.md](store-listing.md) の 7（ru-RU）と 5（hi-IN）。ここには、訳すときに決めたことだけを残す。es・fr・de は、3（es）・6（fr）・4（de）（下書き）。
+文面そのものは、[store-listing.md](store-listing.md) の 7（ru-RU）と 5（hi-IN）。ここには、訳すときに決めたことだけを残す。es・fr・de は、3（es）・6（fr）・4（de）。
 
 ### ru-RU（ロシア語）
 
@@ -51,7 +51,7 @@
 
 ### es / fr / de（下書き、2026-12-22）
 
-文面は [store-listing.md](store-listing.md) の 3（es）・6（fr）・4（de）。**下書きで、Console へはまだ入れない。** es・fr・de の画面を入れたアプリ（2026-12-22 に main へマージ済み、リリースは未）と同じ送信で出す（ru・hi と同じ考え方。説明が引用する画面の名前を、アプリの es・fr・de の表記に合わせてあるため）。
+文面は [store-listing.md](store-listing.md) の 3（es）・6（fr）・4（de）。**Console へは、2026-12-22 に入れた（ユーザーの報告。提出は 1.0.9）。** es・fr・de の画面を入れたアプリ（2026-12-22 に main へマージ済み）と同じ送信で出した（ru・hi と同じ考え方。説明が引用する画面の名前を、アプリの es・fr・de の表記に合わせてあるため）。
 
 - **直接的な語の置き方は、ru・hi と同じ順序。** 名前・簡単な説明に「sex」に当たる語（es「sexual」、fr「sexuel」「sexe」、de「Sex」）と、en の「self-pleasure」に当たる語（es「autoplacer」、fr「plaisir solo」、de「Selbstbefriedigung」）。「masturbation」に当たる語（es「masturbación」、fr「masturbation」、de「Masturbation」）は、詳しい説明の冒頭1段落目だけ。申告したレーティングを超える描写は書かない
 - **アプリ名:** es「Solo + Us: Registro sexual」（26/30）、fr「Solo + Us : Journal sexuel」（26/30、コロンの前に半角スペース）、de「Solo + Us: Sex-Tracker」（22/30）。en の「Sex Tracker」に対応する語は、es は「registro」（アプリ内の語）、fr は「journal」、de は借用語の「Tracker」
@@ -60,7 +60,7 @@
 - **呼びかけは、アプリと同じ**（es「tú」、fr「vous」、de「du」）
 - fr の文面は、通常のスペースで書いてある（アプリ内の文字列は、`?`・`!`・`;`・`:` の前を no-break space にしている。掲載文は、Console に貼るので、通常のスペースのまま）
 - Health Connect とプライバシーの段落は、意味を変えていない（ru・hi と同じ。「Everything stays on your device」に当たる文は入れない）
-- 末尾の対応言語の1文は、**書かない**（2026-12-22 にユーザーが、全言語で削除すると決めた。es・fr・de の下書きにも、en・hi・ru・ja の文面にも無い）。**この版を出すときは、Console の en・hi・ru・ja も、この1文を削除した文面へ貼り直す**
+- 末尾の対応言語の1文は、**書かない**（2026-12-22 にユーザーが、全言語で削除すると決めた。es・fr・de の文面にも、en・hi・ru・ja の文面にも無い）。**Console の削除は、1.0.9 の送信で入れた（2026-12-22、ユーザーの報告）**
 - 画像（フィーチャーグラフィック、スクリーンショット）は、**2026-12-22 に作った**（`assets/images/feature-graphic-1024x500-{es,fr,de}.png`、`assets/store-screenshots/{es,fr,de}/` の各4枚）。作り方は、下の「フィーチャーグラフィックの作り方」「スクリーンショットの作り方」
 - 母語話者の確認、逆翻訳は、できていない（下の「逆翻訳の確認」の表にも、es・fr・de は載せていない）
 
