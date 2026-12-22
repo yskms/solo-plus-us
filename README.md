@@ -4456,7 +4456,7 @@ HC 有効の最初の版（D-55）。`feat/hc-enable-consent`（2026-11-10 に `
 アプリの画面を es・fr・de に対応した版（D-60）に、平均間隔の小数点（`common.decimalSeparator`、ru・es・fr・de は「,」）の修正を加えたもの。いずれも 2026-12-22 に main へ `--ff-only` でマージ済み（main `4a46ae8`）。`chore/release-1.0.9` から
 `eas build --local -p android --profile production-with-health-connect`（`nice -n 10`、`--non-interactive`）でビルドした（公開中の 1.0.8 が HC 版なので、`production` ではなくこちら）。
 
-- `app.json`: `version` 1.0.8→1.0.9、`android.versionCode` 14→15（`autoIncrement`）。tag は `android-1.0.9-15`（ローカルのみ、未 push）。ビルド時間は約 18 分（ログの TOTAL 1053.5 秒）
+- `app.json`: `version` 1.0.8→1.0.9、`android.versionCode` 14→15（`autoIncrement`）。tag は `android-1.0.9-15`（2026-12-22 に push 済み）。ビルド時間は約 18 分（ログの TOTAL 1053.5 秒）
 - AAB の確認（2026-12-22）: versionCode 15・versionName 1.0.9・targetSdk 36、4 つの ABI（arm64-v8a・armeabi-v7a・x86・x86_64）、DEX 1 ファイル 9,856,272 バイト（1.0.8 と同じ。Java/Kotlin 側の変更が無いため）、AAB は 91,921,988 バイト（SHA-256 `bcee3d72…15dd11082`）。
   権限は 1.0.8 と同じ（**`android.permission.health.WRITE_SEXUAL_ACTIVITY` の1つだけ**）。署名の SHA-256 は 1.0.8 と同じ（`AF:5D:C2:49:…:C0:10:36`）。
   Manifest に `allowBackup="false"`・`fullBackupContent="false"`・`dataExtractionRules` があり、`aapt2 dump badging` が `uses-feature-not-required: name='android.hardware.screen.portrait'` を示し、`uses-implied-feature` の screen.portrait は無い。
