@@ -21,12 +21,12 @@ App Store Connect（ASC）へ貼る順に並べてある。各ブロックの中
 Solo + Us
 ```
 
-### サブタイトル（英語。26/30）
+### サブタイトル（英語。29/30）
 
-**2026-12-24 に、「Self-pleasure & partner log」から「self-pleasure」を抜いた**（App Review の電話で、英語の self-pleasure は 4+ に適さないので消すよう言われた。日本語は問題ないとのこと）。サブタイトルの語（private・solo・partner・log）は、キーワードとは別にインデックスされる。
+**2026-12-24 に、「Self-pleasure & partner log」から「self-pleasure」を抜いた**（App Review の電話で、英語の self-pleasure は 4+ に適さないので消すよう言われた。日本語は問題ないとのこと）。「intimacy」は、1.0 で承認されたサブタイトル「Your private intimacy log」にあった語。最初の案「Private solo & partner log」は、英語で「private solo」がひとかたまりに読め、何の記録か伝わらないのでやめた。サブタイトルの語（solo・partnered・intimacy・log）は、キーワードとは別にインデックスされる。
 
 ```text
-Private solo & partner log
+Solo & partnered intimacy log
 ```
 
 ### サブタイトル（日本語。15/30）
@@ -99,15 +99,15 @@ Export a full JSON backup at any time, or a CSV for your own analysis. Import a 
 - The "Unlock with device authentication" button on the lock screen now looks like a button
 ```
 
-### キーワード（99/100）
+### キーワード（98/100）
 
 ASCII なので、100文字は100バイト。**1.0 のキーワードへ戻さない**（2026-12-08、ユーザーの判断。利用者に見えない欄で、指摘された欄でもない）。
 
 ```text
-sex,tracker,masturbation,intimacy,sexual,diary,journal,frequency,couple,calendar,mood,self,pleasure
+sex,tracker,masturbation,sexual,diary,journal,frequency,couple,calendar,mood,self,pleasure,lifelog
 ```
 
-- 2026-12-24：サブタイトルと重なる `private` を外し、サブタイトルから抜いた self-pleasure の検索（「self pleasure」）を拾うため `self`・`pleasure` を足した（ユーザーの判断）。電話で名指しされたのは見える欄の self-pleasure で、キーワードは名指しされていない。`lifelog` は枠が足りず入れない（概要に入れても App Store の検索には効かない）
+- 2026-12-24：サブタイトルと重なる `intimacy` を外し、`private` も外した。サブタイトルから抜いた self-pleasure の検索（「self pleasure」）を拾うため `self`・`pleasure` を、空いた枠に `lifelog` を足した（ユーザーの判断）。電話で名指しされたのは見える欄の self-pleasure で、キーワードは名指しされていない。概要に語を入れても、App Store の検索には効かない
 
 ### スクリーンショットとヘッダ
 
