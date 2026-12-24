@@ -2,7 +2,7 @@
 
 App Store Connect（ASC）へ貼る順に並べてある。各ブロックの中身だけを、そのまま貼る。見出しの括弧内は字数と上限（2026-12-19時点。直したら数え直す）。
 
-**状態（2026-12-19時点）:** 1.0.7 (5) は、2026-12-08（name・description）と 2026-12-17（description・subtitle）の2回、Guideline 1.1 で却下された。2026-12-18 にユーザーが Resolution Center へ日本語で返信し、Apple の返信待ち。**下の文面は、ASC に入っている文面**（2026-12-08 の再提出で、名前・概要を承認済みの 1.0 の文面へ戻し、1.0.7 の機能の文だけを足したもの。記録上、その後は変えていない）。経緯は、下の「App Review の記録」。
+**状態（2026-12-24時点）:** 1.0.7 (5) は、2026-12-08（name・description）と 2026-12-17（description・subtitle）の2回、Guideline 1.1 で却下された。2026-12-24 に App Review から電話があり、英語の self-pleasure を消すよう言われた。**下の文面は、次の再提出で ASC に入れる文面**（英語のサブタイトル・キーワード・審査メモを 2026-12-24 に直した。概要の対応言語の1文の削除も、まだ ASC に反映していない）。未反映。経緯は、下の「App Review の記録」。
 
 - 上限: 名前 30、サブタイトル 30、プロモーション用テキスト 170、概要 4000、キーワード 100、What's New 4000
 - 名前・サブタイトルは「アプリ情報」の欄で、編集できるバージョン（却下された 1.0.7 は編集できる）があるときだけ変えられる。それ以外は、バージョンのページの欄
@@ -21,12 +21,12 @@ App Store Connect（ASC）へ貼る順に並べてある。各ブロックの中
 Solo + Us
 ```
 
-### サブタイトル（英語。27/30）
+### サブタイトル（英語。26/30）
 
-**今のまま変えない**（2026-12-19、ユーザーの判断。審査に迎合しない方針）。2026-12-08 に「1.0 に戻さない」と判断したときの理由は、指摘された欄ではなかったことだった。2026-12-17 の却下で subtitle が名指しされたが、**指摘は欄の名前だけで、具体的な語は示されていない**ので、サブタイトルは予防的に変えない。Apple の返信で、具体的な語の指摘が来たときの対応は、そのときに決める。
+**2026-12-24 に、「Self-pleasure & partner log」から「self-pleasure」を抜いた**（App Review の電話で、英語の self-pleasure は 4+ に適さないので消すよう言われた。日本語は問題ないとのこと）。サブタイトルの語（private・solo・partner・log）は、キーワードとは別にインデックスされる。
 
 ```text
-Self-pleasure & partner log
+Private solo & partner log
 ```
 
 ### サブタイトル（日本語。15/30）
@@ -99,13 +99,15 @@ Export a full JSON backup at any time, or a CSV for your own analysis. Import a 
 - The "Unlock with device authentication" button on the lock screen now looks like a button
 ```
 
-### キーワード（93/100）
+### キーワード（99/100）
 
 ASCII なので、100文字は100バイト。**1.0 のキーワードへ戻さない**（2026-12-08、ユーザーの判断。利用者に見えない欄で、指摘された欄でもない）。
 
 ```text
-sex,tracker,masturbation,intimacy,sexual,diary,journal,frequency,couple,calendar,private,mood
+sex,tracker,masturbation,intimacy,sexual,diary,journal,frequency,couple,calendar,mood,self,pleasure
 ```
+
+- 2026-12-24：サブタイトルと重なる `private` を外し、サブタイトルから抜いた self-pleasure の検索（「self pleasure」）を拾うため `self`・`pleasure` を足した（ユーザーの判断）。電話で名指しされたのは見える欄の self-pleasure で、キーワードは名指しされていない。`lifelog` は枠が足りず入れない（概要に入れても App Store の検索には効かない）
 
 ### スクリーンショットとヘッダ
 
@@ -196,7 +198,7 @@ https://yskms.github.io/solo-plus-us/ios/
 - 連絡先: 名・姓・電話番号・メール（審査担当者からの連絡用で、公開されない。個人の連絡先は、docs に書かない）
 - 添付: なし
 
-### メモ（1182字。2026-12-08 の再提出で、全文を置き換えたもの）
+### メモ（1310字。2026-12-08 の再提出で全文を置き換え、2026-12-24 に最後の段落を足したもの）
 
 却下への対応であることは、最後の段落で伝える。Submission ID や指摘の引用は書かない。
 
@@ -208,6 +210,8 @@ No sign-in is required. App Lock is off by default, so every screen is reachable
 This is an update to version 1.0, which was released on November 24. It includes the changes made since then: a redesigned date and time input on the Add Activity screen, adding an activity to a selected day from the Calendar tab, swiping the month grid on the Calendar tab, a note and a periodic reminder card about moving records to a new phone, and a more button-like unlock button on the lock screen. There are no changes to permissions, and existing records are kept as they are.
 
 The app name and description have been changed back to the wording approved for version 1.0. The only addition to the description is a short mention of the new features listed above.
+
+Following our phone call, the term "self-pleasure" has been removed from the English subtitle. The Japanese text is unchanged.
 ```
 
 ### 輸出コンプライアンス（暗号化。ビルドごとに聞かれる）
@@ -265,7 +269,7 @@ The app name and description have been changed back to the wording approved for 
 - 同種の提出を繰り返すとアカウントに措置がある、という Extended Review の警告が、1.0 のときから付いている。小さな言い換えを繰り返さない
 - 掲載文だけの却下なら、ビルドはそのままで、掲載文を直して再提出できる。1.0 のときは、却下から Apple の返信まで約3.5週間かかった
 - **却下されたときの手順（2026-12-06 の提出前に決めたもの。1回目の却下では使ったが、2回目の却下には当てはまらない）:** 具体的な語の指摘があれば、その語だけ外して再提出する。指摘が曖昧なら、承認済みの文面（1.0。`git show f41b186:docs/app-store-listing.md`）へ全部戻して再提出する。Resolution Center への質問は1回だけ（1.0 のとき、2通目に返信が無かった）
-- **（今の状態）次の一手は、Apple の返信を待つ。** 概要は、すでに承認済みの 1.0 の文面へ戻したうえで、2回目も却下された。Resolution Center への質問は、2026-12-18 に1回送り、2026-12-21 に一般論だけの返信が来た。具体的な語句を、2026-12-22 にもう一度質問した（返信待ち）。**サブタイトルは、今のまま変えない**（2026-12-19、ユーザーの判断。審査に迎合しない方針）。Apple の返信で、具体的な語の指摘が来たときの対応は、そのときにユーザーが決める。**審査メモ（5 の「メモ」）の最後の段落は、「名前と概要を、承認済みの文面へ戻した」と伝える内容**なので、文面を変えたら、メモも合わせて直す
+- **（今の状態）次の一手は、英語のサブタイトルから self-pleasure を抜いて再提出する**（2026-12-24、App Review の電話で言われた。日本語は問題ないとのこと）。Resolution Center への質問は 2026-12-18・12-22 に送り、12-21 には一般論だけの返信、12-24 に電話が来た。英語のサブタイトル・キーワード・審査メモの最後の段落は、上の「1.」「2.」「5.」で直してある
 - 変えないもの: スクリーンショット（露骨な語を使わない見出し）、カテゴリ、サポート URL・マーケティング URL（`/ios/`）、年齢制限、App のプライバシー
 
 ### ヘッダの作り方
